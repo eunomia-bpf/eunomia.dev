@@ -1,30 +1,30 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/0o842odixyk.u.js"
+    "static/chunks/0v1c8v7ny~0j6.js"
   ],
   "/404": [
-    "static/chunks/0zsbkjhba-0sb.js"
+    "static/chunks/03a4~fmcv_0j3.js"
   ],
   "/500": [
-    "static/chunks/0owa20o-4dpua.js"
+    "static/chunks/0~-vqhstulee9.js"
   ],
   "/[...slug]": [
-    "static/chunks/00a42405jiu6p.js"
+    "static/chunks/0k3c60ddggd5c.js"
   ],
   "/_error": [
     "static/chunks/0036zwu~03yhw.js"
   ],
   "/search": [
-    "static/chunks/0aji0~8-51_8-.js"
+    "static/chunks/03n.tv71qi-jj.js"
   ],
   "/zh": [
-    "static/chunks/0p78q_9tn_.dl.js"
+    "static/chunks/0py.xc~gj66j0.js"
   ],
   "/zh/[...slug]": [
-    "static/chunks/0nv3gtp4w8930.js"
+    "static/chunks/0qly180s5_hnw.js"
   ],
   "/zh/search": [
-    "static/chunks/0fp4us2h339hg.js"
+    "static/chunks/0nenh7dl_n-3v.js"
   ],
   "__rewrites": {
     "afterFiles": [],
