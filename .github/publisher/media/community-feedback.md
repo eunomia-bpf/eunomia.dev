@@ -20,6 +20,18 @@ found during daily monitoring. It is not a metrics dashboard or a browsing log.
 
 ## Monitoring Log
 
+### 2026-11-29
+
+- One DEV publication, no engagement yet. `publish-posts` run 46205657557 published [the DEV copy of tutorial 29](https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09) at `2026-11-29T00:17:40Z` (LA 2026-11-28 16:17 PST) from `draft/media/2026-11-29/29-sockops/devto.md`, article id 5141742, reading_time 9; the public body equals the prepared artifact after the H1 strip character for character (15,045 chars), and the page shows 3 body H2 / 5 H3 / 0 H4 / 13 labelled code blocks (3 `c`, 7 `shell` from `sh`/`shell`, 3 `console`) / the merbridge diagram loaded / 0 tables, with 0 reactions and 0 comments.
+- Twenty-seventh consecutive API syndication that self-canonicalizes while <https://eunomia.dev/tutorials/29-sockops/> answers 200. Same pending item, same upstream `canonical_url` defect; no new action.
+- Tutorial 29 needed one mechanical fix only: the relative `merbridge.png` became the `_content-assets` URL the live page itself serves (200, `image/png`). Its 13 code blocks match `README.zh.md` block for block apart from indentation and translated shell comments, so this is the second consecutive tutorial with no fused paragraphs, inline fences or missing punctuation.
+- The three known canonical English-source defects are unchanged on the live site: `/tutorials/19-lsm-connect/` still renders `16843009".`, `/tutorials/17-biopattern/` still repeats `compatibility issues` twice, and `/tutorials/15-javagc/` still renders `problem.In Linux` twice.
+- The public author listing returned 89 posts before publication and still 89 after it, without 5141742 while it had by then caught up with the previous day's 5135832; per-article endpoint and visible page remain the publish evidence.
+- The X Lean post [2122736534206181608](https://x.com/yunwei37/status/2122736534206181608) is at 1,917 views / 18 likes / 4 reposts / 8 bookmarks / 2 replies, up from 1,897/18/4/8/2; both replies remain opinion, so no reply is due. [The GPU-server post](https://x.com/yunwei37/status/2122011756633665955) is at 1,029 views / 30 likes / 9 bookmarks / 1 reply from 1,022/30/9/1.
+- No new external echoes: `search_by_date` for `eunomia` still returns no story newer than 50385391 (AgentSight, 2026-11-05, 2 points, 0 comments). X now reports 1,788 posts, up from 1,778.
+- Session state: 知乎 `/creator` still lands on `/signin?next=%2Fcreator`; 掘金 `/creator/home` still falls back to `https://juejin.cn/` signed out; Medium `/me/stories` shows `Sign up`/`Sign in` with `No stories in draft.` and `MEDIUM_API_KEY` is still absent; LinkedIn `/in/yunwei37` still lands on `/authwall`; DEV's own web session is signed out, so the secret-backed workflow stays the only DEV channel. All 23 Zhihu tasks stay platform-blocked.
+- Browser stack: CDP 9222 answered immediately (`Chrome/146.0.7680.31`). `wait_until: "commit"` is rejected by this harness (`must be navigation wait condition`), so heavy pages used `domcontentloaded` plus a settle wait; no other exception.
+
 ### 2026-11-28
 
 - One DEV publication, no engagement yet. `publish-posts` run 46088331081 published [the DEV copy of tutorial 28](https://dev.to/yunwei37/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-fhk) at `2026-11-28T00:31:40Z` (LA 2026-11-27 16:31 PST) from `draft/media/2026-11-28/28-detach/devto.md`, article id 5135832, reading_time 6; the public body equals the prepared artifact after the H1 strip character for character (9,175 chars), and the page shows 4 body H2 / 1 H3 / 2 H4 / 6 labelled code blocks (1 `c`, 5 `shell` from `bash`) / 0 images / 0 tables, with 0 reactions and 0 comments.

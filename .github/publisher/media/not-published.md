@@ -1,6 +1,6 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-11-28
+Last checked: 2026-11-29
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
@@ -18,6 +18,20 @@ The artifact is a byte-identical copy of the English sync source (9,248 bytes, s
 twenty-sixth consecutive API syndication with that defect. It used the LA 2026-11-27 normal slot. `.github/publisher/posts_queue.txt`
 is empty again because the workflow pops each entry after a successful publish; the author listing still returned 88 posts without
 the new copy after publication, while its per-article endpoint and public page served it, so the listing lag reproduced again.
+2026-11-29: the `publish-posts` workflow (run 46205657557) published `docs/tutorials/29-sockops/README.md` to DEV
+(<https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09>, `2026-11-29T00:17:40Z`, article id 5141742)
+from `draft/media/2026-11-29/29-sockops/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
+Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+The artifact changes only the `merbridge.png` relative image link to `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`
+(200, `image/png`, the same asset the live page serves); the rest matches the English sync source, which unlike tutorials 4/8/11/13/14/15/17/19/22/24
+carries no fence or punctuation defect: 13 labelled fenced blocks (3 `c`, 5 `shell`, 3 `console`, 2 `sh`), 0 tables, 1 image,
+no duplicated paragraph, and code that matches `README.zh.md` apart from indentation and translated shell comments. The published
+`body_markdown` matches the artifact after the H1 strip character for character (15,045 chars), and the visible page renders the exact
+title, 3 body H2, 5 H3, 0 H4, 13 `pre` blocks with their language labels, the loaded diagram, 0 tables, 0 leaked fences, 4 tags,
+0 reactions, 0 comments and the complete ending. Canonical is still DEV self, the twenty-seventh consecutive API syndication with that
+defect. It used the LA 2026-11-28 normal slot. `.github/publisher/posts_queue.txt` is empty again because the workflow pops each entry
+after a successful publish; the author listing still returned 89 posts without the new copy after publication, while its per-article
+endpoint and public page served it, so the listing lag reproduced again.
 2026-11-27: the `publish-posts` workflow (run 45915263748) published `docs/tutorials/24-hide/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-practical-tutorial-hiding-process-or-file-information-2f6n>, `2026-11-27T00:14:08Z`, article id 5128109)
 from `draft/media/2026-11-27/24-hide/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this
