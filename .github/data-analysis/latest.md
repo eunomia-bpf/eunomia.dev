@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-11-28 16:17 UTC`
+Generated: `2026-11-29 16:24 UTC`
 
 ## Collection health
 
@@ -10,41 +10,41 @@ Generated: `2026-11-28 16:17 UTC`
 | --- | --- | ---: | ---: |
 | websites | succeeded | 1 | 0 |
 | github | succeeded | 158 | 0 |
-| devto | succeeded | 87 | 0 |
+| devto | succeeded | 89 | 0 |
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `207 ms`.
+- Homepage: `200` in `205 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `958`.
+- Sitemap entries observed: `960`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
 - Active, non-fork repositories: `101`.
-- Current stars: `10378`; forks: `1375`; open issue/PR records: `348`.
+- Current stars: `10383`; forks: `1377`; open issue/PR records: `375`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4351 | 609 | 19 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1624 | 196 | 138 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4350 | 609 | 19 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1626 | 197 | 162 |
 | [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 912 | 79 | 23 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 807 | 122 | 44 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 809 | 122 | 44 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 453 | 35 | 4 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 277 | 26 | 4 |
-| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 245 | 42 | 67 |
-| [eunomia-bpf/llvmbpf](https://github.com/eunomia-bpf/llvmbpf) | 151 | 22 | 1 |
+| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 245 | 42 | 68 |
+| [eunomia-bpf/basic-cuda-tutorial](https://github.com/eunomia-bpf/basic-cuda-tutorial) | 151 | 21 | 0 |
 
 ## DEV publication surface
 
-- Articles observed: `87`.
+- Articles observed: `89`.
 - Public reactions: `43`; comments: `4`.
 
+- [Running eBPF After Application Exits: The Lifecycle of eBPF Programs](https://dev.to/yunwei37/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-fhk): 0 reactions, 0 comments.
+- [eBPF Practical Tutorial: Hiding Process or File Information](https://dev.to/yunwei37/ebpf-practical-tutorial-hiding-process-or-file-information-2f6n): 0 reactions, 0 comments.
 - [eBPF Tutorial by Example: Using eBPF Programs on Android](https://dev.to/yunwei37/ebpf-tutorial-by-example-using-ebpf-programs-on-android-cj2): 0 reactions, 0 comments.
 - [eBPF Tutorial by Example 20: tc Traffic Control](https://dev.to/yunwei37/ebpf-tutorial-by-example-20-tc-traffic-control-224e): 0 reactions, 0 comments.
 - [eBPF Tutorial by Example 19: Security Detection and Defense using LSM](https://dev.to/yunwei37/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-321l): 0 reactions, 0 comments.
-- [eBPF Tutorial by Example 17: Count Random/Sequential Disk I/O](https://dev.to/yunwei37/ebpf-tutorial-by-example-17-count-randomsequential-disk-io-11e7): 0 reactions, 0 comments.
-- [eBPF Tutorial by Example 15: Capturing User-Space Java GC Duration Using USDT](https://dev.to/yunwei37/ebpf-tutorial-by-example-15-capturing-user-space-java-gc-duration-using-usdt-4fd4): 0 reactions, 0 comments.
 
 ## Coverage gaps
 
