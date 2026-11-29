@@ -1,0 +1,1 @@
+{"path": "draft/media/2026-11-29/29-sockops/devto.md", "tags": ["ebpf", "linux", "tutorial", "kernel"]}
