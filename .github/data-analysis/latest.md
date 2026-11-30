@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-11-29 16:24 UTC`
+Generated: `2026-11-30 20:24 UTC`
 
 ## Collection health
 
@@ -14,25 +14,25 @@ Generated: `2026-11-29 16:24 UTC`
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `205 ms`.
+- Homepage: `200` in `190 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `960`.
+- Sitemap entries observed: `962`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
 - Active, non-fork repositories: `101`.
-- Current stars: `10383`; forks: `1377`; open issue/PR records: `375`.
+- Current stars: `10384`; forks: `1378`; open issue/PR records: `403`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4350 | 609 | 19 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1626 | 197 | 162 |
-| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 912 | 79 | 23 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 809 | 122 | 44 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4349 | 609 | 19 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1626 | 197 | 177 |
+| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 911 | 79 | 26 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 811 | 123 | 47 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 453 | 35 | 4 |
-| [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 277 | 26 | 4 |
-| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 245 | 42 | 68 |
+| [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 276 | 26 | 4 |
+| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 245 | 42 | 69 |
 | [eunomia-bpf/basic-cuda-tutorial](https://github.com/eunomia-bpf/basic-cuda-tutorial) | 151 | 21 | 0 |
 
 ## DEV publication surface
