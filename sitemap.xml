@@ -2752,14 +2752,14 @@
   </url>
   <url>
     <loc>https://eunomia.dev/company/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eunomia.dev/company/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eunomia.dev/company/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://eunomia.dev/zh/company/" />
   </url>
   <url>
     <loc>https://eunomia.dev/zh/company/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eunomia.dev/company/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eunomia.dev/company/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://eunomia.dev/zh/company/" />
@@ -6101,6 +6101,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eunomia.dev/reports/org/weekly/2026-11-16/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eunomia.dev/reports/org/weekly/2026-11-16/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://eunomia.dev/zh/reports/org/weekly/2026-11-16/" />
+  </url>
+  <url>
+    <loc>https://eunomia.dev/reports/org/weekly/2026-11-23/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eunomia.dev/reports/org/weekly/2026-11-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eunomia.dev/reports/org/weekly/2026-11-23/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eunomia.dev/zh/reports/org/weekly/2026-11-23/" />
+  </url>
+  <url>
+    <loc>https://eunomia.dev/zh/reports/org/weekly/2026-11-23/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eunomia.dev/reports/org/weekly/2026-11-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eunomia.dev/reports/org/weekly/2026-11-23/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eunomia.dev/zh/reports/org/weekly/2026-11-23/" />
   </url>
   <url>
     <loc>https://eunomia.dev/research/agent-tool-retry-effect-idempotency/</loc>
