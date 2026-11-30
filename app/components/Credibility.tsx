@@ -6,7 +6,7 @@ import type { Locale } from "../lib/site-data";
 const ORG_URL = "https://github.com/eunomia-bpf";
 const ORG_API = "https://api.github.com/orgs/eunomia-bpf/repos";
 const SHIELD = "https://img.shields.io/github/stars/eunomia-bpf";
-const CONTACT_EMAIL = "yusheng@eunomia.dev";
+const CONTACT_EMAIL = "team@eunomia.dev";
 
 /** Fallback shown until the live count resolves, or if the GitHub API is rate-limited.
  *  Set to the org-wide total verified on 2026-07-31; the live fetch paginates all repos and

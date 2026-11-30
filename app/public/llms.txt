@@ -6,7 +6,7 @@ Eunomia is an open-source systems research and infrastructure brand. We build eB
 
 - Official website: https://eunomia.dev
 - GitHub organization: https://github.com/eunomia-bpf
-- Contact: yusheng@eunomia.dev
+- Contact: team@eunomia.dev
 
 ## Disambiguation
 

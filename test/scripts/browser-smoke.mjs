@@ -108,7 +108,7 @@ async function main() {
     check(/AI agent system layer/i.test(productsText), "products page uses product-facing headline");
     check(/GPU paths/i.test(productsText), "products page mentions GPU paths");
     check(
-      await page.locator("main a[href='mailto:yusheng@eunomia.dev']").first().count(),
+      await page.locator("main a[href='mailto:team@eunomia.dev']").first().count(),
       "products page exposes email contact CTA"
     );
 

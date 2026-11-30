@@ -39,7 +39,7 @@ Eunomia Labs, Inc. 构建面向递归自我改进（recursive self-improvement�
 
 ## 合作
 
-Eunomia Labs 支持在生产环境中采用这些项目的团队，从评估一直到集成。[产品页](../products/index.md)介绍了各条产品线和企业支持。也可以直接发邮件到 [yusheng@eunomia.dev](mailto:yusheng@eunomia.dev)。
+Eunomia Labs 支持在生产环境中采用这些项目的团队，从评估一直到集成。[产品页](../products/index.md)介绍了各条产品线和企业支持。也可以直接发邮件到 [team@eunomia.dev](mailto:team@eunomia.dev)。
 
 ## 公司信息
 
@@ -49,4 +49,4 @@ Eunomia Labs 支持在生产环境中采用这些项目的团队，从评估一�
 | 所在地 | 美国加州旧金山 |
 | 网站 | [eunomia.dev](https://eunomia.dev) |
 | 开源 | [github.com/eunomia-bpf](https://github.com/eunomia-bpf) |
-| 联系方式 | [yusheng@eunomia.dev](mailto:yusheng@eunomia.dev) |
+| 联系方式 | [team@eunomia.dev](mailto:team@eunomia.dev) |
