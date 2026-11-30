@@ -6,6 +6,7 @@
 
 ## 最新回答
 
+- [为什么 AF-XDP 的发送校验和卸载请求在 copy 模式下最后还是由软件算出来的？](/zh/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
 - [为什么 BPF LRU 哈希能在 RCU 读路径还在比较键的时候就覆写它，而这又不构成 use-after-free？](/zh/ebpf-qa/2026-11-28-lru-hash-element-reuse-rcu-reader/)
 - [为什么一个 syscall 程序能读到运行时上下文缓冲区之外，而一次进入另一个 syscall 程序的尾调用又决定了这个缓冲区要多大？](/zh/ebpf-qa/2026-11-27-syscall-prog-ctx-size-vs-tail-call-target/)
 - [为什么给内核线程安排一个 BPF task work 回调，会让它的可中断睡眠立刻返回？](/zh/ebpf-qa/2026-11-26-task-work-kernel-thread-notify-signal/)
