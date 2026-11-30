@@ -1,8 +1,17 @@
 # 内容发布滚动队列
 
-> 状态：内部执行 checklist，不发布。更新时间：2026-11-29。
+> 状态：内部执行 checklist，不发布。更新时间：2026-11-30。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
+### 2026-11-30 排期（LA 时区）
+
+- [x] `排队` DEV：`docs/tutorials/37-uprobe-rust/README.md`。由 `publish-posts` workflow（run 46327201635，`PUBLISH_PLATFORMS=devto`，`publish_count=1`，`draft_only=false`）在 `2026-11-30T00:47:03Z`（LA 11-29 16:47 PST，+08 11-30 08:47；dispatch 后 job 排队约 37 分钟才起，整条 22 秒）从 `draft/media/2026-11-30/37-uprobe-rust/devto.md` 发布：<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>（article id 5147628，`tag` `ebpf`/`linux`/`tutorial`/`kernel`，reading_time 5，0 反应 0 评论，DEV 覆盖 83 -> 84/128）。准备稿只改两处链接目标：`README.md:15-16` 的 `../30-sslsniff/README.md` 与 `../31-goroutine/README.md` 改写为 `https://eunomia.dev/tutorials/30-sslsniff/`、`https://eunomia.dev/tutorials/31-goroutine/`（均 200），因为 DEV 不解析这种相对 tutorial 路径；其余 7,652 字节不变，源文本身无围栏、标点、粘连段落缺陷，上游 `bpf-developer-tutorial` 的 `src/37-uprobe-rust/README.md` 与本地英文源 `diff` 为空。
+- 公开页对账：公开 `body_markdown` 与去 H1 后的准备稿**逐字相同**（7,620 字符）；可见页 1 个精确标题 h1、5 个正文 H2（`Uprobe`、`Rust`、`Simplest example: Symbol name mangling`、`Tracing function calls with multiple invocations and getting return values`、`References`）、0 个 H3、0 个 H4、9 个 `pre`（2 `rust` + 7 `console`，语言标签保留）、0 正文图片、0 表格、0 泄漏围栏、4 个 tag 芯片、`Top comments (0)`、两处改写后的链接均指向 eunomia.dev、结尾完整。
+- 额度口径：发布时刻 `2026-11-30T00:47:03Z` = LA `2026-11-29 16:47 PST`，用掉 **LA 11-29 正常额度**（LA 11-29 当日此前无其它发布；11-29 那次发布用的是 LA 11-28 额度）；补发缺口仍 0。
+- 进度依据：队列里 23 条知乎任务仍平台级 `阻塞`（可见 Chrome `https://www.zhihu.com/creator` 落 `/signin?next=%2Fcreator`）；掘金 `/creator/home` 仍掉登录（落回 `https://juejin.cn/`）；Medium 仍无 `MEDIUM_API_KEY`，`/me/stories` 显示 `Sign up`/`Sign in` 且 `No stories in draft.`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；DEV 自身 web 会话也掉登录，secret-backed workflow 仍是唯一 DEV 通道。X `@yunwei37` 已登录（1,793 posts）。站点 `/tutorials/37-uprobe-rust/` 与 `/zh/tutorials/37-uprobe-rust/` 均 200（英文页 1 H1、5 H2、9 `pre`、0 表格），`:15-16` 的两个相对链接在站点渲染为 `/tutorials/30-sslsniff/`、`/tutorials/31-goroutine/`。
+- 发布流程：`posts_queue.txt` 写入 1 条（`path`/`tags`）-> commit `f6c4e24313b` 推送 `main` -> `gh workflow run publish-posts.yml -f platforms=devto -f publish_count=1 -f draft_only=false`；workflow 随后自行推送 `65574035274` 清空队列。开工前本地 `main` 落后 `origin/main` 1 个提交，已 rebase。
+- 同次观察（未修）：DEV 副本的 canonical 仍是 DEV 自身（连续第二十八次），根因仍在上游 `media-publisher`。公开作者 API 发布前后都返回 89 篇，**既不含** `5147628` 也**不含**前一天的 `5141742`，而 per-article 端点与公开页均已 200，可见 `/yunwei37` profile 已渲染 90 篇且新文排第一，仍沿用"per-article 端点与公开页才是发布证据"的结论。下一候选 `40-mysql`（`devto.json` 无该行）。
+
 ### 2026-11-29 排期（LA 时区）
 
 - [x] `排队` DEV：`docs/tutorials/29-sockops/README.md`。由 `publish-posts` workflow（run 46205657557，`PUBLISH_PLATFORMS=devto`，`publish_count=1`，`draft_only=false`）在 `2026-11-29T00:17:40Z`（LA 11-28 16:17 PST，+08 11-29 08:17；dispatch 后约 5 秒起 job，整条 25 秒）从 `draft/media/2026-11-29/29-sockops/devto.md` 发布：<https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09>（article id 5141742，`tag` `ebpf`/`linux`/`tutorial`/`kernel`，reading_time 9，0 反应 0 评论，DEV 覆盖 82 -> 83/128）。准备稿只改一处：`README.md:21` 的相对图片 `![merbridge](merbridge.png)` 改写为 `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`（200，`image/png`，与线上页 `src` 同一资源），其余 15,072 字节不变。这一篇不需要像 4/8/11/13/14/15/17/19/22/24 那样修源：13 个围栏全部带语言标签（3 `c`、5 `shell`、3 `console`、2 `sh`）、0 表格、1 图片、无行内围栏粘连、无重复段落，13 段代码与中文 `README.zh.md` 逐块一致（只有缩进与翻译过的 shell 注释不同）。
@@ -251,8 +260,8 @@
 - 已核定：2026-11-26（+08 运行日 / LA 11-25 额度）DEV 发布 tutorial `22-android`（run 45729677157，article id 5120170）。
 - 已核定：2026-11-27（+08 运行日 / LA 11-26 额度）DEV 发布 tutorial `24-hide`（run 45915263748，article id 5128109）。
 - 已核定：2026-11-28（+08 运行日 / LA 11-27 额度）DEV 发布 tutorial `28-detach`（run 46088331081，article id 5135832）。
-- 已核定：2026-11-29（+08 运行日 / LA 11-28 额度）巡检完成一条 DEV 发布：tutorial `29-sockops` 经 `publish-posts` workflow（run 46205657557，`PUBLISH_PLATFORMS=devto`）于 `2026-11-29T00:17:40Z` 公开（<https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09>，article id 5141742），公开 `body_markdown` 与去 H1 后的准备稿逐字一致（15,045 字符），可见页 1 h1 / 3 H2 / 5 H3 / 0 H4 / 13 `pre`（`c`x3、`shell`x7、`console`x3 语言标签均保留）/ 1 图已加载 / 0 表 / 结尾完整，DEV 覆盖 82 -> 83/128；准备稿只把相对图片 `merbridge.png` 改写为 200 应答的 `_content-assets` 绝对地址，源文本身无围栏/标点缺陷；遗留 canonical 仍自指（连续第二十七次）。
-- 剩余队列：知乎 23 条、掘金 0 条、Medium 0 条、DEV 0 条、LinkedIn 0 条，共 23 个平台任务（全部知乎，平台级 `阻塞`）。教程序列中下一个 DEV 缺口为 `37-uprobe-rust`（`18-further-reading` 是目录页），其后是 `40-mysql`、`49-hid`、`bpftrace-tutorial`。
+- 已核定：2026-11-30（+08 运行日 / LA 11-29 额度）巡检完成一条 DEV 发布：tutorial `37-uprobe-rust` 经 `publish-posts` workflow（run 46327201635，`PUBLISH_PLATFORMS=devto`）于 `2026-11-30T00:47:03Z` 公开（<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>，article id 5147628），公开 `body_markdown` 与去 H1 后的准备稿逐字一致（7,620 字符），可见页 1 h1 / 5 H2 / 0 H3 / 0 H4 / 9 `pre`（`rust`x2、`console`x7 语言标签均保留）/ 0 图 / 0 表 / 结尾完整，DEV 覆盖 83 -> 84/128；准备稿只把两个相对 tutorial 链接改写为 eunomia.dev 绝对地址，源文本身无围栏/标点/粘连缺陷；遗留 canonical 仍自指（连续第二十八次）。
+- 剩余队列：知乎 23 条、掘金 0 条、Medium 0 条、DEV 0 条、LinkedIn 0 条，共 23 个平台任务（全部知乎，平台级 `阻塞`）。教程序列中下一个 DEV 缺口为 `40-mysql`，其后是 `49-hid`、`bpftrace-tutorial`。
 
 ## 发布队列
 

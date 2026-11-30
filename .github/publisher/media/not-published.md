@@ -1,11 +1,25 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-11-29
+Last checked: 2026-11-30
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-11-30: the `publish-posts` workflow (run 46327201635) published `docs/tutorials/37-uprobe-rust/README.md` to DEV
+(<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>, `2026-11-30T00:47:03Z`, article id 5147628)
+from `draft/media/2026-11-30/37-uprobe-rust/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
+Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+The artifact changes two link targets only: `../30-sslsniff/README.md` becomes `https://eunomia.dev/tutorials/30-sslsniff/` and `../31-goroutine/README.md`
+becomes `https://eunomia.dev/tutorials/31-goroutine/` (both 200); DEV renders those relative tutorial paths as dead links. Everything else matches the
+English sync source, which carries no fence, punctuation or fused-paragraph defect and whose upstream `bpf-developer-tutorial` copy is diff-identical:
+5 body H2, 0 H3, 9 labelled fenced blocks (2 `rust`, 7 `console`), 0 images, 0 tables. The published `body_markdown` matches the artifact after the H1
+strip character for character (7,620 chars), and the visible page renders the exact title, the same 5 body H2, 0 H3, 0 H4, 9 `pre` blocks with their
+language labels, 0 images, 0 tables, 0 leaked fences, 4 tags, 0 reactions, 0 comments and the complete ending. Canonical is still DEV self, the
+twenty-eighth consecutive API syndication with that defect. It used the LA 2026-11-29 normal slot. `.github/publisher/posts_queue.txt` is empty again
+because the workflow pops each entry after a successful publish. The public author API returned 89 posts before and after publication without the new copy
+(and without the 2026-11-29 copy) while both per-article endpoints and public pages served them, so the minute-scale listing lag reproduced again; the
+rendered `/yunwei37` profile listed 90 posts with this article first. Remaining unmapped English tutorials for DEV: `40-mysql`, `49-hid`, `bpftrace-tutorial`.
 2026-11-28: the `publish-posts` workflow (run 46088331081) published `docs/tutorials/28-detach/README.md` to DEV
 (<https://dev.to/yunwei37/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-fhk>, `2026-11-28T00:31:40Z`, article id 5135832)
 from `draft/media/2026-11-28/28-detach/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and

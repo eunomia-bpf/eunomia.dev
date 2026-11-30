@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-11-29",
+  "last_checked": "2026-11-30",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,23 @@
     }
   ],
   "published": [
+    {
+      "id": "devto-4eom",
+      "status": "confirmed",
+      "date": "2026-11-30",
+      "title": "eBPF Practice: Tracing User Space Rust Applications with Uprobe",
+      "url": "https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom",
+      "canonical_url": "https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom",
+      "source_path": "docs/tutorials/37-uprobe-rust/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial",
+        "kernel"
+      ],
+      "checked_via": "dev_public_api_plus_visible_page_dom_qa",
+      "notes": "Published 2026-11-30T00:47:03Z (LA 2026-11-29 16:47 PST, +08 11-30 08:47) by `publish-posts` workflow run 46327201635 (`PUBLISH_PLATFORMS=devto`, `publish_count=1`, `draft_only=false`) from `draft/media/2026-11-30/37-uprobe-rust/devto.md`, article id 5147628, reading_time 5, 0 reactions 0 comments. The artifact differs from the English source in two link targets only: `../30-sslsniff/README.md` becomes `https://eunomia.dev/tutorials/30-sslsniff/` and `../31-goroutine/README.md` becomes `https://eunomia.dev/tutorials/31-goroutine/` (both 200), because DEV renders relative tutorial paths as dead links. The other 7,652 bytes are unchanged: 1 H1, 5 body H2, 0 H3, 0 H4, 9 labelled fences (2 `rust`, 7 `console`), 0 images, 0 tables, no fused paragraphs, no inline fences, no stray punctuation, and the upstream `bpf-developer-tutorial` `src/37-uprobe-rust/README.md` is diff-identical to the local English source. Published `body_markdown` equals the artifact after the H1 strip (7,620 chars). Visible page: exact h1, 5 body H2 (`Uprobe`, `Rust`, `Simplest example: Symbol name mangling`, `Tracing function calls with multiple invocations and getting return values`, `References`), 0 H3, 0 H4, 9 `pre` with the source's own labels, 0 images, 0 tables, 0 leaked fences, 4 tag chips, `Top comments (0)`, both rewritten links pointing at eunomia.dev, and the complete ending. Used the LA 2026-11-29 normal slot. `.github/publisher/posts_queue.txt` is empty again after the workflow's own `[skip ci]` commit 65574035274. The public author listing returned 89 posts before and after publication, with neither 5147628 nor the 2026-11-29 copy 5141742, while the per-article endpoint and visible page served both, so the minute-scale listing lag reproduced again. Canonical is still DEV self, the twenty-eighth consecutive API syndication with that defect; the visible `/yunwei37` profile rendered 90 posts with this article first."
+    },
     {
       "id": "devto-3o09",
       "status": "confirmed",
@@ -720,7 +737,8 @@
     "docs/tutorials/22-android/README.md": "https://dev.to/yunwei37/ebpf-tutorial-by-example-using-ebpf-programs-on-android-cj2",
     "docs/tutorials/24-hide/README.md": "https://dev.to/yunwei37/ebpf-practical-tutorial-hiding-process-or-file-information-2f6n",
     "docs/tutorials/28-detach/README.md": "https://dev.to/yunwei37/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-fhk",
-    "docs/tutorials/29-sockops/README.md": "https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09"
+    "docs/tutorials/29-sockops/README.md": "https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09",
+    "docs/tutorials/37-uprobe-rust/README.md": "https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom"
   },
   "browser_observations": [
     {
@@ -842,12 +860,19 @@
       "url": "https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09",
       "status": "confirmed",
       "notes": "Per-article endpoint (5141742) and the visible page agree on the exact title, 3 body H2, 5 H3, 0 H4, 13 `pre` blocks (`c` x3, `shell` x7 after `sh` mapped to `shell`, `console` x3) with their language labels, 1 loaded diagram, 0 tables, 0 leaked fences, the four tags and published_at 2026-11-29T00:17:40Z; the page showed 0 reactions and `Top comments (0)`. The author listing returned 89 posts before publication with no `sockops` title, and it still returned 89 without 5141742 after publication while now including the 2026-11-28 copy 5135832, so the minute-scale listing lag reproduced again."
+    },
+    {
+      "checked_at": "2026-11-30",
+      "checked_via": "dev_public_api_read_plus_visible_public_page_dom",
+      "url": "https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom",
+      "status": "confirmed",
+      "notes": "Per-article endpoint (5147628) and the visible page agree on the exact title, 5 body H2, 0 H3, 0 H4, 9 `pre` blocks (`rust` x2, `console` x7) with their language labels, 0 images, 0 tables, 0 leaked fences, the four tags and published_at 2026-11-30T00:47:03Z; the page showed 0 reactions and `Top comments (0)`. The public author API returned 89 posts before and after publication without 5147628 or 5141742, while the visible `/yunwei37` profile listed 90 published posts with this article first, so the listing lag reproduced on the API surface but not on the rendered profile."
     }
   ],
   "references": [],
   "third_party_mentions": [],
   "pending_verification": [
-    "Twenty-seven consecutive API syndications now self-canonicalize (devto-11e7, devto-4fd4, devto-4ggl, devto-45kc, devto-4im2, devto-2mci, devto-5ea2, devto-5d6c, devto-12h9, devto-39bh, devto-k28, devto-259l, devto-2kmb, devto-1j0f, devto-5bod, devto-51mh, devto-2doh, devto-4cj0, devto-5did, devto-d72, devto-55ip, devto-321l, devto-224e, devto-android, devto-2f6n, devto-fhk, devto-3o09) while the site originals are live, so each DEV copy competes with its own source. The reusable cause is upstream of this repo: media-publisher's pages/api/publish-multi.ts rebuilds the payload from title/content/tags/is_draft/platforms, and its DEV branch in pages/api/publish/[media].ts sends only title/body_markdown/tags/published, so a canonical_url added to publish.py would be dropped anyway. The fix is one field in those two endpoint files, then a verify pass on the next publication.",
+    "Twenty-eight consecutive API syndications now self-canonicalize (devto-11e7, devto-4fd4, devto-4ggl, devto-45kc, devto-4im2, devto-2mci, devto-5ea2, devto-5d6c, devto-12h9, devto-39bh, devto-k28, devto-259l, devto-2kmb, devto-1j0f, devto-5bod, devto-51mh, devto-2doh, devto-4cj0, devto-5did, devto-d72, devto-55ip, devto-321l, devto-224e, devto-android, devto-2f6n, devto-fhk, devto-3o09, devto-4eom) while the site originals are live, so each DEV copy competes with its own source. The reusable cause is upstream of this repo: media-publisher's pages/api/publish-multi.ts rebuilds the payload from title/content/tags/is_draft/platforms, and its DEV branch in pages/api/publish/[media].ts sends only title/body_markdown/tags/published, so a canonical_url added to publish.py would be dropped anyway. The fix is one field in those two endpoint files, then a verify pass on the next publication.",
     "The public author API listed 80 posts on 2026-11-20 including the day's copy (devto-45kc), so the multi-minute listing lag did not reproduce; the 2026-07-20 visible-scroll inventory of 54 links is still further behind. Re-scroll the profile before the next full-account audit and stop treating the listing as publish evidence.",
     "External SVG images break on DEV: media2.dev.to with format=auto returns the SVG body under an image/webp content type, which Chromium refuses, so posts that link gthulhu.org chart SVGs render empty boxes. Rasterize such images to PNG in the artifact (or upload them in the editor) before the next syndication of this source.",
     "The profile reports 57 published posts but normal visible scrolling exposed 54 unique public links; keep the three-item discrepancy explicit.",
