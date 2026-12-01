@@ -13,6 +13,7 @@ gap is reported honestly on the page instead of stopping publication, and no
 invented material is ever used to fill it.
 
 ## Latest Answers
+- [Why can a resizable BPF hash map reject almost every insert with EBUSY, and why does the rehash not fix it?](/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [Why does an AF-XDP TX checksum offload request end up computed in software in copy mode?](/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
 - [Why can a BPF LRU hash overwrite a key an RCU reader is still comparing, and why is that not a use-after-free?](/ebpf-qa/2026-11-28-lru-hash-element-reuse-rcu-reader/)
 - [Why can a syscall program read past the context buffer it is run with, and why does a tail call into another syscall program decide how big that buffer must be?](/ebpf-qa/2026-11-27-syscall-prog-ctx-size-vs-tail-call-target/)

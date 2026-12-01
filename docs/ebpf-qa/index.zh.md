@@ -6,6 +6,7 @@
 
 ## 最新回答
 
+- [为什么一个可调整大小的 BPF 哈希表几乎拒绝所有插入并报 EBUSY，而 rehash 又救不了它？](/zh/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [为什么 AF-XDP 的发送校验和卸载请求在 copy 模式下最后还是由软件算出来的？](/zh/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
 - [为什么 BPF LRU 哈希能在 RCU 读路径还在比较键的时候就覆写它，而这又不构成 use-after-free？](/zh/ebpf-qa/2026-11-28-lru-hash-element-reuse-rcu-reader/)
 - [为什么一个 syscall 程序能读到运行时上下文缓冲区之外，而一次进入另一个 syscall 程序的尾调用又决定了这个缓冲区要多大？](/zh/ebpf-qa/2026-11-27-syscall-prog-ctx-size-vs-tail-call-target/)
