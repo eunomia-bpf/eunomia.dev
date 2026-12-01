@@ -1,8 +1,17 @@
 # 内容发布滚动队列
 
-> 状态：内部执行 checklist，不发布。更新时间：2026-11-30。
+> 状态：内部执行 checklist，不发布。更新时间：2026-12-01。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
+### 2026-12-01 排期（LA 时区）
+
+- [x] `排队` DEV：`docs/tutorials/40-mysql/README.md`。由 `publish-posts` workflow（run 46542903603，`PUBLISH_PLATFORMS=devto`，`publish_count=1`，`draft_only=false`）在 `2026-12-01T00:13:23Z`（LA 11-30 16:13 PST，+08 12-01 08:13；dispatch 后 job 排队约 3 分钟起，整条 20 秒）从 `draft/media/2026-12-01/40-mysql/devto.md` 发布：<https://dev.to/yunwei37/using-ebpf-to-trace-mysql-queries-234k>（article id 5155150，`tag` `ebpf`/`linux`/`tutorial`/`kernel`，reading_time 4，0 反应 0 评论，DEV 覆盖 84 -> 85/128）。准备稿是英文源文的**逐字节副本**（6,872 字节，sha256 相同）：0 图片、0 表格、0 相对链接、3 个围栏全部带语言标签（1 `bt`、1 `bash`、1 `console`）、无行内围栏粘连、无重复段落、无标点缺陷；上游 `bpf-developer-tutorial` 的 `src/40-mysql/README.md` 与本地英文源 `diff` 为空，因此本篇不需修源。
+- 公开页对账：公开 `body_markdown` 与去 H1 后的准备稿**逐字相同**（仅差 DEV 截掉的结尾换行，6,834 / 6,835 字符）；可见页 1 个精确标题 h1、5 个正文 H2（`Background: MySQL and eBPF`、`Tracing MySQL Queries with eBPF`、`Running the Script`、`What Can We Learn from Tracing MySQL?`、`Conclusion`）、4 个 H3（`MySQL`、`eBPF`、`Explanation of the Script`、`Sample Output`）、0 个 H4、3 个 `pre`（DEV 把 `bt` 重标为 `plaintext`、`bash` 映射为 `shell`、`console` 保留）、0 正文图片、0 表格、0 泄漏围栏、4 个 tag 芯片、`Top comments (0)`、全部外链（`src/40-mysql`、`bpftime`、`bpf-developer-tutorial`、`eunomia.dev/tutorials/`）可达、结尾完整。
+- 额度口径：发布时刻 `2026-12-01T00:13:23Z` = LA `2026-11-30 16:13 PST`，用掉 **LA 11-30 正常额度**（LA 11-30 当日此前无其它发布）；补发缺口仍 0。
+- 进度依据：队列里 23 条知乎任务仍平台级 `阻塞`（可见 Chrome `https://www.zhihu.com/creator` 落 `/signin?next=%2Fcreator`）；掘金 `/creator/home` 仍掉登录（落回 `https://juejin.cn/`）；Medium 仍无 `MEDIUM_API_KEY`，`/me/stories` 显示 `Sign up`/`Sign in` 且 `No stories in draft.`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；DEV 自身 web 会话也掉登录（`/dashboard` 落 `/magic_links/new`），secret-backed workflow 仍是唯一 DEV 通道。X `@yunwei37` 已登录（1,793 -> 1,799 posts）。站点 `/tutorials/40-mysql/` 与 `/zh/tutorials/40-mysql/` 均 200（英文页 1 H1、5 H2、4 H3、3 `pre`、0 表格）。
+- 发布流程：`posts_queue.txt` 写入 1 条（`path`/`tags`）-> commit `991eebc78db` 推送 `main`（推送前本地落后 `origin/main` 5 个提交，rebase 后再推）-> `gh workflow run publish-posts.yml -f platforms=devto -f publish_count=1 -f draft_only=false`；workflow 随后自行推送 `4600fd9bf85` 清空队列。
+- 同次观察（未修）：DEV 副本的 canonical 仍是 DEV 自身（连续第二十九次），根因仍在上游 `media-publisher`。本次公开作者 API 在发布后立即返回 92 篇且**包含** `5155150`、前一天的 `5147628` 与 `5141742`，可见 `/yunwei37` profile 也渲染 92 篇且新文排第一，分钟级列表滞后本次未复现；仍沿用"per-article 端点与公开页才是发布证据"的结论。下一候选 `49-hid`（`devto.json` 无该行；剩余未映射英文 tutorial 还有 `bpftrace-tutorial`）。
+
 ### 2026-11-30 排期（LA 时区）
 
 - [x] `排队` DEV：`docs/tutorials/37-uprobe-rust/README.md`。由 `publish-posts` workflow（run 46327201635，`PUBLISH_PLATFORMS=devto`，`publish_count=1`，`draft_only=false`）在 `2026-11-30T00:47:03Z`（LA 11-29 16:47 PST，+08 11-30 08:47；dispatch 后 job 排队约 37 分钟才起，整条 22 秒）从 `draft/media/2026-11-30/37-uprobe-rust/devto.md` 发布：<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>（article id 5147628，`tag` `ebpf`/`linux`/`tutorial`/`kernel`，reading_time 5，0 反应 0 评论，DEV 覆盖 83 -> 84/128）。准备稿只改两处链接目标：`README.md:15-16` 的 `../30-sslsniff/README.md` 与 `../31-goroutine/README.md` 改写为 `https://eunomia.dev/tutorials/30-sslsniff/`、`https://eunomia.dev/tutorials/31-goroutine/`（均 200），因为 DEV 不解析这种相对 tutorial 路径；其余 7,652 字节不变，源文本身无围栏、标点、粘连段落缺陷，上游 `bpf-developer-tutorial` 的 `src/37-uprobe-rust/README.md` 与本地英文源 `diff` 为空。
@@ -261,7 +270,8 @@
 - 已核定：2026-11-27（+08 运行日 / LA 11-26 额度）DEV 发布 tutorial `24-hide`（run 45915263748，article id 5128109）。
 - 已核定：2026-11-28（+08 运行日 / LA 11-27 额度）DEV 发布 tutorial `28-detach`（run 46088331081，article id 5135832）。
 - 已核定：2026-11-30（+08 运行日 / LA 11-29 额度）巡检完成一条 DEV 发布：tutorial `37-uprobe-rust` 经 `publish-posts` workflow（run 46327201635，`PUBLISH_PLATFORMS=devto`）于 `2026-11-30T00:47:03Z` 公开（<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>，article id 5147628），公开 `body_markdown` 与去 H1 后的准备稿逐字一致（7,620 字符），可见页 1 h1 / 5 H2 / 0 H3 / 0 H4 / 9 `pre`（`rust`x2、`console`x7 语言标签均保留）/ 0 图 / 0 表 / 结尾完整，DEV 覆盖 83 -> 84/128；准备稿只把两个相对 tutorial 链接改写为 eunomia.dev 绝对地址，源文本身无围栏/标点/粘连缺陷；遗留 canonical 仍自指（连续第二十八次）。
-- 剩余队列：知乎 23 条、掘金 0 条、Medium 0 条、DEV 0 条、LinkedIn 0 条，共 23 个平台任务（全部知乎，平台级 `阻塞`）。教程序列中下一个 DEV 缺口为 `40-mysql`，其后是 `49-hid`、`bpftrace-tutorial`。
+- 已核定：2026-12-01（+08 运行日 / LA 11-30 额度）巡检完成一条 DEV 发布：tutorial `40-mysql` 经 `publish-posts` workflow（run 46542903603，`PUBLISH_PLATFORMS=devto`）于 `2026-12-01T00:13:23Z` 公开（<https://dev.to/yunwei37/using-ebpf-to-trace-mysql-queries-234k>，article id 5155150），公开 `body_markdown` 与去 H1 后的准备稿逐字一致（仅差 DEV 截掉的结尾换行，6,834 / 6,835 字符），可见页 1 h1 / 5 H2 / 4 H3 / 0 H4 / 3 `pre`（`bt` 重标为 `plaintext`、`bash` 映射为 `shell`、`console` 保留）/ 0 图 / 0 表 / 结尾完整，DEV 覆盖 84 -> 85/128；准备稿为源文逐字节副本（6,872 字节，sha256 相同），本篇无需修源；公开作者 API 发布后立即 92 篇且含当日新文，列表滞后未复现；遗留 canonical 仍自指（连续第二十九次）。
+- 剩余队列：知乎 23 条、掘金 0 条、Medium 0 条、DEV 0 条、LinkedIn 0 条，共 23 个平台任务（全部知乎，平台级 `阻塞`）。教程序列中下一个 DEV 缺口为 `49-hid`，其后是 `bpftrace-tutorial`。
 
 ## 发布队列
 

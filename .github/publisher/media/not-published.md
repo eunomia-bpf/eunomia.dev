@@ -1,11 +1,25 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-11-30
+Last checked: 2026-12-01
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-01: the `publish-posts` workflow (run 46542903603) published `docs/tutorials/40-mysql/README.md` to DEV
+(<https://dev.to/yunwei37/using-ebpf-to-trace-mysql-queries-234k>, `2026-12-01T00:13:23Z`, article id 5155150)
+from `draft/media/2026-12-01/40-mysql/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
+Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+The artifact is a byte-identical copy of the English sync source (6,872 bytes, same sha256) and so is the upstream
+`bpf-developer-tutorial` copy, so this source needed no repair: 1 H1, 5 body H2, 4 H3, 3 labelled fenced blocks (1 `bt`, 1 `bash`,
+1 `console`), 0 images, 0 tables, no relative links, no fused paragraphs or fence defects. The published `body_markdown` matches
+the artifact after the H1 strip character for character apart from DEV's trimmed trailing newline (6,834 / 6,835 chars), and the
+visible page renders the exact title, the same 5 body H2, 4 H3, 3 `pre` blocks (DEV relabels `bt` as `plaintext` and maps `bash`
+to `shell`), 0 images, 0 tables, 0 leaked fences, 4 tags, 0 reactions, 0 comments and the complete ending. Canonical is still DEV
+self, the twenty-ninth consecutive API syndication with that defect. It used the LA 2026-11-30 normal slot. The public author API
+returned 92 posts immediately after publication, including this copy plus the 2026-11-30 and 2026-11-29 copies, and the rendered
+`/yunwei37` profile listed 92 with this article first, so the minute-scale listing lag did not reproduce this run. Remaining unmapped
+English tutorials for DEV: `49-hid`, `bpftrace-tutorial`.
 2026-11-30: the `publish-posts` workflow (run 46327201635) published `docs/tutorials/37-uprobe-rust/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom>, `2026-11-30T00:47:03Z`, article id 5147628)
 from `draft/media/2026-11-30/37-uprobe-rust/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
