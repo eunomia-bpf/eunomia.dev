@@ -13,6 +13,7 @@ gap is reported honestly on the page instead of stopping publication, and no
 invented material is ever used to fill it.
 
 ## Latest Answers
+- [Why can BPF ring buffer wakeup policy today beat a wakeup coalescing sysctl, and what does each flag actually promise?](/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)
 - [Why can a resizable BPF hash map reject almost every insert with EBUSY, and why does the rehash not fix it?](/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [Why does an AF-XDP TX checksum offload request end up computed in software in copy mode?](/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
 - [Why can a BPF LRU hash overwrite a key an RCU reader is still comparing, and why is that not a use-after-free?](/ebpf-qa/2026-11-28-lru-hash-element-reuse-rcu-reader/)
