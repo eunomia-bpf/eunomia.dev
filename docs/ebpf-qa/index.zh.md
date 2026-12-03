@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [OpenTelemetry 能否承载代理用量记录需要的归属信息，答案的边界究竟在哪里？](/zh/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
 - [为什么 BPF 环形缓冲区现在的唤醒策略就能胜过一个唤醒合并的 sysctl，这个标志到底承诺了什么？](/zh/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)
 - [为什么一个可调整大小的 BPF 哈希表几乎拒绝所有插入并报 EBUSY，而 rehash 又救不了它？](/zh/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [为什么 AF-XDP 的发送校验和卸载请求在 copy 模式下最后还是由软件算出来的？](/zh/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
