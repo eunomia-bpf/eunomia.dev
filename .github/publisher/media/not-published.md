@@ -1,10 +1,24 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-01
+Last checked: 2026-12-03
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
+
+2026-12-03: the `publish-posts` workflow (run 47128898243) published `docs/tutorials/49-hid/README.md` to DEV
+(<https://dev.to/yunwei37/ebpf-tutorial-fixing-broken-hid-devices-without-kernel-patches-2l9h>, `2026-12-03T14:38:24Z`, article id 5176707)
+from `draft/media/2026-12-03/49-hid/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
+Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+The artifact is a byte-identical copy of the English sync source (17,067 bytes, same sha256) and so is the upstream
+`bpf-developer-tutorial` copy, so this source needed no repair: 1 H1, 11 body H2, 3 H3, 14 fenced blocks (9 `c`, 3 `bash`,
+1 unlabeled report-format block DEV relabels `plaintext`), 0 images, 0 tables, no relative links, no fused paragraphs or fence defects.
+The published `body_markdown` matches the artifact after the H1 strip character for character once DEV's mechanical `plaintext`
+relabel is applied, and the visible page renders the exact title, the same 11 body H2, 3 H3, 14 `pre` blocks, 0 images, 0 tables,
+0 leaked fences, 4 tags, 0 reactions, 0 comments and the complete ending. Canonical is still DEV self, the thirtieth consecutive
+API syndication with that defect. It used the LA 2026-12-03 normal slot; the 2026-12-02 patrol did not run (the scheduled workflow
+found an empty queue), so LA 2026-12-01 stays one open catch-up slot. The public author API returned 93 posts immediately after
+publication with 5176707 first, and the rendered profile lists the copy, so the minute-scale listing lag did not reproduce this run.
 
 2026-12-01: the `publish-posts` workflow (run 46542903603) published `docs/tutorials/40-mysql/README.md` to DEV
 (<https://dev.to/yunwei37/using-ebpf-to-trace-mysql-queries-234k>, `2026-12-01T00:13:23Z`, article id 5155150)
