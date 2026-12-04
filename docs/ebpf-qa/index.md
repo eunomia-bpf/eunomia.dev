@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 - [Can OpenTelemetry carry the attributions an agent usage record needs, and where does the answer really stop?](/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
+- [Why do agent usage records end up as a separate record standard rather than OpenTelemetry GenAI attributes?](/ebpf-qa/2026-12-03-usage-records-record-standard-versus-conventions/)
 - [Why can BPF ring buffer wakeup policy today beat a wakeup coalescing sysctl, and what does each flag actually promise?](/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)
 - [Why can a resizable BPF hash map reject almost every insert with EBUSY, and why does the rehash not fix it?](/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [Why does an AF-XDP TX checksum offload request end up computed in software in copy mode?](/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)

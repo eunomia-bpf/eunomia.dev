@@ -6,6 +6,7 @@
 
 ## 最新回答
 - [OpenTelemetry 能否承载代理用量记录需要的归属信息，答案的边界究竟在哪里？](/zh/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
+- [为什么智能体用量记录最终是独立的记录标准，而不是 OpenTelemetry GenAI 属性？](/zh/ebpf-qa/2026-12-03-usage-records-record-standard-versus-conventions/)
 - [为什么 BPF 环形缓冲区现在的唤醒策略就能胜过一个唤醒合并的 sysctl，这个标志到底承诺了什么？](/zh/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)
 - [为什么一个可调整大小的 BPF 哈希表几乎拒绝所有插入并报 EBUSY，而 rehash 又救不了它？](/zh/ebpf-qa/2026-11-30-rhashtab-fold-seed-rehash-broken/)
 - [为什么 AF-XDP 的发送校验和卸载请求在 copy 模式下最后还是由软件算出来的？](/zh/ebpf-qa/2026-11-29-af-xdp-tx-checksum-offload-copy-mode/)
