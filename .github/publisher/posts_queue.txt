@@ -1,0 +1,1 @@
+{"path": "draft/media/2026-12-04/bpftrace-tutorial/devto.md", "tags": ["ebpf", "linux", "tutorial", "kernel"]}
