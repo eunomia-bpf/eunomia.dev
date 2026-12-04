@@ -1,10 +1,24 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-03
+Last checked: 2026-12-04
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
+
+2026-12-04: the `publish-posts` workflow (run 47310741139) published `docs/tutorials/bpftrace-tutorial/README.md` to DEV
+(<https://dev.to/yunwei37/the-bpftrace-one-liner-tutorial-552l>, `2026-12-04T09:53:41Z`, article id 5182707)
+from `draft/media/2026-12-04/bpftrace-tutorial/devto.md`, so it is no longer a pending DEV source and the DEV gap list is now empty; Medium
+still has no copy of this source, and Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+The artifact is a byte-identical copy of the English sync source (17,511 bytes, same sha256) and the upstream
+`bpf-developer-tutorial` copy is sha-identical, so this source needed no repair: 1 title H1 + 12 lesson H1s, 12 unlabeled fenced blocks,
+0 images, 0 tables, no relative links, no fused paragraphs or punctuation defects. The published `body_markdown` (17,509 chars)
+matches the artifact after the H1 strip character for character once DEV's mechanical `bpf` label on every unlabeled fence is applied
+(minus DEV's trimmed trailing newline), and the visible page renders the exact title, 12 lesson H1s, 12 `pre` blocks, 0 images,
+0 tables, 0 leaked fences, 4 tags, 0 reactions, 0 comments and the complete ending. Canonical is still DEV self, the thirty-first
+consecutive API syndication with that defect. It used the LA 2026-12-04 normal slot; the LA 12-01 catch-up gap stays pending because DEV
+was the only eligible platform today. The public author API still returned 93 posts without the new id minutes after publication;
+the per-article endpoint and the visible page serve it, so the listing lag reproduced again this run.
 
 2026-12-03: the `publish-posts` workflow (run 47128898243) published `docs/tutorials/49-hid/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-tutorial-fixing-broken-hid-devices-without-kernel-patches-2l9h>, `2026-12-03T14:38:24Z`, article id 5176707)
