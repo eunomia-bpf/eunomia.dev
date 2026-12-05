@@ -13,6 +13,7 @@ gap is reported honestly on the page instead of stopping publication, and no
 invented material is ever used to fill it.
 
 ## Latest Answers
+- [Why can an fexit program on a socket release function read a freed socket, and what makes the helper call stop being safe?](/ebpf-qa/2026-12-04-fexit-socket-helper-after-free/)
 - [Can OpenTelemetry carry the attributions an agent usage record needs, and where does the answer really stop?](/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
 - [Why do agent usage records end up as a separate record standard rather than OpenTelemetry GenAI attributes?](/ebpf-qa/2026-12-03-usage-records-record-standard-versus-conventions/)
 - [Why can BPF ring buffer wakeup policy today beat a wakeup coalescing sysctl, and what does each flag actually promise?](/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)

@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么 fexit 程序挂在一个 socket 释放函数上会读到已释放的 socket，又是什么让这次 helper 调用不再安全？](/zh/ebpf-qa/2026-12-04-fexit-socket-helper-after-free/)
 - [OpenTelemetry 能否承载代理用量记录需要的归属信息，答案的边界究竟在哪里？](/zh/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
 - [为什么智能体用量记录最终是独立的记录标准，而不是 OpenTelemetry GenAI 属性？](/zh/ebpf-qa/2026-12-03-usage-records-record-standard-versus-conventions/)
 - [为什么 BPF 环形缓冲区现在的唤醒策略就能胜过一个唤醒合并的 sysctl，这个标志到底承诺了什么？](/zh/ebpf-qa/2026-12-01-ringbuf-wakeup-policy-vs-coalescing-sysctl/)
