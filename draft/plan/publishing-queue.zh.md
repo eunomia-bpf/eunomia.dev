@@ -1,8 +1,15 @@
 # 内容发布滚动队列
 
-> 状态：内部执行 checklist，不发布。更新时间：2026-12-04。
+> 状态：内部执行 checklist，不发布。更新时间：2026-12-05。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
+
+### 2026-12-05 排期（LA 时区）
+
+- 本轮无发布。运行时刻 `2026-12-05T00:05Z`（+08 12-05 08:05）= LA `2026-12-04 16:05 PST`：LA 12-04 正常额度已由 DEV `bpftrace-tutorial`（12-04 01:53 PST）用掉；LA 12-05 额度尚未开启（08:00 UTC 后）且当前无任何可执行发布任务，保持完整。LA 12-01 补发缺口仍 1 条，无可执行平台（唯一有任务的知乎平台级 `阻塞`，DEV 候选缺口为 0），保持待核销。
+- 会话实测（可见 Chrome，CDP 9222 健康，`Chrome/146.0.7680.31`）：知乎 `/creator` 仍落 `/signin?next=%2Fcreator`，cookie 仅匿名标识（`d_c0`/`_xsrf`/`_zap`/`captcha_session_v2`/`BEC`/`gdxidpyhxdE` 等），无 `z_c0`，23 条知乎任务保持平台级 `阻塞`，恢复条件不变（用户在该可见 profile 完成知乎登录）；掘金 `/creator/home` 落回 `https://juejin.cn/`，12-03/12-04 连续两天存活的 4 个会话键（`sessionid_ss`/`store:country_code`/`et_t`/`TEA_CACHE`）本轮已消失（队列掘金任务为 0，无影响）；Medium `/me/stories` 仍被 Cloudflare `Just a moment...` 拦截且无 `MEDIUM_API_KEY`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；DEV 自身 web 会话掉登录（`/dashboard` 落 `/magic_links/new`），secret-backed workflow 仍是唯一 DEV 通道；**X 会话本轮掉登录**（`x.com/home` 落 `https://x.com/` 未登录首页），X 表现观察与三条观点回复的复评暂停，待用户在该可见 Chrome 重新登录。
+- 监控（eunomia-social-radar 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：DEV `bpftrace-tutorial` 副本 ~14h 仍 0 反应 0 评论、结构完整，canonical 自指维持第 31 次（本轮无新发布，无第 32 次可记）；HN 新第三方 echo `50766386`（polyrand，2026-12-04T20:30Z，`Ebpfos: Compile Linux into eBPF`，2 分 0 评论），`50755000` 涨至 12 分且标题已改为 `eBPFOS: Compile Linux into eBPF and make it a dynamically composable OS`（仓库 README H1 现为 `# eBPFOS`），两帖均无评论、无需回应；Medium `5001bb9afab6`/`59aff1cc69a5` 仍 403；站点四个已知英文源缺陷不变。`check_media_ledger.py` exit 0（基线维持 12-04：DEV 87/128 等）。
+- 下一步：知乎会话恢复后从首条 `排队` `docs/blog/posts/agentcgroup-characterization.zh.md` 继续（沿用 `draft/media/2026-09-02/agentcgroup-characterization/zhihu.md`）；其余平台无候选缺口。真实异常（X 掉登录、掘金会话回退）与监控细节见 `draft/media/2026-12-05/run-log.md`。
 
 ### 2026-12-04 排期（LA 时区）
 
