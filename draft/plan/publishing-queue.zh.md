@@ -1,8 +1,16 @@
 # 内容发布滚动队列
 
-> 状态：内部执行 checklist，不发布。更新时间：2026-12-05。
+> 状态：内部执行 checklist，不发布。更新时间：2026-12-06。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
+
+
+### 2026-12-06 排期（LA 时区）
+
+- 本轮无发布。手动巡检，运行时刻 `2026-12-06T00:01–00:06Z`（+08 12-06 08:01–08:06）= LA `2026-12-05 16:01–16:06 PST`：LA 12-05 正常额度全天无可执行任务（唯一有队列任务的知乎平台级 `阻塞`，其余平台候选为 0），按“没有可执行任务的日期不产生补发额度”不新增缺口；LA 12-01 补发缺口仍 1 条，无可执行平台，保持待核销。定时 `publish-posts` 下次周二 12-08 运行，`posts_queue.txt` 为空、DEV 无候选，空转无影响。
+- 会话实测（可见 Chrome；本轮 CDP 9222 起始失效——`runuser` symlink 随容器重启再次丢失，`sudo -n ln -sfn /usr/sbin/runuser /usr/local/bin/runuser` 修复后 supervisor 于 `08:01:43Z` 起 `Chromium ready on 127.0.0.1:9222, pid=5846`，`Chrome/146.0.7680.31`）：知乎 `/creator` 仍落 `/signin?next=%2Fcreator`，cookie 仅匿名标识（`d_c0`/`_xsrf`/`_zap`/`captcha_session_v2`/`BEC`/`gdxidpyhxdE`/`Hm_*`/`HMACCOUNT`/`__snaker__id`），无 `z_c0`，23 条知乎任务保持平台级 `阻塞`，恢复条件不变（用户在该可见 profile 完成知乎登录）；掘金 `/creator/home` 落回 `https://juejin.cn/`，无 `sessionid_ss`（会话回退持续，队列掘金任务为 0，无影响）；Medium `/me/stories` 仍被 Cloudflare `Just a moment...` 拦截且无 `MEDIUM_API_KEY`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；DEV 自身 web 会话掉登录（`/dashboard` 落 `/magic_links/new`），secret-backed workflow 仍是唯一 DEV 通道；X 仍未登录（`x.com/home` 落 `https://x.com/` 未登录首页，cookie 无 `auth_token`），X 表现观察继续暂停。
+- 监控（eunomia-social-radar 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：DEV `bpftrace-tutorial` 副本 ~38h 仍 0 反应 0 评论、结构完整，canonical 自指维持第 31 次（本轮无新发布，无第 32 次可记）；HN `50755000`（12 分）出现首条评论（jimbobbam，`2026-12-05T13:44Z`，`Interesting. But why?`），为真实动机类提问、回复候选已记录，但 HN 回复不属发布授权且队列记“Hacker News 暂不发”，未回应；`50766386` 仍 2 分 0 评论；无新第三方 echo；Medium `5001bb9afab6`/`59aff1cc69a5` 仍 403；站点四个已知英文源缺陷不变。`check_media_ledger.py` exit 0。
+- 下一步：知乎会话恢复后从首条 `排队` `docs/blog/posts/agentcgroup-characterization.zh.md` 继续（沿用 `draft/media/2026-09-02/agentcgroup-characterization/zhihu.md`）；HN `50755000` 首条评论的回复候选待用户明确授权；X 恢复登录后复测。真实异常（CDP 失效复现）与监控细节见 `draft/media/2026-12-06/run-log.md`。
 
 ### 2026-12-05 排期（LA 时区）
 
