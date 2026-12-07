@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-12-06 16:29 UTC`
+Generated: `2026-12-07 20:54 UTC`
 
 ## Collection health
 
@@ -14,26 +14,26 @@ Generated: `2026-12-06 16:29 UTC`
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `185 ms`.
+- Homepage: `200` in `238 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `978`.
+- Sitemap entries observed: `980`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
 - Active, non-fork repositories: `102`.
-- Current stars: `10797`; forks: `1400`; open issue/PR records: `398`.
+- Current stars: `10828`; forks: `1403`; open issue/PR records: `407`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4352 | 609 | 21 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1630 | 197 | 170 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4352 | 610 | 23 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1630 | 197 | 174 |
 | [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 29 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 819 | 124 | 41 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 821 | 124 | 43 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 455 | 35 | 4 |
-| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 347 | 17 | 3 |
+| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 373 | 18 | 3 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 278 | 26 | 4 |
-| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 73 |
+| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 74 |
 
 ## DEV publication surface
 
