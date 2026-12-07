@@ -13,6 +13,8 @@ gap is reported honestly on the page instead of stopping publication, and no
 invented material is ever used to fill it.
 
 ## Latest Answers
+
+- [Why can installing the TLS ULP on a socket that is in a sockmap make close spin forever, and who is allowed to win that race?](/ebpf-qa/2026-12-06-ktls-ulp-sockmap-close-hang/)
 - [Why can no BPF hook today reject one passed file descriptor on the AF UNIX send path, and what must a per-file send verdict guarantee?](/ebpf-qa/2026-12-05-af-unix-scm-rights-per-file-send-verdict/)
 - [Why can an fexit program on a socket release function read a freed socket, and what makes the helper call stop being safe?](/ebpf-qa/2026-12-04-fexit-socket-helper-after-free/)
 - [Can OpenTelemetry carry the attributions an agent usage record needs, and where does the answer really stop?](/ebpf-qa/2026-12-02-otel-attributes-vs-agent-usage-records/)
