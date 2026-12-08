@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-12-07 20:54 UTC`
+Generated: `2026-12-08 19:38 UTC`
 
 ## Collection health
 
@@ -14,24 +14,24 @@ Generated: `2026-12-07 20:54 UTC`
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `238 ms`.
+- Homepage: `200` in `150 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `980`.
+- Sitemap entries observed: `982`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
 - Active, non-fork repositories: `102`.
-- Current stars: `10828`; forks: `1403`; open issue/PR records: `407`.
+- Current stars: `10840`; forks: `1405`; open issue/PR records: `415`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4352 | 610 | 23 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1630 | 197 | 174 |
-| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 29 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 821 | 124 | 43 |
-| [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 455 | 35 | 4 |
-| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 373 | 18 | 3 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4354 | 610 | 25 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1631 | 197 | 174 |
+| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 30 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 824 | 125 | 45 |
+| [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 455 | 35 | 5 |
+| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 379 | 19 | 3 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 278 | 26 | 4 |
 | [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 74 |
 
