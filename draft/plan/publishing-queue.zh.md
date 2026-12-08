@@ -1,9 +1,17 @@
 # 内容发布滚动队列
 
-> 状态：内部执行 checklist，不发布。更新时间：2026-12-07。
+> 状态：内部执行草案，不发布。更新时间：2026-12-08。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
 
+
+
+### 2026-12-08 排期（LA 时区）
+
+- 本轮无发布。手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），运行时刻 `2026-12-08T00:02–00:10Z`（+08 12-08 08:02–08:10）= LA `2026-12-07 16:02–16:10 PST`：LA 12-07 正常额度全天无可执行任务（唯一有队列任务的知乎平台级 `阻塞`，其余平台候选为 0），按“没有可执行任务的日期不产生补发额度”不新增缺口；LA 12-01 补发缺口仍 1 条，无可执行平台，保持待核销。定时 `publish-posts` 今日周二 12-08 运行，`posts_queue.txt` 为空、DEV 无候选，空转无影响。
+- 会话实测（可见 Chrome；本轮 CDP 9222 起始即健康，`Chrome/146.0.7680.31` 承 12-07 修复的 `pid=25417` 实例，`runuser` symlink 缺陷本次未复现）：知乎 `/creator` 仍落 `/signin?next=%2Fcreator`，cookie 仅匿名标识（`d_c0`/`_xsrf`/`_zap`/`captcha_session_v2`/`BEC`/`gdxidpyhxdE`/`Hm_*`/`HMACCOUNT`/`__snaker__id`），无 `z_c0`，23 条知乎任务保持平台级 `阻塞`，恢复条件不变（用户在该可见 profile 完成知乎登录）；掘金 `/creator/home` 落回 `https://juejin.cn/`，无 `sessionid_ss`（队列掘金任务为 0，无影响）；Medium `/me/stories` 仍被 Cloudflare `Just a moment...` 拦截（403）且本地无 `MEDIUM_API_KEY`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；DEV web 会话掉登录（`/dashboard` 落 `/magic_links/new`）、本地无 `DEV_TO_API_KEY`，secret-backed workflow 仍是唯一 DEV 通道（DEV 候选 0）；X 仍掉登录（`x.com/home` 落未登录首页，cookie 无 `auth_token`）。
+- 监控（eunomia-social-radar 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：DEV `bpftrace-tutorial` 副本 ~86h 仍 0 反应 0 评论、结构完整（13 H1 / 12 `pre` / 4 tag）、canonical 自指维持第 31 次（本轮无新发布，无第 32 次可记）；HN `50755000`（12 分 2 评论）与 `50766386`（2 分 0 评论）均无变化，动机提问已由用户本人 12-06 帖内回答，无待办；无新第三方 echo（hn.algolia.com 可见检索 `eunomia` 31 / `ebpfos` 6，与 12-07 一致）；Medium `5001bb9afab6`/`59aff1cc69a5` 仍 403；站点四个已知英文源缺陷不变。`check_media_ledger.py` exit 0。
+- 下一步：知乎会话恢复后从首条 `排队` `docs/blog/posts/agentcgroup-characterization.zh.md` 继续（沿用 `draft/media/2026-09-02/agentcgroup-characterization/zhihu.md`）；X 恢复登录后复测；HN 无待办。监控细节见 `draft/media/2026-12-08/run-log.md`。
 
 ### 2026-12-07 排期（LA 时区）
 
