@@ -104,11 +104,16 @@
   image through `media2.dev.to/dynamic/image/...format=auto/<encoded url>`;
   for an external `.svg` that proxy answers `200 image/webp` while returning
   the raw SVG bytes, and Chromium refuses the mismatch, leaving an empty box
-  (`naturalWidth: 0`). `format=png` on the same proxy returns
-  `image/svg+xml` and renders, but the artifact cannot set that flag. So
-  rasterize SVG figures to PNG and publish the PNG URL, or upload them
-  through the web editor; check `naturalWidth` on each image, not just
-  `complete`.
+  (`naturalWidth: 0`). `format=png` on the same proxy returns a decodable image
+  (re-measured 2026-12-11 in the visible browser: 1200x242/262/302 against the
+  source SVGs), but the artifact cannot set that flag on DEV's own wrapper.
+  Two workarounds: rasterize the figure to PNG and publish the PNG URL, or
+  publish a URL already pre-wrapped as `...format=png/<encoded svg>` — DEV's
+  outer `format=auto` wrap then still decodes (measured 800x400 for a
+  1200x262 source), so the figure survives, but that outer wrap resizes to
+  DEV's own canvas and can crop: after publishing, open the public page and
+  check each image's rendered box, not just `naturalWidth` or `complete`.
+  Editor upload remains the option with no size risk.
 - A freshly published URL can answer `404: Page Not Found` for over an hour
   while the article is already live: the per-article API, the author RSS feed,
   `/api/articles?tag=…`, and the profile HTML still list it, and other Fastly

@@ -1,10 +1,19 @@
 # 内容发布滚动队列
 
-> 状态：内部执行草案，不发布。更新时间：2026-12-08。
+> 状态：内部执行草案，不发布。更新时间：2026-12-11。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
 
 
+
+### 2026-12-11 排期（LA 时区）
+
+- 本轮无发布。手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），运行时刻 `2026-12-11T00:05–01:20Z`（+08 12-11 08:05–09:20）= LA `2026-12-10 16:05–17:20 PST`：LA 12-09 与 12-10 正常额度全天无可执行任务（唯一有队列任务的知乎平台级 `阻塞`，其余平台候选为 0），按“没有可执行任务的日期不产生补发额度”不新增缺口；LA 12-01 补发缺口仍 1 条，无可执行平台，保持待核销。定时 `publish-posts` 下次周二 12-15 运行，`posts_queue.txt` 为空、DEV 无候选，空转无影响。AgentPProf 仍为 `暂停`（2026-07-23 起记录，见下方“当前状态”），其英文源 `docs/blog/posts/agentpprof-semantic-flamegraph.md` 因此没有 DEV 任务，本轮未发布也未排入（`暂停` 与 `跳过` 同样不授权发布）。
+- 会话实测（可见 Chrome；本轮 CDP 9222 起始即健康，`Chrome/146.0.7680.31` 承 12-07 修复的 `pid=25417` 实例，`runuser` symlink 缺陷连续第二次未复现）：知乎 `/creator` 仍落 `/signin?next=%2Fcreator`，cookie 仅匿名标识（`d_c0`/`_xsrf`/`_zap`/`captcha_session_v2`/`BEC`/`gdxidpyhxdE`/`Hm_*`/`HMACCOUNT`/`__snaker__id`），无 `z_c0`，23 条知乎任务保持平台级 `阻塞`，恢复条件不变（用户在该可见 profile 完成知乎登录）；掘金 `/creator/home` 落回 `https://juejin.cn/`（队列掘金任务为 0，无影响）；DEV web 会话仍掉登录（`/dashboard` 落 `/magic_links/new`）、本地无 `DEV_TO_API_KEY`，secret-backed workflow 仍是唯一 DEV 通道；**Medium 本轮不再命中 Cloudflare 拦截**，`/me/stories` 渲染未登录的 `No stories in draft.` 外壳（登出态，非验证墙），本地仍无 `MEDIUM_API_KEY`；LinkedIn `/in/yunwei37` 仍落 `/authwall`；X 仍掉登录（无 `auth_token`），但公开帖页计数器可读，本轮已补齐 12-08 缺项。
+- 监控（eunomia-social-radar 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：DEV `bpftrace-tutorial` 副本 ~159h 仍 0 反应 0 评论、结构完整（13 H1 / 12 `pre` / 4 tag），canonical 自指维持第 31 次（本轮无新发布）；HN `50755000`（12 分 2 评论，动机提问已由用户本人 12-06 帖内回答）与 `50766386`（2 分 0 评论）均无变化，无待办；hn.algolia.com 可见检索 `eunomia` 31 / `ebpfos` 6 / `eunomia.dev` stories 6，无新第三方 echo（本轮 `web_search` 全 provider 失败，站外检索未覆盖）；Medium `5001bb9afab6` **缺可见 H1 缺陷本次关闭**（已渲染 42px H1），其 Mermaid 源码块与 canonical 自指两缺陷仍在、需登录编辑器会话，`59aff1cc69a5` 仍为改版前 10 H2 结构且表格仍为散文本（数字未变）；站点四个已知英文源缺陷不变。`check_media_ledger.py` exit 0（基线维持 12-04：DEV 87/128 等）。
+- 站点路由核实（纠正本轮一度出现的误报）：带日期的博客路由只有斜杠分段形式有效——`https://eunomia.dev/blog/2026/06/24/agentpprof-semantic-flamegraph/` 返回 200 且含正文与四张 SVG，连测 6 次全 200；短横合并形式 `/blog/2026-06-24/<slug>/` 站点从未生成（`app/lib/content/route-paths.ts` 生成 `/blog/<年>/<月>/<日>/<slug>/`），连测 12 次全 404。**因此不存在站点侧 404 故障，`app-static-pages.yml` 与部署未改动**；带日期 URL 一律从 `sitemap.xml` 取，勿从终端显示抄（同一误判 2026-11-01 已发生过一次，见 `community-feedback.md`）。
+- DEV 外部 SVG 代理复测（可见 Chrome 内渲染实验，承 11-04 缺陷）：`media2.dev.to/dynamic/image/…format=auto/<裸 SVG>` 仍 `naturalWidth 0`（gthulhu `5did` 公开页两张图今日仍 0×0）；同一代理把 `format=auto` 换成 `format=png` 返回可解码图（实测 1200×242 / 262 / 302）；把已经预包成 `…format=png/<SVG>` 的 URL 再交给 DEV 的 `format=auto` 包裹，**能正常解码**，但 DEV 的外层会按自己的画布改写尺寸（1200×262 源实测变 800×400，可能裁切）。结论已并入 `.agents/skills/devto-publisher/references/platform-preferences.md`：预包 `format=png` 是可用的绕开办法，用时必须在公开页核对图片是否被裁。
+- 下一步：知乎会话恢复后从首条 `排队` `docs/blog/posts/agentcgroup-characterization.zh.md` 继续（沿用 `draft/media/2026-09-02/agentcgroup-characterization/zhihu.md`）；Medium 剩余两项缺陷（Mermaid 源码块、canonical 自指）需用户在该可见 profile 登录 Medium 后由编辑器处理；X 恢复登录后补测账号侧指标；HN 无待办。监控与实验细节见 `draft/media/2026-12-11/run-log.md`。
 
 ### 2026-12-08 排期（LA 时区）
 
