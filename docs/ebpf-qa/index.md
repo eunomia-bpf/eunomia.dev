@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why can a uprobe program never read a floating point argument that lives only in a register, and what would a kernel path have to borrow?](/ebpf-qa/2026-12-10-uprobe-cannot-read-float-argument-in-xmm-register/)
 - [Why can installing the TLS ULP on a socket that is in a sockmap make close spin forever, and who is allowed to win that race?](/ebpf-qa/2026-12-06-ktls-ulp-sockmap-close-hang/)
 - [Why can no BPF hook today reject one passed file descriptor on the AF UNIX send path, and what must a per-file send verdict guarantee?](/ebpf-qa/2026-12-05-af-unix-scm-rights-per-file-send-verdict/)
 - [Why can an fexit program on a socket release function read a freed socket, and what makes the helper call stop being safe?](/ebpf-qa/2026-12-04-fexit-socket-helper-after-free/)
