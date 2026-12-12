@@ -68,6 +68,8 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add .github/publisher/posts_queue.txt
           git diff --staged --quiet || git commit -m "Published post and updated queue [skip ci]"
+          # main may have moved while the job ran; replay the queue commit on top of it.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
 
       - name: Push changes
         if: ${{ github.event.inputs.dry_run != 'true' }}
