@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-12-12 00:39 UTC`
+Generated: `2026-12-12 23:14 UTC`
 
 ## Collection health
 
@@ -14,7 +14,7 @@ Generated: `2026-12-12 00:39 UTC`
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `169 ms`.
+- Homepage: `200` in `190 ms`.
 - robots.txt: `200`; sitemap: `200`.
 - Sitemap entries observed: `984`.
 - Canonical URL: `https://eunomia.dev/`.
@@ -22,18 +22,18 @@ Generated: `2026-12-12 00:39 UTC`
 ## GitHub portfolio
 
 - Active, non-fork repositories: `102`.
-- Current stars: `10861`; forks: `1405`; open issue/PR records: `414`.
+- Current stars: `10867`; forks: `1407`; open issue/PR records: `414`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4354 | 610 | 25 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1634 | 198 | 171 |
-| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 30 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4355 | 610 | 25 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1634 | 199 | 169 |
+| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 32 |
 | [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 827 | 125 | 45 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 455 | 35 | 5 |
-| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 392 | 19 | 2 |
+| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 397 | 20 | 2 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 278 | 26 | 4 |
-| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 74 |
+| [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 75 |
 
 ## DEV publication surface
 
