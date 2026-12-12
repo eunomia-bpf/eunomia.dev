@@ -1,11 +1,12 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-04
+Last checked: 2026-12-12
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-12: the `publish-posts` workflow (run 48922040038) published `docs/tutorials/xpu/flamegraph/README.md` to DEV Community (<https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne>, `2026-12-12T04:06:53Z`, article id 5244715), so that English tutorial is no longer an uncovered DEV gap; the queue's earlier claim that the English-tutorial DEV mapping was already complete was wrong and is corrected. The remaining unmapped English tutorials are non-candidates: `18-further-reading` (index/reference page), `tutorials/index.md`, `compatibility.md` (reference pages) and `38-btf-uprobe/test-verify` / `42-xdp-loadbalancer/connect.md` (sub-pages of tutorials whose main page is already published). Zhihu stays blocked (23 tasks, no `z_c0` in the visible profile); Medium, Juejin, LinkedIn and X have 0 queued tasks and no session for account-side checks.
 2026-12-04: the `publish-posts` workflow (run 47310741139) published `docs/tutorials/bpftrace-tutorial/README.md` to DEV
 (<https://dev.to/yunwei37/the-bpftrace-one-liner-tutorial-552l>, `2026-12-04T09:53:41Z`, article id 5182707)
 from `draft/media/2026-12-04/bpftrace-tutorial/devto.md`, so it is no longer a pending DEV source and the DEV gap list is now empty; Medium

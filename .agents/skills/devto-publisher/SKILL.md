@@ -76,8 +76,12 @@ The secret-backed `publish-posts` workflow is the fallback when no
 from `origin/main`, so a queue entry that only exists in the working tree (or in
 an unpushed local commit) publishes nothing: the run logs "No posts in queue to
 publish" and still exits 0. Commit and push the artifact and the queue entry
-first, then dispatch the workflow, and confirm the run log names the expected
-post before treating the run as a publication.
+first, then dispatch the workflow, and confirm the run log names the expected post before treating the run as a publication.
+A dispatched run checks out the `head_sha` it was created on, so editing the artifact after dispatch does not
+change what that run publishes: cancel the queued run and dispatch again from the repaired commit. The run's
+queue-clearing push can also fail with `atomic push failed ... (fetch first)` when `main` advanced while the job
+waited on a runner; the publish still happened, so remove the queue line locally and never re-dispatch to retry
+that push, or the same post publishes twice.
 
 ## Draft Archive
 
