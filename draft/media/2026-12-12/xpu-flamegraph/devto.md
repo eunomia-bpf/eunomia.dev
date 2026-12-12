@@ -709,8 +709,8 @@ You are now equipped with the techniques and tools to diagnose performance bottl
 
 ### Technical Documentation
 
-1. NVIDIA CUPTI Documentation: <https://docs.nvidia.com/cupti/Cupti/index.html>
-2. CUPTI Activity API: <https://docs.nvidia.com/cupti/Cupti/r_main.html#r_activity_api>
+1. NVIDIA CUPTI Documentation: <https://docs.nvidia.com/cupti/index.html>
+2. CUPTI Activity API: <https://docs.nvidia.com/cupti/api/group__CUPTI__ACTIVITY__API.html>
 3. CUPTI ActivityKernel8 Structure: <https://docs.nvidia.com/cupti/api/structCUpti__ActivityKernel8.html>
 4. CUDA Profiling Guide: <https://docs.nvidia.com/cuda/profiler-users-guide/>
 5. Nsight Systems User Guide: <https://docs.nvidia.com/drive/drive-os-5.2.6.0L/nsight-systems/pdf/UserGuide.pdf>
