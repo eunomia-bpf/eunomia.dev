@@ -1,6 +1,6 @@
 # 2026-12-12 内容巡检
 
-- 模式：手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），`2026-12-12T00:02–04:30Z`（+08 12-12 08:02–12:30）= LA `2026-12-11 16:02–20:30 PST`。
+- 模式：手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），`2026-12-12T00:02–04:20Z`（+08 12-12 08:02–12:20）= LA `2026-12-11 16:02–20:20 PST`（含发布等待 GitHub runner 的 02:55–04:07Z）。
 - 子技能：`eunomia-social-radar`（本日 checkpoint 已写入 `.github/publisher/media/community-feedback.md` 的 `### 2026-12-12`，此处不复制）、`devto-publisher`（发布 + 公开页 QA + ledger）。
 
 ## 发布
