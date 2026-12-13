@@ -1,1 +1,0 @@
-{"path": "draft/media/2026-12-13/ai-lean-proof-checking-cost/medium-upload.md", "tags": ["ai", "formal-verification", "programming"]}
