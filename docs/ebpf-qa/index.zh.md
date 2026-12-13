@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么关闭一个旧的 BPF link，会注销掉更新的 io-uring 环刚装上的循环？link 感知的注销必须先比较什么？](/zh/ebpf-qa/2026-12-11-io-uring-bpf-stale-link-unregister/)
 - [为什么 uprobe 程序永远读不到只存在于寄存器里的浮点参数，而内核要补这条路得去借谁的机制？](/zh/ebpf-qa/2026-12-10-uprobe-cannot-read-float-argument-in-xmm-register/)
 - [为什么在一个已进 sockmap 的套接字上安装 TLS ULP 会让 close 永远自旋，这场竞态又该由谁赢？](/zh/ebpf-qa/2026-12-06-ktls-ulp-sockmap-close-hang/)
 - [为什么今天没有任何 BPF 钩子能在 AF UNIX 发送路径上拒绝单个传递的文件描述符，而逐文件的发送裁决必须保证什么？](/zh/ebpf-qa/2026-12-05-af-unix-scm-rights-per-file-send-verdict/)
