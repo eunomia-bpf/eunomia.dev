@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-11-07",
+  "last_checked": "2026-12-13",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-7c5f45691ebd",
+      "status": "confirmed",
+      "date": "2026-12-13",
+      "title": "AI Now Writes Lean Proofs Faster Than Lean Can Check Them",
+      "url": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
+      "canonical_url": null,
+      "source_path": "docs/blog/posts/ai-lean-proof-checking-cost.md",
+      "tags": [
+        "programming",
+        "ai",
+        "formal-verification"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_check",
+      "notes": "Published by the `publish-posts` workflow (run 49050271783) at 2026-12-13T01:19:55Z (LA 2026-12-12 17:19:55 PST) from `draft/media/2026-12-13/ai-lean-proof-checking-cost/medium-upload.md`, the DEV-syndicated source body with two absolute-URL rewrites (figure and `proofserve.pdf` under `eunomia.dev/_content-assets/`) plus one duplicated H1 so that a visible title survives the publisher's H1 strip. The API returned `success: true` and `publishStatus: public` with an empty `canonicalUrl`, so the page self-canonicalizes like every other API story here; setting `canonical_url` needs an editor session. QA ran through the official `medium.com/feed/@yunwei356` item because every medium.com document load in the visible browser stayed behind the Cloudflare interstitial: exact title, the three tags, 1,419 body words against the artifact's 1,441 (difference = the two stripped H1 copies; token ratio 0.9860, only typographic apostrophes differ), 7 body headings matching the 7 source `##`, the one `lean` code block intact, 0 tables, no `<!-- more -->` marker, the figure rehosted live on `cdn-images-1.medium.com` with its alt text (1024x644 from the 1540x968 source), and the 5 external links resolving to Cerebras, SemiAnalysis, the ProofServe repository, its `v0.1.0` tag, and the absolute PDF. DOM-level confirmation of the visible H1 is still outstanding."
+    },
     {
       "id": "medium-d8c070b5bd42",
       "status": "confirmed",
@@ -149,6 +165,7 @@
     }
   ],
   "confirmed_source_urls": {
+    "docs/blog/posts/ai-lean-proof-checking-cost.md": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
     "docs/blog/posts/bpfix.md": "https://medium.com/@yunwei356/why-ebpf-verifier-errors-are-hard-to-fix-the-diagnostic-gap-d7904b9432f0",
     "docs/blog/posts/actplane.md": "https://medium.com/@yunwei356/actplane-pushing-agent-harness-enforcement-down-to-kernel-ebpf-8077f9164a34",
     "docs/blog/posts/agent-check-restore-safety.md": "https://medium.com/@yunwei356/acrfence-preventing-semantic-rollback-attacks-in-agent-checkpoint-restore-b0d00f5e8b7b",
@@ -264,6 +281,14 @@
       "url": "https://medium.com/@yunwei356/can-a-language-model-run-in-linux-ebpf-5001bb9afab6",
       "status": "confirmed",
       "notes": "No Cloudflare interstitial this run, so the story was finally readable: it renders a visible H1 (42px, JSON-LD `article:published_time` 2026-11-06T02:45Z), which closes the missing-visible-title defect open since 2026-11-01. Two defects stay open and both need a signed-in editor session: the `flowchart TD` block is still raw Mermaid inside the single `pre`, and the page still self-canonicalizes while <https://eunomia.dev/blog/2026/09/24/qwen3-ebpf-in-kernel-inference/> answers 200. `/me/stories` renders the signed-out `No stories in draft.` shell (a logged-out state, not a challenge), and `MEDIUM_API_KEY` is absent, so no repair was attempted. Coverage `last_checked` is deliberately not bumped — no source-coverage audit and no publication this run."
+    }
+,
+    {
+      "checked_at": "2026-12-13",
+      "checked_via": "official_rss_feed_and_visible_chrome_public_page",
+      "url": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
+      "status": "confirmed",
+      "notes": "The publication is confirmed and its body verified complete through `medium.com/feed/@yunwei356` (200, no challenge), but every medium.com document load in the visible Chrome profile went back to the Cloudflare `Just a moment...` interstitial this run, including `medium.com/` itself held 35s and a story page held 30s across six loads (Rays a6912ebf9e77e34e through a69157f1fc25e34e); no Turnstile checkbox or iframe ever rendered, so there was nothing to click. That is the opposite of 2026-12-11, when this same profile loaded story pages without a challenge, so the block is intermittent, not a repair gate. DOM-level QA of the visible H1 therefore stays open and the feed plus the API creation record is the QA basis recorded here. `/feed/@yunwei356` is the reliable challenge-free read channel for this account and should be preferred over `/format=json` (403) and the story HTML (403 or interstitial) when checking a published body."
     }
   ],
   "references": [],

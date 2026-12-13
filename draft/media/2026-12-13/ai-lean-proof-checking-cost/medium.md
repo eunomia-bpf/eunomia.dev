@@ -64,7 +64,23 @@ in `.github/publisher/posts_queue.txt`, published with
 - [x] `medium-upload.md` differs from the source by exactly the two URL rewrites and the
       duplicated H1; both rewritten targets probed 200 before publishing.
 - [x] `publish.py` preview shows the exact title and a body that begins with the visible H1.
-- [ ] Official creation recorded by the `publish-posts` run log (`publishStatus` / Medium URL).
-- [ ] Public-page QA of the live story: visible H1, complete body, 7 body H2, the `lean`
-      code block, the figure loaded, the two rewritten links resolving, three tags.
-- [ ] Medium ledger, `published.md`, `not-published.md`, and the rolling queue updated.
+- [x] Official creation recorded by the `publish-posts` run log (run 49050271783, exit 0):
+      `platform: medium`, `success: true`, `id: 7c5f45691ebd`,
+      `url: https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd`,
+      `publishStatus: public`, `publishedAt: 2026-12-13T01:19:55Z` (LA 2026-12-12 17:19:55 PST),
+      `canonicalUrl: ""`, tags `programming`/`ai`/`formal-verification`; queue cleared by the workflow.
+- [x] Body QA, through the official `medium.com/feed/@yunwei356` item rather than the page DOM:
+      every medium.com document load in the visible Chrome profile stayed on the Cloudflare
+      `Just a moment...` interstitial across six attempts (Rays `a6912ebf9e77e34e` …
+      `a69157f1fc25e34e`, including `medium.com/` held 35 s with no Turnstile widget to click),
+      while the feed served 200 with no challenge. It carries the exact title, the three tags,
+      1,419 body words against this artifact's 1,441 (token ratio 0.9860; the only differences are
+      the two stripped H1 copies and typographic apostrophes), 7 body headings matching the 7
+      source `##`, the one `lean` code block intact, 0 tables, no `<!-- more -->` marker, the figure
+      rehosted live on `cdn-images-1.medium.com` (1024x644, alt text intact) and the 5 external links
+      resolving to Cerebras, SemiAnalysis, the ProofServe repository, its `v0.1.0` tag, and the
+      absolute PDF. Outstanding: DOM-level confirmation of the rendered H1 size and the on-page
+      heading hierarchy, which needs the interstitial to clear or a signed-in session.
+- [x] Medium ledger (`medium-7c5f45691ebd` + `confirmed_source_urls` + `last_checked`),
+      `published.md`, `not-published.md`, `sources.json`, and the rolling queue updated;
+      `check_media_ledger.py` exits 0 with Medium 69/128.
