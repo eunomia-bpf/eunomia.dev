@@ -72,7 +72,14 @@ exception instead of risking duplicate stories.
    Rewrite, translate, shorten, expand, reorder, or split it only when the user
    explicitly asks for that specific publication.
 6. Include the visible article H1 inside the API `content`; the API `title`
-   field controls listing and SEO metadata but does not render the story title.
+   field controls listing and SEO metadata and does not render a story heading.
+   Two mechanics decide what survives: `.github/publisher/publish.py` moves the
+   artifact's first H1 into `title` and sends the rest as `content`, so duplicate
+   the H1 in the upload artifact — the copy the script strips becomes the listing
+   title, the copy that stays is the only heading `content` carries. And the story
+   title never appears in `content:encoded` on this account's feed, so verify the
+   rendered title on the public page itself; a body with no title heading is
+   normal and proves nothing either way (`7c5f45691ebd`, 2026-12-13).
    If Medium rejects otherwise valid Markdown with parser error `2012`, convert
    the prepared artifact to semantic HTML and publish with
    `contentFormat: "html"`. Keep no more than three tags because Medium ignores

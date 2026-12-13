@@ -99,6 +99,14 @@
   Cloudflare verification interstitial that also logs the editor out
   (`/p/<id>/edit` redirects to `/m/signin`), which blocks the repair until the
   session recovers.
+- The Cloudflare interstitial can block every medium.com document load for a whole
+  session, account and profile included, and then clear on its own a day later. When it
+  does, `https://medium.com/feed/@<handle>` still answers 200 with no challenge and carries
+  the complete rendered body, which is the reliable read channel for title, tags, headings,
+  code blocks, tables, rehosted image URLs, and outbound links (`/format=json` and the story
+  HTML answer 403 instead). Diff that body against the upload artifact to close body QA; the
+  feed never carries the story title, so the visible title block still needs the page or a
+  signed-in editor session and should stay open, not be inferred from the feed.
 - Prefer readable list/prose fallbacks over fragile Markdown tables when Medium
   import flattens table rows into separate paragraphs.
 - Check that the story does not read as sponsored content or a PR release.
