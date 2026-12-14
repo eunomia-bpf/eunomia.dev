@@ -1,1 +1,0 @@
-{"path": "draft/media/2026-12-14/schedcp-agentic-os/medium-upload.md", "tags": ["ebpf", "linux", "ai"]}
