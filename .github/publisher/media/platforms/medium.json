@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-13",
+  "last_checked": "2026-12-14",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-0f0a7e11dd73",
+      "status": "confirmed",
+      "date": "2026-12-14",
+      "title": "Can an AI Agent Tune the Linux Scheduler? Inside SchedCP and sched-agent",
+      "url": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
+      "canonical_url": null,
+      "source_path": "docs/blog/posts/schedcp-agentic-os.md",
+      "tags": [
+        "ai",
+        "linux",
+        "ebpf"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_check",
+      "notes": "Published by the `publish-posts` workflow (run 49182794490) at 2026-12-14T00:09:04Z (LA 2026-12-13 16:09:04 PST) from `draft/media/2026-12-14/schedcp-agentic-os/medium-upload.md`, the English source body with two mechanical changes only: one duplicated H1, so a visible title survives the publisher's H1 strip, and the design figure rewritten to `https://eunomia.dev/_content-assets/docs/blog/posts/imgs/schedcp-design.png`, because a relative path cannot resolve from a Medium page. The API returned `success: true` and `publishStatus: public` with an empty `canonicalUrl`, so the page self-canonicalizes like every other API story here and setting `canonical_url` still needs an editor session. The publication closes the Medium gap for a source whose DEV copy `4cj0` has been live since 2026-11-06, and the duplicate check had already ruled out any earlier Medium copy (absent from this ledger, from `published.md`, and from the account feed). QA ran through the official `medium.com/feed/@yunwei356` item, which appeared about seven minutes after publication: exact title, `pubDate` equal to the API timestamp, tags `ai`/`linux`/`ebpf`, and a body of 1,821 words against the 1,830 sent, character similarity 0.9914 across 39 difference blocks, every one of them a known mechanical transform (both H1 copies consumed as the story title, `<!-- more -->` dropped, ASCII apostrophes and quotes set as typographic, spacing introduced after inline code). Six `<h4>` match the source's six `##` headings, there is no `<pre>` and no table because this source has none, no Mermaid residue survives, the figure re-hosted to `cdn-images-1.medium.com/max/788/0*R2vQRLHIRt7vJ7K3.png` (200, `image/png`, 788x600, 149,697 bytes from a 181,486-byte source of the same pixel size) with its alt text preserved, and all four external links (arXiv 2509.01245, the SchedCP repository, the kernel `sched_ext` documentation, Model Context Protocol) answer 200. DOM-level QA of the visible H1 stays open: every medium.com document load in the visible browser this run returned the Cloudflare `Just a moment...` interstitial with no Turnstile widget, the same intermittent block recorded on 2026-12-13."
+    },
     {
       "id": "medium-7c5f45691ebd",
       "status": "confirmed",
@@ -165,6 +181,7 @@
     }
   ],
   "confirmed_source_urls": {
+    "docs/blog/posts/schedcp-agentic-os.md": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
     "docs/blog/posts/ai-lean-proof-checking-cost.md": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
     "docs/blog/posts/bpfix.md": "https://medium.com/@yunwei356/why-ebpf-verifier-errors-are-hard-to-fix-the-diagnostic-gap-d7904b9432f0",
     "docs/blog/posts/actplane.md": "https://medium.com/@yunwei356/actplane-pushing-agent-harness-enforcement-down-to-kernel-ebpf-8077f9164a34",
@@ -289,6 +306,13 @@
       "url": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
       "status": "confirmed",
       "notes": "The publication is confirmed and its body verified complete through `medium.com/feed/@yunwei356` (200, no challenge), but every medium.com document load in the visible Chrome profile went back to the Cloudflare `Just a moment...` interstitial this run, including `medium.com/` itself held 35s and a story page held 30s across six loads (Rays a6912ebf9e77e34e through a69157f1fc25e34e); no Turnstile checkbox or iframe ever rendered, so there was nothing to click. That is the opposite of 2026-12-11, when this same profile loaded story pages without a challenge, so the block is intermittent, not a repair gate. DOM-level QA of the visible H1 therefore stays open and the feed plus the API creation record is the QA basis recorded here. `/feed/@yunwei356` is the reliable challenge-free read channel for this account and should be preferred over `/format=json` (403) and the story HTML (403 or interstitial) when checking a published body."
+    },
+    {
+      "checked_at": "2026-12-14",
+      "checked_via": "official_rss_feed_and_visible_chrome_public_page",
+      "url": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
+      "status": "confirmed",
+      "notes": "The new story and the two older defect stories (`5001bb9afab6`, `59aff1cc69a5`) all returned the Cloudflare `Just a moment...` interstitial in the visible Chrome profile across seven loads (Rays a698fef4fa7d6803, a698ff413bda6803, a698ffa01f7c6803, a698ffff2aba6803, a69906ed9fb66803, a6990746ec656803); no checkbox or iframe ever rendered, so there was nothing to click, and the block stayed intermittent rather than becoming a repair gate. `medium.com/feed/@yunwei356` is not behind the wall and carried the item within about seven minutes (200, no challenge), so the feed item plus the API creation record is the QA basis recorded here, and the DOM-level H1 check is left open, never recorded as passed. The feed still lists 10 items and the new one shows no title inside `content:encoded`, which is how every post on this account behaves, so that is not a defect either. Coverage moved from 69/128 to 70/128; the only remaining unmapped English blog sources are `docs/blog/posts/agent-work-unit.md`, a daily-analysis research post that the patrol never publishes, and `docs/blog/posts/agentpprof-semantic-flamegraph.md`, whose AgentPProf work is paused, so the ledger no longer names an eligible Medium gap for the patrol to fill. The two editor-side repairs (raw Mermaid and `canonical_url`) stay gated on the operator signing in to Medium in the visible profile."
     }
   ],
   "references": [],

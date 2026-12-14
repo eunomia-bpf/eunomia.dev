@@ -1,6 +1,6 @@
 # Media Publishing Notes
 
-Last checked: 2026-12-13
+Last checked: 2026-12-14
 
 This folder records cross-platform publishing state, public-page QA, and
 community feedback for eunomia.dev content.

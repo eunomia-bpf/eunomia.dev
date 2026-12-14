@@ -1,6 +1,6 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-13
+Last checked: 2026-12-14
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
@@ -324,8 +324,11 @@ each entry after a successful publish.
 2026-11-06: the `publish-posts` workflow published `docs/blog/posts/schedcp-agentic-os.md`
 to DEV (<https://dev.to/yunwei37/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-4cj0>,
 `2026-11-06T10:44:00Z`) from `draft/media/2026-11-06/schedcp-agentic-os/devto.md`, so it is no longer a
-pending DEV source; its Medium copy is still unpublished. The run used the LA 2026-11-06 normal slot,
-entered in `draft/plan/publishing-queue.zh.md`.
+pending DEV source; its Medium copy was published on 2026-12-14T00:09:04Z
+(<https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73>,
+`medium-0f0a7e11dd73`), so neither platform copy of this source is pending; the Medium run used the
+LA 2026-12-13 normal slot, entered in `draft/plan/publishing-queue.zh.md`. The DEV run above used the
+LA 2026-11-06 normal slot.
 
 2026-11-04: the scheduled `publish-posts` workflow published `docs/blog/posts/gthulhu-vllm-cpu-pressure.md`
 to DEV (<https://dev.to/yunwei37/when-does-cpu-scheduling-help-ai-inference-5did>, `2026-11-05T01:39:39Z`),

@@ -121,6 +121,13 @@ and mobile/narrow rendering is usable when practical. If the public page exposes
 a formatting issue, edit the published story through the web UI and repeat the
 public-page check.
 
+Two mechanics of the re-hosted asset matter when QA runs from a shell instead of the
+browser: `cdn-images-1.medium.com/max/...` answers `301` to the plain URL and `403` to a
+fetch that sends no browser user agent, so follow redirects and send one or the image
+reads as a false failure; and the account feed takes minutes to carry a new story
+(`0f0a7e11dd73` appeared about seven minutes after publication, 2026-12-14), so one
+empty poll is not evidence that the publish failed.
+
 Medium API conversion or import is allowed to preserve the canonical body, but
 it is not safe to trust blindly. Specifically check whether titles carried the
 source site suffix such as `| eunomia`, whether Markdown tables were flattened into
