@@ -23,7 +23,7 @@
 - Bing 近期过滤的正确形态是 `qft=+filterui:age-lt10080`；`filters=ex1%3A%22ez5…%22` 形态会静默忽略日期参数、返回 2024 年 4 月的结果。命中链接也不能读渲染文本，需解码 `?u=a1…` 的 base64 目标——本轮 10 条解码后全是我方站点或同名账号，第三方 0 条。
 - 浏览器栈第 9 次连续检查无需修复：`Chrome/146.0.7680.31` 在 `127.0.0.1:9222`，supervisor 日志尾部自 `2026-12-14 08:00:53 … Chromium ready on 127.0.0.1:9222, pid=43111` 未变，`/usr/local/bin/runuser` symlink 缺陷未复现。本轮标签 `patrol` 在 QA 后释放。
 - 工具层：`web_search` 部分恢复——`"eunomia.dev" schedcp agentic Linux scheduler` 返回 10 条结果（startpage），另一条查询仍失败于 `Shared browser daemon unavailable`（ecosia/google/mojeek）。发现仍走可见 Bing 页面。
-- 会话状态（全部需用户登录，巡检不做登录）：知乎（无 `z_c0`，23 条任务 `阻塞`）、掘金、DEV、LinkedIn、X 均掉登录；Medium `/me/stories` 命中验证墙。本地无 `MEDIUM_API_KEY`/`DEV_TO_API_KEY`，secret-backed workflow 仍是唯一发布通道。
+- 本轮收尾时 omp 的浏览器 broker 在释放 `patrol` 标签之后无法再开新标签，报 `Shared browser daemon unavailable`（`hub ps` 里 `omp.browser.headless` 为 `failed exit=21`），重试一次仍失败。可见 Chromium 栈本身健康：`http://127.0.0.1:9222/json/version` 仍返回 `Chrome/146.0.7680.31`。属 harness 侧 broker 问题而非浏览器栈缺陷，不影响本轮任何已完成的检查（radar 与 QA 都在标签释放前做完），留给下一轮开工时确认。
 
 ## Medium 缺陷复核（本轮唯一实质进展）
 
