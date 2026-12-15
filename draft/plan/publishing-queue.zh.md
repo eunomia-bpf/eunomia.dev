@@ -1,10 +1,22 @@
 # 内容发布滚动队列
 
-> 状态：内部执行草案，不发布。更新时间：2026-12-14。
+> 状态：内部执行草案，不发布。更新时间：2026-12-15。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
 
 
+
+### 2026-12-15 排期（LA 时区）
+
+- 本轮无发布：可执行任务为 0，因此不新增队列行、不核销任何额度。手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），开窗 `2026-12-15T00:00Z`。知乎 23 条 `排队` 行仍在，但 `/creator` 落 `/signin?next=%2Fcreator`、无 `z_c0`，平台级 `阻塞` 不变；掘金 `/creator/home` 落回站点根、DEV `/dashboard` 落 `/magic_links/new`（本地无 `DEV_TO_API_KEY`）、LinkedIn `/feed` 落 `/login/?session_redirect=…`、X 为访客视图且无 `auth_token`/`ct0`；HN/Lobsters/小红书无 `排队` 行且覆盖 0 或 `暂停`。唯一免登录通道 Medium/DEV 长文补发已无候选：`docs/blog/posts/agent-work-unit.md` 属 `tags: daily-analysis`/`research` 的 daily-report 研究工作流（巡检从不发布），`docs/blog/posts/agentpprof-semantic-flamegraph.md` 因 AgentPProf `暂停`。
+- `publish-posts` 定时口径：workflow 是 `cron: '00 7 * * 2'`，今天（2026-12-15）正是周二，但 `posts_queue.txt` 为空，该定时 run 是空转，不需要 dispatch，也不影响额度。
+- 额度口径：本轮开窗 `2026-12-15T00:00Z` = LA `2026-12-14 16:00 PST`。LA 12-14 正常额度因无合格任务而**未使用**——不是漏发：既不开新补发缺口，也不消耗额度。LA 12-01 补发缺口仍为 1 且同样无法核销（同一平台同日不重复发布，其余平台全部不可执行）。
+- 监控（eunomia-social-radar 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：Medium 验证墙本轮对 story 页放行，据此关掉三项记录在案的缺陷——`d8c070b5bd42` 的「无可见标题」（`<title>`/`document.title`/`h1` 均为精确标题）与论文链接 403（现存 `…/_content-assets/docs/papers/bpf-gpu-server.pdf`，实测 200 `application/pdf` 403,337 字节，与站点自己帖子用的 href 逐字节相同），以及两篇表格帖的裸竖线散文本（`<table>` 0、`|` 0，数字以标注散文保留）。**未**关掉：`59aff1cc69a5` 仍渲染改版前的 10 个正文 H2（含 `What is Gthulhu?`）+ 11 H3 + 7 `pre`，对源文 9 H2 + 11 H3 的漂移自 2026-11-02 起持续；两处裸 Mermaid（`flowchart LR` / `flowchart TD`）因 Medium 不渲染 Mermaid 而降为观感项。以上均无编辑器写入，属 Medium 侧渲染变化 [INFERENCE]。
+- 路由形态复核：456 条带日期 `/blog/` sitemap 位置全部是斜杠分隔、0 条用连字符，构造点在 `app/lib/content/route-paths.ts:27`。eBPF Foundation 那篇帖子里 6 条 eunomia.dev 带日期链接按字节解析全是斜杠形态且 200 —— 外部链接没有缺陷，无需对外联系；先前记的 404 是我方探测显示层的连字符回显假阴性。附带事实：`docs/blog/posts/schedcp-agentic-os.md` 这个 slug 没有任何带日期路由，sitemap 只有 `…/schedcp-agentic-linux-scheduler/` 与其 `/zh/` 对应页。
+- DEV/HN/X/Bing：`devto-55ne` 已过 72 h，端点 5244715 报 `positive_reactions_count 0` / `comments_count 0`、`/api/articles/5244715/comments` 返回 404、页面 `Top comments (0)`，某一遍渲染出的 `5 Likes`/`1 Reply` 记为访客 DOM 噪声而非互动；HN `50755000` 13 分（评论仍已由用户本人回答，无待办）、`50766386` 2 分、`50385391` 2 分自 11-06 不变，Algolia 按 2026-12-08 之后日期过滤对 `ebpfos`/`eunomia.dev`/`ebpfos-linux` 均 0 条，即 12-13/12-14 两篇仍无第三方 echo；`45963914` 经官方 item API 确认是评论（`thomascountz`，2025-11-18），不是帖子，已从监控项剔除。X 两条公开帖计数与 12-14 完全一致（个人主页 1,888/2,602/1,970，较 12-14 +8/+3/+3）；Bing 近一周用 `qft=+filterui:age-lt10080`（`filters=ex1%3A%22ez5…%22` 形态会静默忽略日期），10 条命中解码后全是我方或同名站点，第三方 0 条。`web_search` 部分恢复（一条查询返回 10 条结果，另一条仍 `Shared browser daemon unavailable`）。
+- 浏览器栈：第 9 次连续检查无需修复，`Chrome/146.0.7680.31`，supervisor 日志自 `2026-12-14 08:00:53` 未变，`/usr/local/bin/runuser` symlink 缺陷未复现。本轮浏览器标签 `patrol` 在 QA 后释放。
+- Ledger：`platforms/medium.json`（`last_checked` 2026-12-14 -> 2026-12-15、新增 12-15 observation、改写 `pending_verification` 第 3 条为闭合口径、`d8c070b5bd42`/`59aff1cc69a5` 两条 `notes` 追加 12-15 复核）、`platforms/devto.json`（2026-12-12 -> 2026-12-15 + observation）、`platforms/hackernews.json`（2026-11-07 -> 2026-12-15 + observation）；汇总日期 `sources.json`、`published.md`（LF）、`not-published.md`（CRLF）、`media/README.md:3` 同步推进到 2026-12-15——中途 checker 曾以 `snapshot last_checked 2026-12-14 lags …` exit 2 拦下，正是该门设计用途；`python3 .github/publisher/media/check_media_ledger.py` exit 0。覆盖度本轮不变：Medium 70/128（78 confirmed，较 12-13 记录 +1 是 12-14 那次发布）、DEV 88/128、知乎 68/112、掘金 78/112、X 5/128、LinkedIn 11/128。
+- 下一步：Medium 编辑器侧只剩一个字段——`0f0a7e11dd73` / `7c5f45691ebd` 的 `canonical_url`（`publish.py` 不发送该字段，因此每条 API 发布都自指 canonical；ledger 明细 11 条里 9 条为空），需用户在该可见 profile 登录；`59aff1cc69a5` 的改版前正文漂移仍需登录后的编辑器改写才有意义。DEV 下一次发布是第 33 次自指 canonical。知乎登录恢复后仍从首条 `排队` `docs/blog/posts/agentcgroup-characterization.zh.md` 继续。细节见 `draft/media/2026-12-15/run-log.md`。
 
 ### 2026-12-14 排期（LA 时区）
 

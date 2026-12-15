@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-12",
+  "last_checked": "2026-12-15",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -966,6 +966,13 @@
       "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
       "status": "confirmed",
       "notes": "Per-article endpoint (5244715) and the visible public page agree on the exact title, 11 content H2 / 17 H3 / 5 H4, 25 `pre` blocks (22 kept their `c`/`cpp`/`python`/`bash` labels with `bash` highlighted as `shell`; DEV tagged the 3 unlabeled fences `plaintext` in `body_markdown`), 0 content images, 0 tables, 0 leaked fences, the three tags `#ebpf #gpu #kernel`, `Top comments (0)`, `cover_image` null and published_at 2026-12-12T04:06:53Z; canonical stayed DEV's own URL (thirty-second consecutive) and no `Originally published` notice is shown. The page ended at the complete `Complete source code … Contributions and issue reports welcome!` line and the two repaired CUPTI reference links render with the repaired targets. The public author API still returned 94 posts without 5244715 in the minutes after publication (the previous newest stayed 5182707), so the minute-scale listing lag reproduced again; the per-article endpoint and the visible public page remain the publish evidence. The run itself queued on GitHub's hosted runners for ~70 minutes and its queue-clearing push was rejected (`atomic push failed ... (fetch first)`) because `main` had advanced while it queued, so the queue line stayed in `main` and was removed by hand after the publish was confirmed. The previous run 48914013835 was cancelled before it started because it pinned the pre-repair `head_sha`; DEV reported 0 posts with a flamegraph title before and after the cancellation, so nothing was double-published."
+    },
+    {
+      "checked_at": "2026-12-15",
+      "checked_via": "dev_public_api_read_plus_visible_public_page_dom",
+      "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
+      "status": "unchanged",
+      "notes": "Past the 72h mark: per-article endpoint 5244715 reports `positive_reactions_count 0` and `comments_count 0`, `/api/articles/5244715/comments` returns 404, and the visible page shows `Top comments (0)` with 0 thread nodes, so the copy is still quiet with no reply owed. One pass rendered tile-style counters inside the open article (`5 Likes. Like`, `1 Reply. Reply`, `0 reposts`, `1305 views`); after a forced reload those labels were absent and both siblings read 0/0 in the same window (5182707, 5176707), so that reading is guest-DOM noise, not engagement [INFERENCE]. Canonical is still DEV's own URL. The bpftrace copy 552l is unchanged (self-canonical, 13 H1 / 12 `pre`, `Top comments (0)`) and the author profile still reports 95 posts."
     }
   ],
   "references": [],

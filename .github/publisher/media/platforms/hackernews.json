@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-11-07",
+  "last_checked": "2026-12-15",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -65,6 +65,12 @@
       "checked_via": "public_algolia_api_read",
       "status": "unchanged",
       "notes": "Date-filtered Algolia re-sweep (created_at_i > 2026-11-01): the 'eunomia' story query returns 22 hits dated back to 2026-06, with 50385391 (AgentSight project page, 2 points, 0 comments) still the newest and no new submission; the 'eunomia.dev' comment query returns only 50383008 (2026-11-05, the AgentSight recommendation in the Stroq Show HN thread) inside the window; the 'dev.to/yunwei37' comment query returns 0. The qwen3 item 49854228 stays at 7 points / 3 comments and bpf-gpu-server 50138075 at 1 point / 0 comments. No reply is due."
+    },
+    {
+      "checked_at": "2026-12-15",
+      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
+      "status": "unchanged",
+      "notes": "Item scores read from the official Firebase item API (item pages still serve `Sorry.` signed out): 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and its thread text unchanged - `jimbobbam`'s question is still answered in-thread by `yunwei37`, so no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight, `rsyring`) unchanged at 2 / 0 since 2026-11-06. `Algolia search_by_date` for stories created after 2026-12-08 returns 0 for `ebpfos`, 0 for `eunomia.dev` and 0 for `ebpfos-linux`; the one `eunomia` hit is `Jev-Enomics: Accuracy, Confidence, Cost` (`tomedwrds`, 2026-12-14), an unrelated substring match. So there is still no third-party echo of the 2026-12-13 or 2026-12-14 Medium posts. Correction kept for the record: 45963914, listed by an earlier checkpoint as a monitored 1-point story, is a comment (`thomascountz`, 2025-11-18), never a submission of ours; it is dropped from monitoring."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-14",
+  "last_checked": "2026-12-15",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -63,7 +63,7 @@
         "kernel"
       ],
       "checked_via": "medium_api_publish_then_public_page_check",
-      "notes": "Published by the scheduled publish-posts workflow on 2026-11-03 at 14:45Z with topics ebpf/gpu/kernel and no canonical_url, so Medium self-canonicalizes. Public-page check on 2026-11-03 (LA): body is complete (~1,976 words, 8 body H3 from the 8 source `##`, full ending, GitHub links intact) but three defects persist, all from the same API Markdown import that already produced medium-5001bb9afab6: no rendered story title (h1: 0, body starts at the Mermaid block), the Mermaid fence kept as raw flowchart code in one pre, and the results table flattened to '| ... | — -|' prose rows. Both paper links resolve to https://medium.com/papers/bpf-gpu-server.pdf (403) because the source's relative link was sent unchanged. Repairs need a logged-in visible Medium editor; /p/d8c070b5bd42/edit still redirects to /m/signin in this profile."
+      "notes": "Published by the scheduled publish-posts workflow on 2026-11-03 at 14:45Z with topics ebpf/gpu/kernel and no canonical_url, so Medium self-canonicalizes. Public-page check on 2026-11-03 (LA): body is complete (~1,976 words, 8 body H3 from the 8 source `##`, full ending, GitHub links intact) but three defects persist, all from the same API Markdown import that already produced medium-5001bb9afab6: no rendered story title (h1: 0, body starts at the Mermaid block), the Mermaid fence kept as raw flowchart code in one pre, and the results table flattened to '| ... | — -|' prose rows. Both paper links resolve to https://medium.com/papers/bpf-gpu-server.pdf (403) because the source's relative link was sent unchanged. Repairs need a logged-in visible Medium editor; /p/d8c070b5bd42/edit still redirects to /m/signin in this profile. Re-checked 2026-12-15 in the visible browser with no interstitial: the exact title renders (<title>, document.title and an h1), the paper link Medium stored is now https://eunomia.dev/_content-assets/docs/papers/bpf-gpu-server.pdf (200, application/pdf, 403337 bytes, byte-identical to the site's own href), and the results table renders as labelled prose with 0 <table> and 0 '|' characters, so the missing-title, 403-paper-link and flattened-table defects all closed without an editor write [INFERENCE: Medium-side rendering change]. Still open: the raw `flowchart LR` block in one pre, which Medium cannot render, and the self-canonicalizing page."
     },
     {
       "id": "medium-5001bb9afab6",
@@ -96,7 +96,7 @@
         "ai"
       ],
       "checked_via": "in_app_browser_medium_editor_semantic_html_publish_and_public_story_full_scroll",
-      "notes": "Pasted the prepared semantic-HTML artifact (draft/media/2026-10-31/gthulhu-vllm-cpu-pressure/medium-body.html) into the visible Medium editor because MEDIUM_API_KEY is absent from this environment. The one diverging code block was rebuilt in place with insertHTML so both commands stayed in a single pre; a full block-by-block diff against the artifact then matched 205 blocks in text and in heading level (source H1 to Medium title, H2 to H3, H3 to H4). Public full-scroll QA confirmed the exact title, 10 H2 plus 11 H3 body headings, 7 code blocks, 3 figures with captions and 5 loaded images, canonical URL, original-link footer, and the ebpf/linux/AI topics. A 2026-11-02 re-read found the live story still rendering the pre-restructure 10-H2 body (including `## What is Gthulhu?`), so the source drift to 9 H2 persists after the 2026-11-01 in-editor pass, which did republish the story: `article:published_time` moved from 2026-11-01T04:01:15Z to 2026-11-02T04:36:11Z."
+      "notes": "Pasted the prepared semantic-HTML artifact (draft/media/2026-10-31/gthulhu-vllm-cpu-pressure/medium-body.html) into the visible Medium editor because MEDIUM_API_KEY is absent from this environment. The one diverging code block was rebuilt in place with insertHTML so both commands stayed in a single pre; a full block-by-block diff against the artifact then matched 205 blocks in text and in heading level (source H1 to Medium title, H2 to H3, H3 to H4). Public full-scroll QA confirmed the exact title, 10 H2 plus 11 H3 body headings, 7 code blocks, 3 figures with captions and 5 loaded images, canonical URL, original-link footer, and the ebpf/linux/AI topics. A 2026-11-02 re-read found the live story still rendering the pre-restructure 10-H2 body (including `## What is Gthulhu?`), so the source drift to 9 H2 persists after the 2026-11-01 in-editor pass, which did republish the story: `article:published_time` moved from 2026-11-01T04:01:15Z to 2026-11-02T04:36:11Z. Re-checked 2026-12-15 with no interstitial: 0 <table> and 0 '|' characters in the article, so the raw-pipe table leakage is closed; the body still renders the pre-restructure 10 content H2 (including `What is Gthulhu?`) plus 11 H3 and 7 pre, so the 10-vs-9 source drift is still open and needs a signed-in editor pass. Canonical points at the eunomia.dev post."
     },
     {
       "id": "medium-423adab48a1b",
@@ -298,8 +298,7 @@
       "url": "https://medium.com/@yunwei356/can-a-language-model-run-in-linux-ebpf-5001bb9afab6",
       "status": "confirmed",
       "notes": "No Cloudflare interstitial this run, so the story was finally readable: it renders a visible H1 (42px, JSON-LD `article:published_time` 2026-11-06T02:45Z), which closes the missing-visible-title defect open since 2026-11-01. Two defects stay open and both need a signed-in editor session: the `flowchart TD` block is still raw Mermaid inside the single `pre`, and the page still self-canonicalizes while <https://eunomia.dev/blog/2026/09/24/qwen3-ebpf-in-kernel-inference/> answers 200. `/me/stories` renders the signed-out `No stories in draft.` shell (a logged-out state, not a challenge), and `MEDIUM_API_KEY` is absent, so no repair was attempted. Coverage `last_checked` is deliberately not bumped — no source-coverage audit and no publication this run."
-    }
-,
+    },
     {
       "checked_at": "2026-12-13",
       "checked_via": "official_rss_feed_and_visible_chrome_public_page",
@@ -313,6 +312,13 @@
       "url": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
       "status": "confirmed",
       "notes": "The new story and the two older defect stories (`5001bb9afab6`, `59aff1cc69a5`) all returned the Cloudflare `Just a moment...` interstitial in the visible Chrome profile across seven loads (Rays a698fef4fa7d6803, a698ff413bda6803, a698ffa01f7c6803, a698ffff2aba6803, a69906ed9fb66803, a6990746ec656803); no checkbox or iframe ever rendered, so there was nothing to click, and the block stayed intermittent rather than becoming a repair gate. `medium.com/feed/@yunwei356` is not behind the wall and carried the item within about seven minutes (200, no challenge), so the feed item plus the API creation record is the QA basis recorded here, and the DOM-level H1 check is left open, never recorded as passed. The feed still lists 10 items and the new one shows no title inside `content:encoded`, which is how every post on this account behaves, so that is not a defect either. Coverage moved from 69/128 to 70/128; the only remaining unmapped English blog sources are `docs/blog/posts/agent-work-unit.md`, a daily-analysis research post that the patrol never publishes, and `docs/blog/posts/agentpprof-semantic-flamegraph.md`, whose AgentPProf work is paused, so the ledger no longer names an eligible Medium gap for the patrol to fill. The two editor-side repairs (raw Mermaid and `canonical_url`) stay gated on the operator signing in to Medium in the visible profile."
+    },
+    {
+      "checked_at": "2026-12-15",
+      "checked_via": "visible_chrome_public_page_dom_signed_out",
+      "url": "https://medium.com/@yunwei356/when-does-cpu-scheduling-help-ai-inference-59aff1cc69a5",
+      "status": "changed",
+      "notes": "Medium story documents rendered in the visible profile for the first time since 2026-12-12 (no interstitial, no Turnstile; medium.com/feed/@yunwei356 stayed 200 throughout with 10 items, newest the SchedCP story at Mon, 14 Dec 2026 00:09:04 GMT). Three recorded defects closed on the DOM with no editor write [INFERENCE: Medium-side rendering]. d8c070b5bd42 renders its exact title in <title>, document.title and an h1 (2026-11-03 recorded h1: 0 with the body opening at the Mermaid block), and the paper link it stores is now https://eunomia.dev/_content-assets/docs/papers/bpf-gpu-server.pdf - 200, application/pdf, 403337 bytes, byte-identical to the href the site's own post uses - replacing the medium.com/papers/... 403 of 2026-11-03. Both table stories now render 0 <table> and 0 '|' characters (59aff1cc69a5 has 44 table rows in its source), the figures surviving as clean labelled prose, so the raw-pipe leakage is gone. Not closed: 59aff1cc69a5 still renders the pre-restructure structure - 10 content H2 including 'What is Gthulhu?' plus 11 H3 and 7 pre, against the current source's 9 H2 + 11 H3 - so the drift recorded 2026-11-02 persists; those same counts are what the 2026-10-31 publish QA recorded, i.e. the pre-restructure body. Raw Mermaid stays in one pre on d8c070b5bd42 (flowchart LR) and on 5001bb9afab6 (flowchart TD, 1442 words) because Medium cannot render Mermaid. 0f0a7e11dd73 rendered its exact title for the first time (it was never readable before) and 5001bb9afab6 still renders the title whose defect closed 2026-12-11. /me/stories is still behind the Cloudflare challenge, so the only remaining editor-side item, canonical_url for 0f0a7e11dd73 and 7c5f45691ebd, stays gated on the operator signing in."
     }
   ],
   "references": [],
@@ -320,6 +326,6 @@
   "pending_verification": [
     "The visible profile stabilized at 62 story links; sources without a reliable repository match remain intentionally unmapped.",
     ".github/publisher/ledger.md is currently a scaffold/backfill worklist, not a confirmed history.",
-    "Medium `/me/stories/public` was behind a Cloudflare 'Just a moment...' interstitial through 2026-11-07; on 2026-12-11 the public story pages and `/me/stories` loaded without a challenge (the profile is simply signed out), so the remaining editor-side repairs (raw Mermaid, missing `canonical_url`, the 59aff1cc69a5 pre-restructure body) are gated on the operator signing in to Medium in the visible Chrome profile, not on the interstitial. The 5001bb9afab6 missing-visible-title defect closed on 2026-12-11."
+    "Editor-side Medium work is down to one field: canonical_url for 0f0a7e11dd73 and 7c5f45691ebd, because publish.py sends none, so every API story self-canonicalizes. Closed on 2026-12-15 with no editor write: the d8c070b5bd42 missing visible title and 403 paper link, and the raw-pipe table leakage on both table stories (0 <table>, 0 '|' characters). Closed earlier: the 5001bb9afab6 missing-visible-title defect on 2026-12-11. Still open: the 59aff1cc69a5 body still renders the pre-restructure 10-H2 structure against the source's 9 H2 (drift since 2026-11-02), and the raw Mermaid in one pre on d8c070b5bd42 and 5001bb9afab6, which Medium cannot render and which is therefore cosmetic. Story pages render while /me/stories stays behind the Cloudflare challenge, so the canonical fix needs the operator signed in to the visible Chrome profile."
   ]
 }
