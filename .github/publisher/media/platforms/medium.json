@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-16",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -319,6 +319,27 @@
       "url": "https://medium.com/@yunwei356/when-does-cpu-scheduling-help-ai-inference-59aff1cc69a5",
       "status": "changed",
       "notes": "Medium story documents rendered in the visible profile for the first time since 2026-12-12 (no interstitial, no Turnstile; medium.com/feed/@yunwei356 stayed 200 throughout with 10 items, newest the SchedCP story at Mon, 14 Dec 2026 00:09:04 GMT). Three recorded defects closed on the DOM with no editor write [INFERENCE: Medium-side rendering]. d8c070b5bd42 renders its exact title in <title>, document.title and an h1 (2026-11-03 recorded h1: 0 with the body opening at the Mermaid block), and the paper link it stores is now https://eunomia.dev/_content-assets/docs/papers/bpf-gpu-server.pdf - 200, application/pdf, 403337 bytes, byte-identical to the href the site's own post uses - replacing the medium.com/papers/... 403 of 2026-11-03. Both table stories now render 0 <table> and 0 '|' characters (59aff1cc69a5 has 44 table rows in its source), the figures surviving as clean labelled prose, so the raw-pipe leakage is gone. Not closed: 59aff1cc69a5 still renders the pre-restructure structure - 10 content H2 including 'What is Gthulhu?' plus 11 H3 and 7 pre, against the current source's 9 H2 + 11 H3 - so the drift recorded 2026-11-02 persists; those same counts are what the 2026-10-31 publish QA recorded, i.e. the pre-restructure body. Raw Mermaid stays in one pre on d8c070b5bd42 (flowchart LR) and on 5001bb9afab6 (flowchart TD, 1442 words) because Medium cannot render Mermaid. 0f0a7e11dd73 rendered its exact title for the first time (it was never readable before) and 5001bb9afab6 still renders the title whose defect closed 2026-12-11. /me/stories is still behind the Cloudflare challenge, so the only remaining editor-side item, canonical_url for 0f0a7e11dd73 and 7c5f45691ebd, stays gated on the operator signing in."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_public_story_dom_read_plus_public_rss_read_plus_visible_account_page_dom",
+      "url": "https://medium.com/@yunwei356",
+      "status": "unchanged",
+      "notes": "Signed-out read of both stories published on 2026-12-13/12-14 plus the three defect stories; zero interstitials. `0f0a7e11dd73` renders the exact title and 6 H3 content headings mapping the source's 6 H2 (the only in-article H2 is the subscription block), 0 pre, 0 tables, 0 pipes, 1 figure 699x532 alt `SchedCP control-plane design`, and links to arXiv 2509.01245 x2, github.com/eunomia-bpf/schedcp x2, docs.kernel.org/scheduler/sched-ext.html and modelcontextprotocol.io; `7c5f45691ebd` renders its exact title, 7 H3 = source 7 H2, 1 pre, figure 699x440, and links to the Cerebras blog, SemiAnalysis, github.com/yunwei37/proofserve + releases/tag/v0.1.0 and eunomia.dev/_content-assets/docs/papers/proofserve.pdf. Both carry `link[rel=canonical]` = their own Medium URL, so the canonical question raised on 2026-12-15 is closed on the DOM and needs no Medium Pro. The 2026-12-15 RSS QA described those headings as H4; the DOM says H3 and stands. Feed read: 200, 10 items, newest still the SchedCP story at Mon, 14 Dec 2026 00:09:04 GMT."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_signed_out_editor_shell_read",
+      "url": "https://medium.com/me/stories",
+      "status": "blocked",
+      "notes": "Reverses the 2026-12-13/12-14 reading: `/me/stories` is not behind a Cloudflare challenge - it renders the signed-out shell (`No stories in draft.`) and medium.com's homepage loads clean. What is missing is an operator login, so the editor-side items (the 59aff1cc69a5 pre-restructure body, the raw `flowchart TD`/`flowchart LR` Mermaid blocks, and filling `canonical_url` for the two new stories) stay blocked on login, not on the wall."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_account_page_dom_read_after_full_scroll",
+      "url": "https://medium.com/@yunwei356",
+      "status": "attention",
+      "notes": "Reconciliation gap: scrolling the account page to its end enumerates 30 distinct story ids, while this ledger carries 11 `published` rows and coverage counts 70/128 - and 23 of Medium's 28 unmapped EN tutorials are already published on DEV. Stories visible on the account with no row and no `confirmed_source_urls` mapping include `eBPF Tutorial by Example 32: Wall Clock Profiling with Combined On-CPU and Off-CPU Analysis`, `A Taxonomy of GPU Bugs: 19 Defect Classes for CUDA Verification`, `An Empirical Study: AI Agent Rules Need Context and Layered Enforcement` and `ActPlane: Pushing Agent Harness Enforcement Down to Kernel eBPF`. Ledger coverage is therefore a lower bound over recorded URLs, not a count of the account; reconcile by rebuilding Medium rows from the account listing rather than row by row. Same root cause as the earlier profile note about 62 story links, which counted link elements; the 30 here is deduplicated by story id, so the two numbers are different bases over the same unmapped-account-content problem."
     }
   ],
   "references": [],
@@ -326,6 +347,6 @@
   "pending_verification": [
     "The visible profile stabilized at 62 story links; sources without a reliable repository match remain intentionally unmapped.",
     ".github/publisher/ledger.md is currently a scaffold/backfill worklist, not a confirmed history.",
-    "Editor-side Medium work is down to one field: canonical_url for 0f0a7e11dd73 and 7c5f45691ebd, because publish.py sends none, so every API story self-canonicalizes. Closed on 2026-12-15 with no editor write: the d8c070b5bd42 missing visible title and 403 paper link, and the raw-pipe table leakage on both table stories (0 <table>, 0 '|' characters). Closed earlier: the 5001bb9afab6 missing-visible-title defect on 2026-12-11. Still open: the 59aff1cc69a5 body still renders the pre-restructure 10-H2 structure against the source's 9 H2 (drift since 2026-11-02), and the raw Mermaid in one pre on d8c070b5bd42 and 5001bb9afab6, which Medium cannot render and which is therefore cosmetic. Story pages render while /me/stories stays behind the Cloudflare challenge, so the canonical fix needs the operator signed in to the visible Chrome profile."
+    "Canonical URL is a Medium Pro field, so the site-side `link[rel=canonical]` still cannot be read from the settings page: `/me/stories` is a signed-out shell (2026-12-16), which turns out not to be the Cloudflare challenge recorded on 2026-12-13/12-14 but a missing operator login. On the story documents themselves both new posts - 0f0a7e11dd73 and 7c5f45691ebd - now carry `link[rel=canonical]` pointing at their own Medium URL (confirmed on the DOM 2026-12-16), so no redirect risk exists; only this ledger's `canonical_url` field is still empty for them, and filling it needs the operator's Medium login or the Pro setting. The remaining editorial items are all login-gated too: the 59aff1cc69a5 pre-restructure body, and the raw `flowchart TD` block in 5001bb9afab6 / `flowchart LR` block in d8c070b5bd42, which is cosmetic because Medium does not render Mermaid."
   ]
 }

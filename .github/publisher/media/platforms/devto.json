@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-16",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -973,6 +973,20 @@
       "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
       "status": "unchanged",
       "notes": "Past the 72h mark: per-article endpoint 5244715 reports `positive_reactions_count 0` and `comments_count 0`, `/api/articles/5244715/comments` returns 404, and the visible page shows `Top comments (0)` with 0 thread nodes, so the copy is still quiet with no reply owed. One pass rendered tile-style counters inside the open article (`5 Likes. Like`, `1 Reply. Reply`, `0 reposts`, `1305 views`); after a forced reload those labels were absent and both siblings read 0/0 in the same window (5182707, 5176707), so that reading is guest-DOM noise, not engagement [INFERENCE]. Canonical is still DEV's own URL. The bpftrace copy 552l is unchanged (self-canonical, 13 H1 / 12 `pre`, `Top comments (0)`) and the author profile still reports 95 posts."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_public_article_dom_read_plus_dev_public_api_read",
+      "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
+      "status": "unchanged",
+      "notes": "92.4 h old, past the 72 h mark: exact title, 11 content H2 / 17 H3 / 5 H4, 25 pre, 0 tables, `Top comments (0)`, aria `Like = 0` and `Jump to Comments = 0`, so the copy is quiet and no reply is owed. `link[rel=canonical]` points at the DEV URL - 32nd consecutive check, still not self-referential. Heading counts must exclude the sponsored and comment headings that render inside `<article>` (`Custom VMs From 1 to 96 vCPUs From $0.18/hr`, `Frontier performance, built on AMD`, `Top comments (0)`), which is why the content count is 11 and not 13."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_signed_out_dashboard_probe_plus_visible_profile_dom_read",
+      "url": "https://dev.to/dashboard",
+      "status": "blocked",
+      "notes": "`/dashboard` still redirects to `/magic_links/new`, so DEV remains signed out and no story can be scheduled from a platform queue. Profile `/yunwei37` reads `95 posts`. No new candidate exists for the login-free long-form lane either: the unmapped 2026 English blog posts are only `docs/blog/posts/agent-work-unit.md` (a daily-analysis research piece the patrol never publishes) and `agentpprof-semantic-flamegraph.md` (AgentPProf is `暂停`), and all 5 of DEV's unmapped EN tutorials are index/sub-page files (`18-further-reading/README.md`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify/README.md`, `42-xdp-loadbalancer/connect.md`)."
     }
   ],
   "references": [],

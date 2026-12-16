@@ -1,10 +1,19 @@
 # 内容发布滚动队列
 
-> 状态：内部执行草案，不发布。更新时间：2026-12-15。
+> 状态：内部执行草案，不发布。更新时间：2026-12-16。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
 
 
+
+### 2026-12-16 排期（LA 时区）
+
+- 本轮无发布：可执行任务 0，不新增队列行、不核销额度、不改任何行状态。手动巡检（用户调用 `eunomia-content-patrol` 逐条执行），开窗 `2026-12-16T00:04Z`。知乎 23 条 `排队` 行仍 `阻塞`：`/creator` → `/signin?next=%2Fcreator`；掘金 `/creator/home` 落回站点根且 cookie 里没有 `sessionid`/`sessionid_ss`/`sid_guard`；DEV `/dashboard` → `/magic_links/new`（本地无 `DEV_TO_API_KEY`）；LinkedIn `/feed` → `/login/?session_redirect=…`（只有 `JSESSIONID`）；X 为访客视图、无 `auth_token`/`ct0`。唯一免登录通道 Medium/DEV 长文补发仍无候选：`docs/blog/posts/agent-work-unit.md` 是 `tags: daily-analysis` 的 daily-report 研究工作流（巡检从不发布），`agentpprof-semantic-flamegraph.md` 因 AgentPProf `暂停`。
+- 额度口径：开窗 `2026-12-16T00:04Z` = LA `2026-12-15 16:04 PST`。LA 12-15 正常额度因无合格任务而**未使用**——不是漏发：不开新补发缺口，也不消耗额度。LA 12-01 补发缺口仍为 1 且仍无法核销（所有浏览器平台登出）。另记一条事实：`publish-posts.yml` 是 `cron: '00 7 * * 2'`，GitHub Actions 在 2026-12-15（周二）没有任何 schedule 运行（上一条 schedule 为 `2026-12-08T19:11Z`），队列为空所以无损失，但与 12-08 记的「cron 未触发」是同一现象。
+- 监控（`eunomia-social-radar` 本日 checkpoint 已写入 `community-feedback.md`，不在此复制）：**Medium 编辑面是登出壳而不是 Cloudflare 墙**——`/me/stories` 渲染登出页（`No stories in draft.`）、首页正常，推翻 12-13/12-14 的「墙挡住编辑面」读法，编辑器侧事项的缺条件是操作员登录。两篇新文在 DOM 上确认 `link[rel=canonical]` = 自身 Medium URL（`0f0a7e11dd73` 6 × H3 对源文 6 个 `##`、`7c5f45691ebd` 7 × H3 对 7 个 `##`，12-15 的 RSS 读法记成 H4，以 DOM 为准），因此 canonical 风险解除、不需要 Medium Pro，只剩台账 `canonical_url` 字段待补。`d8c070b5bd42` 的 12-15 关闭项保持（精确标题、PDF 指向 `…/_content-assets/docs/papers/bpf-gpu-server.pdf`、canonical 自身）；`5001bb9afab6` 与 `d8c070b5bd42` 的裸 Mermaid（`flowchart TD`/`flowchart LR`）仍为观感项；`59aff1cc69a5` 仍是改版前 10 H2/11 H3/7 `pre`，对源文 9 H2/11 H3 的漂移自 11-02 起未解，只有登录后编辑页重写可修。**新事实：Medium 账号页枚举到 30 个不同 story id，而台账只有 11 行 `published`、覆盖 70/128**，且 Medium 的 28 篇未映射英文教程里有 23 篇已在 DEV 发布过——这是账号既有内容缺 `source_path` 映射，不是覆盖率算错，建议按账号列表整体重建 Medium 台账行。
+- DEV/HN/X/搜索：`55ne` 92.4 h、`Top comments (0)`、aria 0 赞/0 评论、canonical = 自身（连续第 32 次），`552l` 278.6 h 不变，个人主页 `95 posts`；统计正文小标题须排除 `<article>` 内的广告位与评论区 H2。HN `50755000` 13 分（`jimbobbam` 的提问仍由用户本人在线内答完，无待办）、`50766386` 2 分、`50385391` 自 11-06 恒 2 分；Algolia 日期过滤要用 epoch（`created_at_i>1796630400` = 2026-12-07T08:00Z，年份写错会静默返回陈旧命中），`ebpfos`/`eunomia.dev`/`ebpfos-linux` 均 0 条。X 两条公开帖计数与 12-15 完全持平（2/4/20/8/2,037 与 1/31/9/1,104），个人主页 1,897/2,606/1,974，相对 12-15 checkpoint 为 +9/+4/+1；同时记下两处基线自相矛盾：12-15 排期写关注 1,970、12-15 checkpoint 写 1,973，以后差值只读台账/checkpoint。本会话 `web_search` 全 provider 失败（`hub ps` 显示 `omp.browser.headless: failed exit=21`，即 12-15 的 harness 浏览器代理故障连续第 2 次仍在），发现工作走可见 Bing：RSS 形式会静默忽略日期过滤，带过滤的 HTML 形式解出的目标全是我方或同名站点，第三方 0 条；`skillsmcp.com/creators/eunomia-bpf/eunomia.dev/agents-skills-eunomia-community-radar` 本站 DNS 无记录、`curl` 超时，按「本机不可核验」记录。
+- 站点抽查：`/tutorials/bpftrace-tutorial/`、`/blog/2026-07-10/schedcp-agentic-linux-scheduler/`、`/blog/2026-11-06/ai-lean-proof-checking-cost/`、`/blog/2026-10-17/gthulhu-vllm-cpu-pressure/`、`/blog/2026-09-24/qwen3-ebpf-in-kernel-inference/`、`/tutorials/xpu/flamegraph/` 均 200 + 自指 canonical；四处既有缺陷与 flamegraph 页的 `cupti/Cupti/index.html`、`cupti/Cupti/r_main.html` 仍在（NVIDIA 侧对应 URL 实测 404，`cupti/index.html` 与 `api/group__CUPTI__ACTIVITY__API.html` 为 200），一行改动归内容 lane（`docs/tutorials/xpu/flamegraph/README.md:713-714`），巡检不动内容。
+- 浏览器栈：第 10 次连续检查无需修复，`Chrome/146.0.7680.31`，supervisor 日志自 `2026-12-14 08:00:53`（`pid=43111`）未变，`/usr/local/bin/runuser` symlink 缺陷未复现。本轮标签 `radar`/`radar2`/`radar3`/`radar4` 在 QA 后释放。
 
 ### 2026-12-15 排期（LA 时区）
 
