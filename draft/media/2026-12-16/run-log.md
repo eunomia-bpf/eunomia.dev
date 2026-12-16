@@ -22,7 +22,7 @@
 - **`web_search` 全线不可用**：startpage / duckduckgo 报 `no renderable content`，ecosia / google / mojeek 报 `Shared browser daemon unavailable`；`hub ps` 显示 `omp.browser.headless: failed exit=21`，即 12-15 收尾记下的 harness 浏览器 broker 故障**连续第 2 轮仍在**（重试无改善）。可见 Chromium 栈本身健康，因此只影响 `web_search`，发现工作改走可见 Bing 页面完成。
 - **Bing 的日期过滤陷阱**：RSS 形态 `&format=rss&qft=+filterui:age-lt10080` 会静默忽略日期过滤（返回希腊女神 Wikipedia、`eunomia.eco`、theoi.com 等陈旧/同名结果）；带过滤的 HTML 形态（渲染页保留 `filterui:age-lt10080` 标记）解出的 10 个目标全是我方页面或同名账号，第三方 0 条。
 - **一条无法核验的线索**：同一次渲染出现 `skillsmcp.com/creators/eunomia-bpf/eunomia.dev/agents-skills-eunomia-community-radar`。本站 `getent hosts skillsmcp.com` 无记录、浏览器 `net::ERR_NAME_NOT_RESOLVED`、`curl` 返回 000，因此按「本机不可核验」记录，不声称存在镜像。
-- 浏览器栈第 10 次连续检查无需修复：`http://127.0.0.1:9222/json/version` 返回 `Chrome/146.0.7680.31`，`/var/log/gem/browser-supervisor.log` 尾部自 `2026-12-14 08:00:53 … Chromium ready on 127.0.0.1:9222, pid=43111` 未变，`/usr/local/bin/runuser` symlink 缺陷未复现。本轮标签 `radar` / `radar2` / `radar3` / `radar4` 在 QA 后全部释放（`browser.close(all)` 释放 2 个托管标签，其余随会话结束回收）。
+- 浏览器栈第 10 次连续检查无需修复：`http://127.0.0.1:9222/json/version` 返回 `Chrome/146.0.7680.31`，`/var/log/gem/browser-supervisor.log` 尾部自 `2026-12-14 08:00:53 … Chromium ready on 127.0.0.1:9222, pid=43111` 未变，`/usr/local/bin/runuser` symlink 缺陷未复现。本轮标签 `radar` / `radar2` / `radar3` / `radar4` 在 QA 后全部关闭：`browser.close(all)` 只回收了 2 个托管标签，经 CDP attach 的 `radar4` 需另走 `/json/close/<targetId>` 才关掉（HTTP 200，随后 `/json` 只剩 `chrome://newtab/`）——即「释放托管标签」不等于「无残留标签」，收尾要复查 `/json`。
 
 ## Medium 复核（本轮实质进展）
 
