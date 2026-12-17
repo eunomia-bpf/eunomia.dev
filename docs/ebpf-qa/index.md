@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why can a Go library not pin a shared dependency to an older major for its consumers, and what are the three real ways out?](/ebpf-qa/2026-12-16-shared-go-dependency-cannot-be-pinned-down/)
 - [Why can a stable point release silently remove a BPF helper from a program type, and what must you compare to see which types may call it?](/ebpf-qa/2026-12-15-helper-set-is-a-union-of-two-tables/)
 - [Why can closing an old BPF link unregister the loop a newer io-uring ring installed, and what must a link-aware teardown compare first?](/ebpf-qa/2026-12-11-io-uring-bpf-stale-link-unregister/)
 - [Why can a uprobe program never read a floating point argument that lives only in a register, and what would a kernel path have to borrow?](/ebpf-qa/2026-12-10-uprobe-cannot-read-float-argument-in-xmm-register/)
