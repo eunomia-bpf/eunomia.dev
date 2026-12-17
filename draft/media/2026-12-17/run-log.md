@@ -25,6 +25,7 @@
 2. 2026-12-14 Medium 文获得第一个第三方 echo（daily.dev，来源页标 "eunomia eBPF Blog"，302 回源站点文章，`0 Upvotes`、无评论），记入 `medium.json` 的 `third_party_mentions`，无待办回复。
 3. Medium 编辑面回到 Cloudflare 墙，推翻 12-16 的「登出壳」读法；`medium.json` 第 3 条 `pending_verification` 已改为「墙或登出壳，两者都待登录」。
 4. `publish-posts.yml` 的 cron 事实：触发器 `cron: '00 7 * * 2'` 与注释不符；三次 schedule 事件均不在声明的星期/时刻，2026-12-15（周二）无事件；成功 run `49703871474` 处理的是空队列（该 head 上队列 0 字节），因此不是发布。job 日志无 admin 权限（403），跳过原因仍未证。
+5. **标签释放教训第 2 次复现（操作性）**：`browser.close({all: true})` 释放 6 个托管标签后，`GET /json` 仍列出 daily.dev 页面，须用 `GET /json/close/<targetId>` 才真的关闭；最后一个页面关闭后 Chromium 退出，supervisor 于 `2026-12-17 09:15:09` 重启（`pid=83949`），9222 上只剩 `chrome://newtab/`。结论：收尾必须复查 `/json`。
 
 ## 台账与门禁
 
