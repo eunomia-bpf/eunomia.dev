@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -987,6 +987,13 @@
       "url": "https://dev.to/dashboard",
       "status": "blocked",
       "notes": "`/dashboard` still redirects to `/magic_links/new`, so DEV remains signed out and no story can be scheduled from a platform queue. Profile `/yunwei37` reads `95 posts`. No new candidate exists for the login-free long-form lane either: the unmapped 2026 English blog posts are only `docs/blog/posts/agent-work-unit.md` (a daily-analysis research piece the patrol never publishes) and `agentpprof-semantic-flamegraph.md` (AgentPProf is `暂停`), and all 5 of DEV's unmapped EN tutorials are index/sub-page files (`18-further-reading/README.md`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify/README.md`, `42-xdp-loadbalancer/connect.md`)."
+    },
+    {
+      "checked_at": "2026-12-17",
+      "checked_via": "visible_signed_out_dashboard_probe_plus_public_api_and_raw_article_html_read",
+      "url": "https://dev.to/dashboard",
+      "status": "blocked",
+      "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new`, so DEV remains signed out and no story can be scheduled or edited from the platform. Reads: article 5244715 (55ne, 124 h, past the 72 h window) API `positive_reactions_count 0` / `comments_count 0`, and `/api/articles/5244715/comments` returns 404, which is DEV's answer for an article with no comments (the sibling 5182707 endpoint returned 429 in the same window); raw `<article>` HTML 1 H1 / 12 H2 / 17 H3 / 5 H4 / 25 `pre`, 0 tables, `link[rel=canonical]` = self (33rd consecutive read). The H2 count over-counts by one because the ad-slot and comment headings live inside `<article>`, so content H2 is 11 as recorded 2026-12-16, and `Top comments (N)` is client-rendered so it never appears in raw HTML. 5182707 (552l) 13 H1 / 12 `pre`, self-canonical. No new candidate for the login-free long-form lane: on `blog_posts_en` (57 files) this ledger maps 35, and the only 2026 English posts unmapped on both DEV and Medium remain `docs/blog/posts/agent-work-unit.md` (`tags: - daily-analysis`, the research-workflow piece the patrol never publishes) and `docs/blog/posts/agentpprof-semantic-flamegraph.md` (AgentPProf is `暂停`); DEV's unmapped EN tutorials are index/sub-page files (`18-further-reading/README.md`, `38-btf-uprobe/test-verify/README.md`, `42-xdp-loadbalancer/connect.md`, `compatibility.md`, `index.md`). DEV mapping drift recorded without changing coverage: 6 published rows carry a `source_path` absent from `confirmed_source_urls` (82 keys) - tutorials 3-fentry-unlink, 0-introduce, cgroup, features/bpf_token, features/dynptr and blog `ebpf-ai-agent-policy-enforcement.md`. Coverage is computed from `confirmed_source_paths()` (row `source_path` + `equivalent_source_paths` + compact keys), so they are counted; `--show-missing` only truncates its listing."
     }
   ],
   "references": [],

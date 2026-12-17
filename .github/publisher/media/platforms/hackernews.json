@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -77,6 +77,12 @@
       "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
       "status": "unchanged",
       "notes": "Firebase item reads: 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and 2 descendants and unchanged thread texts (`Interesting. But why?` (50773458, `jimbobbam`) answered by `Better performance, observability, security and safety, and other things` (50781536, `yunwei37`)), so `jimbobbam`'s question is still answered in-thread by `yunwei37` and no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight, `rsyring`) unchanged at 2 / 0 since 2026-11-06. `Algolia search_by_date` with the epoch cutoff `numericFilters=created_at_i>1796630400` (= 2026-12-07T08:00Z) returns 0 for `ebpfos`, 0 for `eunomia.dev` and 0 for `ebpfos-linux`; the one `eunomia` hit is `Jev-Enomics: Accuracy, Confidence, Cost` (`tomedwrds`, 2026-12-14), an unrelated namesake. Note the trap: the filter wants epoch seconds - a 2025 value silently returns stale hits, so re-check the cutoff before trusting a zero."
+    },
+    {
+      "checked_at": "2026-12-17",
+      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
+      "status": "unchanged",
+      "notes": "Firebase item reads: 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and unchanged thread texts - `jimbobbam`'s question (50773458) is still answered in-thread by `yunwei37` (50781536), so no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight project page, `rsyring`) flat at 2 / 0 since 2026-11-06. `Algolia search_by_date` with the epoch cutoff `numericFilters=created_at_i>1796630400` (= 2026-12-07T08:00Z): `ebpfos` 0 hits, `eunomia.dev` 0 hits, `ebpfos-linux` 0 hits, and the single `eunomia` hit is `\"Legoland\": secret European spy network...` created 2026-12-16 - an unrelated word match that replaced 2026-12-16's `Jev-Enomics` hit. No third-party HN submission or comment exists for the 2026-12-13/12-14 posts; the first third-party echo of the 2026-12-14 Medium story surfaced on daily.dev instead (see medium.json)."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-16",
+  "last_checked": "2026-12-17",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -340,13 +340,29 @@
       "url": "https://medium.com/@yunwei356",
       "status": "attention",
       "notes": "Reconciliation gap: scrolling the account page to its end enumerates 30 distinct story ids, while this ledger carries 11 `published` rows and coverage counts 70/128 - and 23 of Medium's 28 unmapped EN tutorials are already published on DEV. Stories visible on the account with no row and no `confirmed_source_urls` mapping include `eBPF Tutorial by Example 32: Wall Clock Profiling with Combined On-CPU and Off-CPU Analysis`, `A Taxonomy of GPU Bugs: 19 Defect Classes for CUDA Verification`, `An Empirical Study: AI Agent Rules Need Context and Layered Enforcement` and `ActPlane: Pushing Agent Harness Enforcement Down to Kernel eBPF`. Ledger coverage is therefore a lower bound over recorded URLs, not a count of the account; reconcile by rebuilding Medium rows from the account listing rather than row by row. Same root cause as the earlier profile note about 62 story links, which counted link elements; the 30 here is deduplicated by story id, so the two numbers are different bases over the same unmapped-account-content problem."
+    },
+    {
+      "checked_at": "2026-12-17",
+      "checked_via": "visible_signed_out_editor_probe_plus_visible_story_dom_and_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "blocked",
+      "notes": "Second reversal on this surface: `/me/stories` answered the Cloudflare challenge `Just a moment...` (Rays a6b1b148daffc52e, a6b1b29a8f8ac52e), superseding 2026-12-16's reading that it is a plain signed-out shell. The state is intermittent, not either-or, and story pages behave differently from the editor in the same window: `0f0a7e11dd73` rendered in the browser with zero interstitials while direct `curl` on the same story URL returned `403 Attention Required!`. Editor-side work therefore stays gated on the operator signing in. Content read: RSS `medium.com/feed/@yunwei356` 200, 185,961 bytes, 10 items, newest still `Mon, 14 Dec 2026 00:09:04 GMT` (0f0a7e11dd73), item order unchanged from 2026-12-16; story 0f0a7e11dd73 at 120.9 h shows the exact title, `article h3` 6 / `article h2` 1 (the subscription block), 0 `pre`, 1 figure, `link[rel=canonical]` = self - agreeing with the 12-15/12-16 DOM readings. No Medium publication was attempted: no executable task, 0 attempts, so the LA 2026-12-16 normal slot went unused for want of an eligible task."
     }
   ],
   "references": [],
-  "third_party_mentions": [],
+  "third_party_mentions": [
+    {
+      "status": "third_party",
+      "url": "https://daily.dev/posts/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-vav3wjt36",
+      "date": "2026-12-17",
+      "source_path": "docs/blog/posts/schedcp-agentic-linux-scheduler.md",
+      "platform": "daily.dev",
+      "notes": "First third-party echo of the 2026-12-14 Medium story medium-0f0a7e11dd73 (also the site article /blog/2026-07-10/schedcp-agentic-linux-scheduler/ and DEV 55ne / devto-55ne). daily.dev ingests the feed under source page https://daily.dev/sources/eunomia labelled 'eunomia eBPF Blog', reuses our own description as the summary, and its `Read post` link https://api.daily.dev/r/Vav3WJT36 302-redirects to https://eunomia.dev/blog/2026-07-10/schedcp-agentic-linux-scheduler?via=dailydev (200 after the trailing-slash 308). `link[rel=canonical]` is daily.dev's own URL, `0 Upvotes`, and there is no comment thread, so no reply is due and no link is missing; recorded as an inbound-link signal. Re-checked 2026-12-17: still no HN, Lobsters or forum discussion of the post."
+    }
+  ],
   "pending_verification": [
     "The visible profile stabilized at 62 story links; sources without a reliable repository match remain intentionally unmapped.",
     ".github/publisher/ledger.md is currently a scaffold/backfill worklist, not a confirmed history.",
-    "Canonical URL is a Medium Pro field, so the site-side `link[rel=canonical]` still cannot be read from the settings page: `/me/stories` is a signed-out shell (2026-12-16), which turns out not to be the Cloudflare challenge recorded on 2026-12-13/12-14 but a missing operator login. On the story documents themselves both new posts - 0f0a7e11dd73 and 7c5f45691ebd - now carry `link[rel=canonical]` pointing at their own Medium URL (confirmed on the DOM 2026-12-16), so no redirect risk exists; only this ledger's `canonical_url` field is still empty for them, and filling it needs the operator's Medium login or the Pro setting. The remaining editorial items are all login-gated too: the 59aff1cc69a5 pre-restructure body, and the raw `flowchart TD` block in 5001bb9afab6 / `flowchart LR` block in d8c070b5bd42, which is cosmetic because Medium does not render Mermaid."
+    "Canonical URL is a Medium Pro field, so the site-side `link[rel=canonical]` still cannot be read from the settings page. The editor surface itself is intermittent: 2026-12-13/12-14 read it behind the Cloudflare challenge, 2026-12-16 read it as a signed-out shell, and 2026-12-17 found `Just a moment...` again (Rays a6b1b148daffc52e, a6b1b29a8f8ac52e). Either way it is gated on the operator signing in, so this stays unresolved. On the story documents themselves both new posts - 0f0a7e11dd73 and 7c5f45691ebd - carry `link[rel=canonical]` pointing at their own Medium URL (confirmed on the DOM 2026-12-16 and again 2026-12-17), so no redirect risk exists; only this ledger's `canonical_url` field is still empty for them, and filling it needs the operator's Medium login or the Pro setting. The remaining editorial items are all login-gated too: the 59aff1cc69a5 pre-restructure body, and the raw `flowchart TD` block in 5001bb9afab6."
   ]
 }

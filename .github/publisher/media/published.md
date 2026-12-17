@@ -1,6 +1,6 @@
 # Published Media Ledger
 
-Last checked: 2026-12-16
+Last checked: 2026-12-17
 
 This ledger records platform posts confirmed from logged-in profile pages or explicit repository references. It is intentionally conservative: if authorship or completeness is not verified, the item is marked for follow-up instead of treated as complete.
 
@@ -267,6 +267,7 @@ New confirmed posts:
 
 | Status | Date | Title / visible text | URL | Notes |
 | --- | --- | --- | --- | --- |
+| Confirmed | 2026-11-17 | AI now writes Lean proofs faster than Lean can check them | <https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28> | Reconciled 2026-12-17 from a signed-out visible read of `docs/blog/posts/ai-lean-proof-checking-cost.md`; the post was already cited in `draft/media/2026-12-13/ai-lean-proof-checking-cost/medium.md:20-21` but had no row here. Page counters 41 / 15 Comments; the activity URN decodes (`>> 22`) to 2026-11-17T17:05:31Z, so it is not new work |
 | Confirmed | 2026-08-26 | eBPF Tutorial: Inspecting the Executable Image After exec | <https://www.linkedin.com/feed/update/urn:li:share:7498528283618304000/> | Published from `docs/tutorials/54-exec-image-inspector/README.md` using `draft/media/2026-08-26/54-exec-image-inspector/linkedin.md`; normal visible public-page QA confirmed the exact body, three hashtags, global visibility, the LinkedIn short-link target, and the eunomia.dev tutorial preview card with its title, image, and domain |
 | Confirmed | 2026-08-25 | eBPF Tutorial: Building an Egress Pacer with BPF Qdisc | <https://www.linkedin.com/feed/update/urn:li:share:7498213534980263937/> | Published from `docs/tutorials/53-egress-pacer/README.md` using `draft/media/2026-08-24/53-egress-pacer/linkedin.md`; normal visible public-page QA confirmed the intended body, hashtags, public visibility, and eunomia.dev tutorial preview card |
 | Confirmed | 2026-08-21 | eBPF Tutorial: Tracing Slow vfs_read Calls with fsession | <https://www.linkedin.com/feed/update/urn:li:share:7496484872375513088/> | Published from `docs/tutorials/52-fsession-latency/README.md` using `draft/media/2026-08-20/52-fsession-latency/linkedin.md`; normal visible public-page QA confirmed the exact body, hashtags, eunomia.dev preview card, and LinkedIn short link landing on the canonical tutorial |
@@ -283,7 +284,7 @@ New confirmed posts:
 | Confirmed | 3 weeks before 2026-07-19 | Introducing agentpprof as part of the Agentsight | <https://www.linkedin.com/search/results/content/?keywords=AgentSight&origin=GLOBAL_SEARCH_HEADER> | LinkedIn search result showed a Yusheng Zheng post about agentpprof and semantic flamegraphs. |
 | Confirmed | 8 months before 2026-07-19 | The GPU Observability Gap: Why We Need eBPF on GPU devices | <https://www.linkedin.com/search/results/content/?keywords=bpftime&origin=GLOBAL_SEARCH_HEADER> | LinkedIn search result showed a Yusheng Zheng post about GPU flamegraphs, bpftime, and the GPU observability blog. |
 
-Machine-readable details: [`platforms/linkedin.json`](platforms/linkedin.json). Current script coverage: 11 of 127 English target source files mapped as LinkedIn-published.
+Machine-readable details: [`platforms/linkedin.json`](platforms/linkedin.json). Current script coverage: 12 of 128 English target source files mapped as LinkedIn-published.
 
 ## Medium
 

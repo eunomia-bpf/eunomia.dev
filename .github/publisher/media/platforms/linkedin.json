@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-08-26",
+  "last_checked": "2026-12-17",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -106,6 +106,13 @@
       "checked_via": "normal_visible_public_profile_activity",
       "post_url": "https://www.linkedin.com/posts/yunwei37_github-eunomia-bpfakeep-privacy-first-activity-7489412627769548800-SV__",
       "notes": "Public profile activity showed the Akeep project post and GitHub preview card."
+    },
+    {
+      "checked_at": "2026-12-17",
+      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
+      "url": "https://www.linkedin.com/feed/",
+      "status": "blocked",
+      "notes": "`/feed/` redirects to `/uas/login?session_redirect=...`, so LinkedIn remains signed out and no post can be authored or scheduled; metrics are read from public post pages only. Profile card on the post page reads 2,942 followers / 90 Posts. One unledgered authored post was found and is recorded above (activity 7528503602819149824)."
     }
   ],
   "published": [
@@ -254,6 +261,17 @@
       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7481167639831252992/",
       "checked_via": "in_app_browser_recent_activity_visible",
       "notes": "Visible recent activity post links code and the arXiv paper. No canonical docs/blog source_path is in the configured source sets yet."
+    },
+    {
+      "id": "linkedin-activity-7528503602819149824",
+      "status": "confirmed",
+      "date": "2026-11-17",
+      "date_observed_relative": "observed signed out 2026-12-17; activity URN decodes to 2026-11-17T17:05:31Z",
+      "title": "AI now writes Lean proofs faster than Lean can check them",
+      "url": "https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28",
+      "source_path": "docs/blog/posts/ai-lean-proof-checking-cost.md",
+      "checked_via": "visible_signed_out_post_read",
+      "notes": "Reconciliation gap closed on 2026-12-17: the post was already cited as the existing LinkedIn copy in `draft/media/2026-12-13/ai-lean-proof-checking-cost/medium.md:20-21` but had no row here (this file carried 15 rows and `last_checked` 2026-08-26). Signed-out visible read: 'Yusheng Zheng's Post | 4w | AI now writes Lean proofs faster than Lean can check them.', body ending 'Sources: | Anthropic: https://lnkd.in/eifQFyUk | Google DeepMind: https://lnkd.in/eWabP3Rf'; page counters 41 / 15 Comments; profile card 2,942 followers / 90 Posts. The activity URN carries its own timestamp (`7528503602819149824 >> 22` = 1794935131745 ms = 2026-11-17T17:05:31Z), so the post is eight weeks old and not new work - the same class as 2026-12-16's Medium finding that account content is unbacked by ledger rows."
     }
   ],
   "references": [],
