@@ -4,3 +4,4 @@ Reminder; the skill decides (operator, 2026-12-14: “去看看有没有啥没�
 - Every run works every WARN item of the worklist, the carried-over ones included, not only what changed since the previous run.
 - Every reported bug and every requested feature ends with a pull request linked from its issue, or, for a bug, a `false positive` label with the evidence. Where a repository requires a maintainer's agreement first, publish the design on the issue and ask for it.
 - The run report lists every `bug_unresolved` item with the action taken on it.
+- Review multiple pull requests in parallel (4–8 concurrent review subagents on disjoint PRs via read-only git refs/objects, without switching the shared working tree) instead of serially (operator, 2026-12-18: “社区 review 也多个并行”).
