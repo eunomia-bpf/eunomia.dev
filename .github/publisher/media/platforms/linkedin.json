@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-18",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -113,6 +113,13 @@
       "url": "https://www.linkedin.com/feed/",
       "status": "blocked",
       "notes": "`/feed/` redirects to `/uas/login?session_redirect=...`, so LinkedIn remains signed out and no post can be authored or scheduled; metrics are read from public post pages only. Profile card on the post page reads 2,942 followers / 90 Posts. One unledgered authored post was found and is recorded above (activity 7528503602819149824)."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
+      "url": "https://www.linkedin.com/feed/",
+      "status": "blocked",
+      "notes": "`/feed/` redirects to `/login/?session_redirect=...` and /in/yunwei37/recent-activity/all/ hits /authwall, so LinkedIn stays signed out; no post can be authored. Guest read of activity-7528503602819149824 (row linkedin-activity-7528503602819149824, source docs/blog/posts/ai-lean-proof-checking-cost.md): the main-post block now reads 23 Reactions / 5 Comments (aria '23 Reactions') vs 2026-12-17's 41 / 15 Comments - guest counters are inconsistent run-to-run, recorded as an observation only, no ledger change. One guest-visible comment is unanswered by us: Zhicheng Zhao (4w) asks whether the fix is mainly parallelizing the checker or changing proof style so checking stays cheap, and which side gives way first. Reply candidate - needs explicit authorization (social replies are not patrol-authorized)."
     }
   ],
   "published": [

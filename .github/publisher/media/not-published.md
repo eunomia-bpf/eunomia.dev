@@ -1,11 +1,18 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-17
+Last checked: 2026-12-18
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-18: the `publish-posts` workflow (run 50197515019) published `docs/tutorials/11-bootstrap/README.md` to Medium
+(<https://medium.com/@yunwei356/ebpf-tutorial-by-example-11-develop-user-space-programs-with-libbpf-and-trace-exec-and-exit-24b869824e96>,
+`2026-12-18T01:02:19Z`, story id 24b869824e96) from `draft/media/2026-12-18/11-bootstrap/medium-upload.md`, so it is no longer a Medium gap either.
+The gap list was hidden by an earlier scope error: 12-13..12-17 declared the Medium candidates exhausted after counting `blog_posts_en` only, while
+`check_media_ledger.py --show-missing --platform medium` lists 23 English tutorials with no Medium row, 22 of them already on DEV. 22 such gaps remain
+(earliest in sequence: `docs/tutorials/12-profile/README.md`); `18-further-reading` is a directory index and stays unpublishable. Every remaining
+`Medium copy was confirmed earlier` note below is unverified against the ledger and must not be trusted without a `platforms/medium.json` row.
 2026-12-16: no executable task, so no coverage number above moves. Two facts about Medium changed: `/me/stories` renders the signed-out shell (`No stories in draft.`) rather than the Cloudflare interstitial recorded on 2026-12-13/12-14, so the editor-side follow-ups on the listed stories are gated on an operator login and not on a wall; and both 2026-12-13/12-14 stories now carry `link[rel=canonical]` = their own Medium URL, which turns their canonical follow-up into a ledger-field fill. A signed-out account read also enumerates 30 distinct story ids against 11 ledgered Medium rows, which is recorded as a mapping gap in `community-feedback.md`, not as a coverage change.
 2026-12-12: the `publish-posts` workflow (run 48922040038) published `docs/tutorials/xpu/flamegraph/README.md` to DEV Community (<https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne>, `2026-12-12T04:06:53Z`, article id 5244715), so that English tutorial is no longer an uncovered DEV gap; the queue's earlier claim that the English-tutorial DEV mapping was already complete was wrong and is corrected. The remaining unmapped English tutorials are non-candidates: `18-further-reading` (index/reference page), `tutorials/index.md`, `compatibility.md` (reference pages) and `38-btf-uprobe/test-verify` / `42-xdp-loadbalancer/connect.md` (sub-pages of tutorials whose main page is already published). Zhihu stays blocked (23 tasks, no `z_c0` in the visible profile); Medium, Juejin, LinkedIn and X have 0 queued tasks and no session for account-side checks.
 2026-12-04: the `publish-posts` workflow (run 47310741139) published `docs/tutorials/bpftrace-tutorial/README.md` to DEV
@@ -145,7 +152,8 @@ the workflow pops each entry after a successful publish.
 2026-11-23: the `publish-posts` workflow (run 45087813444) published `docs/tutorials/17-biopattern/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-tutorial-by-example-17-count-randomsequential-disk-io-11e7>, `2026-11-23T00:17:04Z`,
 article id 5096382) from `draft/media/2026-11-23/17-biopattern/devto.md`, so it is no longer a pending DEV source; its
-Medium copy has been confirmed since 2023. The artifact repairs four defects of the English sync source that the Chinese
+Medium copy was described as confirmed since 2023, which was wrong - no Medium ledger row, no `published.md` Medium row and no
+account-enumeration hit support it; the Medium copy is the 2026-12-18 publication below. The artifact repairs four defects of the English sync source that the Chinese
 source does not have: `README.md:145` terminates the `counters` map snippet with `.` instead of `;`, `:206` repeats `This
 change may cause compatibility issues with eBPF programs on different versions of the kernel.` twice in one paragraph,
 `:202-204` drop three of the four `Statistics update` sub-bullets back to the parent list level, and seven lines

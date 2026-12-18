@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-18",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -83,6 +83,12 @@
       "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
       "status": "unchanged",
       "notes": "Firebase item reads: 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and unchanged thread texts - `jimbobbam`'s question (50773458) is still answered in-thread by `yunwei37` (50781536), so no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight project page, `rsyring`) flat at 2 / 0 since 2026-11-06. `Algolia search_by_date` with the epoch cutoff `numericFilters=created_at_i>1796630400` (= 2026-12-07T08:00Z): `ebpfos` 0 hits, `eunomia.dev` 0 hits, `ebpfos-linux` 0 hits, and the single `eunomia` hit is `\"Legoland\": secret European spy network...` created 2026-12-16 - an unrelated word match that replaced 2026-12-16's `Jev-Enomics` hit. No third-party HN submission or comment exists for the 2026-12-13/12-14 posts; the first third-party echo of the 2026-12-14 Medium story surfaced on daily.dev instead (see medium.json)."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
+      "status": "unchanged",
+      "notes": "Firebase item reads: 50755000 (ebpfos, matt_d) holds 13 points with kids 1 - jimbobbam's question is still answered in-thread by yunwei37, so no reply is due; 50766386 2/0; 50385391 flat at 2 since 2026-11-06. Algolia numericFilters=created_at_i>1796630400: ebpfos 0, eunomia.dev 0, ebpfos-linux 0. query=eunomia -> nbHits 3, all unrelated word matches (Jev-Enomics, the Legoland spy-network post, I don't want your goddamn Claude output). Algolia is healthy and genuinely zero; web_search was down this run, so engine-indexed blogs/Reddit are uncovered, but no HN echo of the December articles exists."
     }
   ]
 }

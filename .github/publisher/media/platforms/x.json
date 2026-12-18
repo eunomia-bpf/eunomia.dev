@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-11-16",
+  "last_checked": "2026-12-18",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -145,5 +145,14 @@
     "No full X archive export was done.",
     "Paginate advanced search before treating X history as complete.",
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
+  ],
+  "browser_observations": [
+    {
+      "checked_at": "2026-12-18",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37",
+      "status": "blocked",
+      "notes": "First structured X observation record; prior patrol runs left guest counters in community-feedback.md only and this file had no browser_observations key. Guest (signed-out, counters read from aria-label): lean-proofs post 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2,042 views (views +5 vs 2,037 on 2026-12-17; everything else flat); GPU post 2122011756633665955 = 1 reply / 31 likes / 9 bookmarks / 1,104 views, flat. Profile x.com/yunwei37 = 1,898 posts / 2,612 following / 1,974 followers, i.e. +1 / +1 / -1 vs the 2026-12-17 checkpoint (1,897 / 2,611 / 1,975). These are guest-view counters, not the logged-in observed_note above (a 2025 1,591-post read), so that field is left untouched. New profile item is first-party (a 云微 reply endorsing @ewind_dev's Smalltalk post citing github.com/eunomia-bpf/ebpfos) and needs no action. X stays signed out (no auth_token/ct0); no post can be authored. web_search was down this run, so third-party X echo discovery was not covered."
+    }
   ]
 }
