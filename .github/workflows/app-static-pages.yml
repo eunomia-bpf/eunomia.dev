@@ -205,11 +205,14 @@ jobs:
         if: steps.production_revision.outputs.current == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: app/out
 
       - name: Deploy to GitHub Pages
         if: steps.production_revision.outputs.current == 'true'
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Notify Discord about deployed content
         if: steps.production_revision.outputs.current == 'true'
