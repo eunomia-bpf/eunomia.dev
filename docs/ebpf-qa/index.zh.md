@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么 BPF 校验器会接受一个 tracepoint 程序读取自己上下文起点之前的内存？是哪一次比较放它过关的？](/zh/ebpf-qa/2026-12-18-tracepoint-ctx-negative-offset-unsigned-bound/)
 - [为什么用 pid 绑定的 uprobe 程序，在目标进程 fork 出的每个子进程里仍然会触发陷入？而一旦线程组组长退出，这个过滤器又该去比较谁的地址空间？](/zh/ebpf-qa/2026-12-17-uprobe-pid-filter-traps-in-forked-children/)
 - [为什么 Go 库没法把共享依赖替使用者钉在旧的大版本上？真正可行的出路只有哪三条？](/zh/ebpf-qa/2026-12-16-shared-go-dependency-cannot-be-pinned-down/)
 - [BPF 程序能调用的 helper 是由两张表拼出来的，为什么一个稳定的小版本更新就能悄悄把它删掉？](/zh/ebpf-qa/2026-12-15-helper-set-is-a-union-of-two-tables/)

@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why does the BPF verifier accept a tracepoint read before the start of its own context, and which comparison lets it through?](/ebpf-qa/2026-12-18-tracepoint-ctx-negative-offset-unsigned-bound/)
 - [Why does a uprobe program pinned to one process still trap in every child that process forks, and what must the filter compare once the thread group leader has exited?](/ebpf-qa/2026-12-17-uprobe-pid-filter-traps-in-forked-children/)
 - [Why can a Go library not pin a shared dependency to an older major for its consumers, and what are the three real ways out?](/ebpf-qa/2026-12-16-shared-go-dependency-cannot-be-pinned-down/)
 - [Why can a stable point release silently remove a BPF helper from a program type, and what must you compare to see which types may call it?](/ebpf-qa/2026-12-15-helper-set-is-a-union-of-two-tables/)
