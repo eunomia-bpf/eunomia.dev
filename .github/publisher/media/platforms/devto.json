@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-19",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -1001,6 +1001,13 @@
       "url": "https://dev.to/dashboard",
       "status": "blocked",
       "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new` and DEV_TO_API_KEY is absent locally, so DEV stays signed out and no story can be authored; no DEV publish this run (the 2026-12-18 publish was Medium-only), so the self-canonical syndication set is unchanged. 55ne (5244715) reports positive_reactions_count 0 / comments_count 0 / public_reactions_count 0, /api/articles/5244715/comments returns 404 (the no-comments answer), canonical = own dev.to URL; visible h1 exact, Top comments (0), in-<article> DOM h1 1 / h2 14 / h3 17 / h4 5 / pre 25 / tables 0 (H2 over-counts via ad/comment blocks; content H2 stays 11). 552l (5182707) 0/0, self-canonical. Account reconciliation: the public author API lists 95 account articles; 9 are unmatched by URL/slug against the ledger - 2523222 (title matches docs/tutorials/47-cuda-events/README.md; ledger keeps the newer 3135152) plus 8 pre-universe items (2057070, 2056592, 2035227, 2026185, 2026184, 2024952, 2024950, 2024949). Facts only, no coverage change. Note the pending_verification set counts 32 API syndications that self-canonicalize; DEV canonical is never set to eunomia.dev on this account."
+    },
+    {
+      "checked_at": "2026-12-19",
+      "checked_via": "public_author_api_plus_public_article_api",
+      "url": "https://dev.to/dashboard",
+      "status": "blocked",
+      "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new` and DEV_TO_API_KEY is absent locally, so DEV stays signed out and nothing can be authored; no DEV publish this run (the 2026-12-19 publish was Medium-only), so the self-canonical syndication set is unchanged. Public author API lists 95 account articles. 5244715 (55ne) and 5182707 (552l) both report positive_reactions_count 0 / comments_count 0 / public_reactions_count 0 with canonical_url = their own dev.to URL, never eunomia.dev. Method note: the 5182707 article probe returned HTTP 429 on the first attempt and 200 on immediate retry, so a single 429 from the DEV API is rate limiting, not a missing article."
     }
   ],
   "references": [],

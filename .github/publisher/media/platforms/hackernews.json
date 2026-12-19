@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-19",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -89,6 +89,12 @@
       "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
       "status": "unchanged",
       "notes": "Firebase item reads: 50755000 (ebpfos, matt_d) holds 13 points with kids 1 - jimbobbam's question is still answered in-thread by yunwei37, so no reply is due; 50766386 2/0; 50385391 flat at 2 since 2026-11-06. Algolia numericFilters=created_at_i>1796630400: ebpfos 0, eunomia.dev 0, ebpfos-linux 0. query=eunomia -> nbHits 3, all unrelated word matches (Jev-Enomics, the Legoland spy-network post, I don't want your goddamn Claude output). Algolia is healthy and genuinely zero; web_search was down this run, so engine-indexed blogs/Reddit are uncovered, but no HN echo of the December articles exists."
+    },
+    {
+      "checked_at": "2026-12-19",
+      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
+      "status": "unchanged",
+      "notes": "Firebase item reads: 50755000 (ebpfos, matt_d) holds 13 points with kids 1 - jimbobbam's question is still answered in-thread by yunwei37, so no reply is due; 50766386 2/0; 50385391 flat at 2 since 2026-11-06. Algolia: ebpfos nbHits 0, eunomia.dev nbHits 0, query=eunomia nbHits 3 and all three are unrelated matches - Jev-Enomics (2026-12-14), the Legoland spy-network post (2026-12-16), and new this run 50929417, which matches on the author name encomiast rather than on our content. Nothing new about ebpfos, eunomia.dev or the December articles."
     }
   ]
 }

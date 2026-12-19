@@ -76,7 +76,11 @@ Signed out everywhere: Zhihu `/creator` → `/signin?next=%2Fcreator`; Juejin `/
 `platforms/medium.json`: new `published` row `medium-97ea55cf7fed` (13 rows),
 `confirmed_source_urls` += `docs/tutorials/12-profile/README.md` (69 mappings), new 12-19
 `browser_observations` entry (16), `pending_verification` item 3 extended with the 12-19
-signed-out-shell reading, `last_checked` → 2026-12-19. Summary dates `sources.json`,
+signed-out-shell reading, `last_checked` → 2026-12-19. `platforms/x.json` (+12-19 guest observation,
+views-only drift on the lean-proofs post, `last_checked` → 2026-12-19), `platforms/hackernews.json`
+(+12-19 observation: three items flat, Algolia zero at both cutoffs), `platforms/devto.json`
+(+12-19 observation: 95 articles flat, both articles 0/0 and self-canonical, and the 429-then-200
+rate-limit note). Summary dates `sources.json`,
 `published.md` (LF), `not-published.md` (CRLF), `media/README.md:3` → 2026-12-19.
 Medium coverage **71 → 72/128** (82 confirmed entries); DEV unchanged at 88/128.
 `python3 .github/publisher/media/check_media_ledger.py` → **exit 0**.
