@@ -1,11 +1,17 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-18
+Last checked: 2026-12-19
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-19: the `publish-posts` workflow (run 50416402422) published `docs/tutorials/12-profile/README.md` to Medium
+(<https://medium.com/@yunwei356/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-97ea55cf7fed>,
+`2026-12-19T00:16:16Z`, story id 97ea55cf7fed) from `draft/media/2026-12-19/12-profile/medium-upload.md`, so it is no longer a Medium gap.
+21 candidate Medium tutorial gaps remain (earliest in sequence: `docs/tutorials/13-tcpconnlat/README.md`); `18-further-reading`,
+`tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` stay non-candidates
+(index/reference pages or sub-pages of an already-published tutorial).
 2026-12-18: the `publish-posts` workflow (run 50197515019) published `docs/tutorials/11-bootstrap/README.md` to Medium
 (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-11-develop-user-space-programs-with-libbpf-and-trace-exec-and-exit-24b869824e96>,
 `2026-12-18T01:02:19Z`, story id 24b869824e96) from `draft/media/2026-12-18/11-bootstrap/medium-upload.md`, so it is no longer a Medium gap either.
@@ -205,7 +211,7 @@ including the new one, so the multi-minute listing lag of 2026-11-17..19 did not
 2026-11-19: the `publish-posts` workflow (run 44429067976) published `docs/tutorials/12-profile/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-4im2>, `2026-11-19T00:27:07Z`,
 article id 5069111) from `draft/media/2026-11-19/12-profile/devto.md`, so it is no longer a pending DEV source; its
-Medium copy has been confirmed since 2023. The artifact is a byte-identical copy of the source (18,575 bytes, same
+Medium copy was published only on 2026-12-19 (see the note above); the earlier "confirmed since 2023" claim had no ledger row and is corrected. The artifact is a byte-identical copy of the source (18,575 bytes,
 sha256): this English source has no fence defect, no relative link, no image and no table, so unlike tutorials 4, 8
 and 11 nothing needed repair. The published `body_markdown` matches the artifact after the H1 strip character for
 character (18,490 chars), and the visible page renders the exact title, 2 body H2, 3 H3, 15 code blocks with the
