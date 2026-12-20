@@ -3,7 +3,7 @@
   "platform_id": "reddit",
   "label": "Reddit",
   "kind": "community",
-  "last_checked": "2026-07-19",
+  "last_checked": "2026-12-20",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -99,6 +99,6 @@
   ],
   "pending_verification": [
     "No full Reddit user export was done.",
-    "No evidence yet that current 2026 flagship posts were submitted to r/eBPF, r/netsec, r/LocalLLaMA, HN, or lobste.rs."
+    "No evidence yet that current 2026 flagship posts were submitted to r/eBPF, r/netsec or r/LocalLLaMA. The lobste.rs half of this assertion was corrected on 2026-12-20: `https://lobste.rs/s/6himy4` is a third-party submission of the bpf-gpu-server post and is recorded in `lobsters.json`. Reddit itself stayed unreadable this run (search.json 403)."
   ]
 }

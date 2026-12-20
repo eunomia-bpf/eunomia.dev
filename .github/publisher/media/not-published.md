@@ -1,11 +1,12 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-19
+Last checked: 2026-12-20
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-20: the `publish-posts` workflow (run 50557861924) published `docs/tutorials/13-tcpconnlat/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-13-statistics-of-tcp-connection-delay-with-libbpf-aac2a935ed41>, `2026-12-20T00:11:37Z`, story id aac2a935ed41) from `draft/media/2026-12-20/13-tcpconnlat/medium-upload.md`, so it is no longer a Medium gap. 20 candidate Medium tutorial gaps remain (earliest in sequence: `docs/tutorials/14-tcpstates/README.md`); `18-further-reading`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` stay non-candidates (index/reference pages or sub-pages of an already-published tutorial).
 2026-12-19: the `publish-posts` workflow (run 50416402422) published `docs/tutorials/12-profile/README.md` to Medium
 (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-97ea55cf7fed>,
 `2026-12-19T00:16:16Z`, story id 97ea55cf7fed) from `draft/media/2026-12-19/12-profile/medium-upload.md`, so it is no longer a Medium gap.
@@ -197,8 +198,7 @@ API syndication with that defect. It used the LA 2026-11-20 normal slot. `.githu
 again because the workflow pops each entry after a successful publish.
 2026-11-20: the `publish-posts` workflow (run 44644797186) published `docs/tutorials/13-tcpconnlat/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-tutorial-by-example-13-statistics-of-tcp-connection-delay-with-libbpf-45kc>, `2026-11-20T00:18:40Z`,
-article id 5077727) from `draft/media/2026-11-20/13-tcpconnlat/devto.md`, so it is no longer a pending DEV source; its
-Medium copy has been confirmed since 2023. The artifact repairs four things the Chinese source does not need: the relative
+article id 5077727) from `draft/media/2026-11-20/13-tcpconnlat/devto.md`, so it is no longer a pending DEV source; its Medium copy was published only on 2026-12-20 (see the note above); the earlier "confirmed since 2023" claim had no ledger row and is corrected. The artifact repairs four things the Chinese source does not need: the relative
 `tcpconnlat1.png` becomes the 200-answering `_content-assets` URL, `README.md:209` opens the kernel comment as `/*".`
 (artifact `/**`), `:544` fuses the build output into `.bpf.o".GEN-SKEL` (artifact splits it), and `:573` links the stale
 `/tutorials/13-tcpconnect` slug (artifact `/tutorials/13-tcpconnlat`). The published `body_markdown` matches the artifact after

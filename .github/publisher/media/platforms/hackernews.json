@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-20",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-20",
+      "checked_via": "public_algolia_api",
+      "status": "unchanged",
+      "notes": "Carried items flat: `50755000` 13 points with one child comment (\"Interesting. But why?\") already answered by `yunwei37` on 2026-12-06, `50766386` 2 points / 0 children, `50385391` 2 points / 0 children. Keyword probes on the relevance index with `tags=story,comment` return 0 hits at `created_at_i>1797552000` for `eunomia`, `ebpfos`, `bpftime`, `agentsight`, `actplane`, `yunwei37` and `gthulhu`, and the zero is proven rather than a filter artifact: the control probe `ebpf` is 0 at the same cutoff while widening to >1797292800 returns `50905091`, and `\"eunomia.dev\"` reports `exhaustiveNbHits: true`. `query=yunwei` at >1796688000 returns exactly one hit, `50877260`, which is a substring match inside \"unweildly\" and unrelated to us - do not count it as an echo."
+    },
     {
       "checked_at": "2026-11-03",
       "checked_via": "public_algolia_api_plus_visible_item_pages",

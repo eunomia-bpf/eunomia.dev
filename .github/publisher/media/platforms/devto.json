@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-20",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,12 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-20",
+      "checked_via": "public_article_api_no_rate_limit",
+      "status": "unchanged",
+      "notes": "Account listing 95 articles, flat. `5244715` (`55ne`, CUPTI GPU flamegraph) and `5182707` (`552l`, bpftrace one-liner) both 0 reactions / 0 comments with self-canonical URLs, as recorded since 2026-12-13. No 429 this run, so the retry clause was not needed. Same listing, outside the tracked IDs and with no per-item baseline: `…when-cpu-noise-slows-down-gpu-inference…-egg` and `…tracing-cuda-gpu-operations-20kp` each carry 1 comment; recorded as an observation, not window activity, because DEV is the one lane whose copy is neither syndicated nor canonical for the 11/12/13 series (DEV has all three since November, idle since 2026-12-12 while Medium restarted 2026-12-18), and restarting DEV is an operator decision, not a defect."
+    },
     {
       "checked_at": "2026-07-20",
       "checked_via": "in_app_browser_normal_profile_scroll",

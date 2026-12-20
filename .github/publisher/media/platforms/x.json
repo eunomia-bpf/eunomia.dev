@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-20",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,13 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-20",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged_except_views",
+      "notes": "Guest `aria-label` on the Lean-proof post: \"2 replies, 4 reposts, 20 likes, 8 bookmarks, 2060 views\", i.e. views +4 and everything else flat. This reading settles the 2026-12-19 ambiguity: the Nitter mirror `nitter.tiekoetter.com` had rendered `2 3 20 2,060`, whose second field suggested reposts had fallen 4 to 3, but the mirror's counters are unlabeled and cached, and the visible browser is authoritative - reposts are 4 and bookmarks 8, unchanged. Lesson kept: a mirror number is never a ledger delta. The GPU post `2122011756633665955` and the profile counters were not re-read this run. Thread unchanged (``@difficultyang``, own reply, ``@sk_196883``); nothing to answer."
+    },
     {
       "checked_at": "2026-12-18",
       "checked_via": "visible_signed_out_guest_read_aria_labels",
