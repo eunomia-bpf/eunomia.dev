@@ -49,6 +49,16 @@ the page is already built, list the overflowing elements in the browser
 instead of guessing: an element whose nearest `overflow-x` ancestor is a
 scrollable `pre` is fine, anything else is a real gate failure.
 
+A Markdown *table* is the third way to trip the same gate, and the least visible
+one: `.content-copy table` is `w-full` but its cells never shrink below their
+longest unbreakable word, so a table whose columns hold several verifier-style
+type names measures hundreds of pixels wide at 390px while every sentence in the
+body is fine. A 12-19 run failed the render exactly there — a three-column table
+of `PTR_TO_*` names pushed the page to 516px — and passed once the same list was
+written as prose. When a table is the point, keep each cell's longest token short
+enough to share the width, or say it in words; a fenced code block is always safe,
+because the site gives `pre` its own `overflow-x`.
+
 Use only the sections the question needs. This is a useful shape, not a required
 template.
 
