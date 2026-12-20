@@ -322,7 +322,8 @@ Reference: [the kernel device-number encoding](https://git.kernel.org/pub/scm/li
 it adds a capability hook so that the capability one security module needs to manage its
 own policy is not judged by the other loaded modules, which matters to anyone whose LSM
 programs or sandboxes restrict capability use in general. The other active threads were
-the socket-assignment patch mentioned above, a two-patch series that sizes the runtime
-stack a tail call can reach — seventh version, review still open, because an oversized
-frame is a stack overrun — and a very large request-for-comments series in the tens of
-patches. None of these produced a second question worth a page of its own today.
+the socket-assignment patch mentioned above, a two-patch series that gives a tail-calling
+program a frame large enough for whatever it jumps into — seventh version, review still
+open, and the failure it fixes is a target writing below the frame its caller was given —
+and an eighty-three-patch request-for-comments series. None of these produced a second
+question worth a page of its own today.
