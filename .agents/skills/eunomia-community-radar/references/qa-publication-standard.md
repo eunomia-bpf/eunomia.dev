@@ -319,6 +319,15 @@ both articles in a browser and check the section headings, reference link
 counts, horizontal overflow, and absence of replacement characters on the
 Chinese page.
 
+Improving the pair after the receipt already says `published` starts a second,
+quieter race. The validator's live check passed against the deploy that was
+already current, so the receipt stays `published` while the new commit's own
+Pages run is still queued, and the live page keeps serving the previous words.
+A 12-20 run reached that state after a wording fix to a published pair: the
+commit was pushed and the four URLs answered 200, yet the corrected sentence
+appeared only when that tip's `app-static-pages` run finished. After any such
+fix, watch the Pages run whose head SHA is the new tip and re-fetch the page for
+the changed wording; the receipt proves nothing about it.
 
 Re-count the archive before repeating a coverage sentence from an earlier
 draft. A resumed candidate can state that both windows were empty while the
