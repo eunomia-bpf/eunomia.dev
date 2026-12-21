@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why can a feature probe fail under a narrow BPF token, and why must the loader then read the kernel error code instead of the probe result?](/ebpf-qa/2026-12-20-feature-probe-with-a-narrow-token/)
 - [Why can a BPF LSM program put a half-built socket into a socket storage map, and what is the verifier unable to check here?](/ebpf-qa/2026-12-19-sk-storage-helper-on-untrusted-lsm-sock/)
 - [Why does the BPF verifier accept a tracepoint read before the start of its own context, and which comparison lets it through?](/ebpf-qa/2026-12-18-tracepoint-ctx-negative-offset-unsigned-bound/)
 - [Why does a uprobe program pinned to one process still trap in every child that process forks, and what must the filter compare once the thread group leader has exited?](/ebpf-qa/2026-12-17-uprobe-pid-filter-traps-in-forked-children/)
