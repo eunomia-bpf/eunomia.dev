@@ -3,7 +3,7 @@
   "platform_id": "lobsters",
   "label": "Lobsters",
   "kind": "community",
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-21",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"

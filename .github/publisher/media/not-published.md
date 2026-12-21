@@ -1,11 +1,12 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-20
+Last checked: 2026-12-21
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-21: the `publish-posts` workflow (run 50698692371) published `docs/tutorials/14-tcpstates/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-14-recording-tcp-connection-status-and-tcp-rtt-d9d3e3f9315f>, `2026-12-21T00:11:05.888Z`, story id d9d3e3f9315f) from `draft/media/2026-12-21/14-tcpstates/medium-upload.md`, so it is no longer a Medium gap. The upload is the DEV artifact `draft/media/2026-11-21/14-tcpstates/devto.md` plus the duplicated H1 (`diff` = `2a3,4`), so it carries the same six English-source repairs DEV `4ggl` made and the two platform copies now say the same thing. 19 candidate Medium tutorial gaps remain (earliest in sequence: `docs/tutorials/16-memleak/README.md`); `18-further-reading`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` stay non-candidates (index/reference pages or sub-pages of an already-published tutorial).
 2026-12-20: the `publish-posts` workflow (run 50557861924) published `docs/tutorials/13-tcpconnlat/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-13-statistics-of-tcp-connection-delay-with-libbpf-aac2a935ed41>, `2026-12-20T00:11:37Z`, story id aac2a935ed41) from `draft/media/2026-12-20/13-tcpconnlat/medium-upload.md`, so it is no longer a Medium gap. 20 candidate Medium tutorial gaps remain (earliest in sequence: `docs/tutorials/14-tcpstates/README.md`); `18-further-reading`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` stay non-candidates (index/reference pages or sub-pages of an already-published tutorial).
 2026-12-19: the `publish-posts` workflow (run 50416402422) published `docs/tutorials/12-profile/README.md` to Medium
 (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-97ea55cf7fed>,
@@ -184,8 +185,10 @@ the exact title, 6 body H2, 3 H3, 10 code blocks (`shell` x5, `c` x4, `console` 
 consecutive API syndication with that defect.
 2026-11-21: the `publish-posts` workflow (run 44843640872) published `docs/tutorials/14-tcpstates/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-tutorial-by-example-14-recording-tcp-connection-status-and-tcp-rtt-4ggl>, `2026-11-21T00:25:03Z`,
-article id 5084990) from `draft/media/2026-11-21/14-tcpstates/devto.md`, so it is no longer a pending DEV source; its Medium
-copy has been confirmed since 2023. The artifact repairs six defects of the English sync source that the Chinese source does not
+article id 5084990) from `draft/media/2026-11-21/14-tcpstates/devto.md`, so it is no longer a pending DEV source; the note that its Medium
+copy had been confirmed since 2023 had no ledger support and is corrected - the Medium copy was published
+on 2026-12-21 (`d9d3e3f9315f`, run 50698692371) from `draft/media/2026-12-21/14-tcpstates/medium-upload.md`.
+The artifact repairs six defects of the English sync source that the Chinese source does not
 have: `README.md:49-50` fuses the `dports` map behind an inline fence (the `c` block closes early and `dports` renders as
 prose), `:176` opens a paragraph with a stray closing backtick, `:252` fuses the standalone `Instructions:` heading onto the
 previous sentence, `:303-304` wrap two `tcpstates` output rows in stray quotes, `:351-352` end the `ecli` help block with

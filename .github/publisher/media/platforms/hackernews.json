@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-21",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-21",
+      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
+      "status": "unchanged",
+      "notes": "**Method correction that retires the 2026-12-20 note's claim.** `hn.algolia.com` ANDs the values inside `tags`, so `tags=story,comment` returns `nbHits 0` for *every* query - `query=ebpf` with that parameter is 0 with no date filter at all, while `tags=story` returns `50977854` + `50905091` and `tags=comment` returns 18. Every zero ever recorded with it, including the widening probe the 2026-12-20 row called a proof, is a filter artifact; use `facetFilters=[[\"story\",\"comment\"]]` (or one read per tag) and inspect the returned text before calling a zero real. Re-run that way at the standing cutoff `created_at_i>1797552000` and at the window start `>1797724860`: `eunomia`, `ebpfos`, `agentsight`, `yunwei37`, `gthulhu` and `\"eunomia.dev\"` are 0 (the last two with `exhaustiveNbHits: true`); `bpftime` returns 3 and `actplane` 8, and all eleven are false positives on text inspection (`actplane` matched `plane`/`airplane` in an aviation thread, `bpftime` matched a 99.9%-uptime reply and a VPS rant). Control probe `ebpf` at the window cutoff = exactly one in-window item, `50977854` `Show HN: Verified Compilation of SBPF to GPU (and CPU)` (github.com/emberian/trjitt, 1 point, 0 comments, 2026-12-20T15:25:36Z) - adjacent to our ubpf JIT work, no mention of us. Carried items are flat: `50755000` 13 points with its single child `50773458` still answered by our `50781536` (2026-12-06), `50766386` 2/0, `50385391` 2/0. Nothing due."
+    },
     {
       "checked_at": "2026-12-20",
       "checked_via": "public_algolia_api",

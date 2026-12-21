@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-21",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,12 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-21",
+      "checked_via": "public_article_api_no_rate_limit",
+      "status": "unchanged",
+      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt (no 429-retry needed, unlike 12-14), 95 articles with the listing complete down to `1604538` (`2023-09-19`), so it is not a page cut. The two tracked ids are unchanged: `5244715` (CUPTI flamegraph, 2026-12-12) and `5182707` (bpftrace one-liner, 2026-12-04) both 0 reactions / 0 comments with `canonical_url` equal to their own dev.to URL. New method note: `/api/articles/<id>/comments` returns 404 for the four older ids that carry 1 comment each (`3791545`, `2523222`, `2056592`, `2035227`), so those comments cannot be dated by API and must never be read as window activity. `/dashboard` still redirects to `/dev.to/magic_links/new` and `DEV_TO_API_KEY` is absent locally, so the public API remains the only DEV channel; DEV has been idle since 2026-12-12 while Medium published 12/13/14, which is an operator decision, not a gap."
+    },
     {
       "checked_at": "2026-12-20",
       "checked_via": "public_article_api_no_rate_limit",
