@@ -13,7 +13,7 @@ loader 不需要谁来告诉它该用 token，它会自己去拿：打开一个 
 	obj->feat_cache->token_fd = token_fd;
 ```
 
-也就是说，从这一刻起，探测实验和真正的加载已经不是同一个实验了。而且内核并不会把"被 token 拒绝"报告成拒绝。加载路径把 token 读出来，如果这个 token 不授权该命令，或者没有把这次加载的程序类型连同它的 expected attach type 一起列进去，内核就把 token *丢掉*，继续走普通的、系统级的 capability 检查——加载路径里的注释说得很直白：不授权加载的 token 会被忽略，由系统级检查决定。输的正是那些在 token 的 user namespace 里并不 privileged 的调用方：当非特权 BPF 被关掉，或者程序类型不在那两种"非特权也总能加载"的类型之外时，结果就是一个权限错误。探测看不见这一切，它只看见一次加载失败。
+也就是说，从这一刻起，探测实验和真正的加载已经不是同一个实验了。而且内核并不会把"被 token 拒绝"报告成拒绝。加载路径把 token 读出来，如果这个 token 不授权该命令，或者没有把这次加载的程序类型连同它的 expected attach type 一起列进去，内核就把 token *丢掉*，继续走普通的、系统级的 capability 检查——加载路径里的注释说得很直白：不授权加载的 token 会被忽略，由系统级检查决定。输的正是那些只在自己的 user namespace 里有特权的调用方：token 一退出，内核问的就是系统级的 capability，而非特权 BPF 被关掉时，或者程序类型不属于那两种"非特权也总能加载"的类型时，答案就是权限错误。探测看不见这一切，它只看见一次加载失败。
 
 由此立刻推出两件事。一次类型被拒绝的探测得出"不支持"，而这个答案会被缓存——而且缓存于整个进程的全局缓存里，底层那条 map 与 program 入口也会去查它。另外，当 token 存在时，loader 自己那次"我到底能不能加载东西"的最低限度预检会被跳过，所以加载路径里没有任何东西会去交叉验证这些否定答案。
 
@@ -27,11 +27,11 @@ cover letter 里给出的那个具体失败值得记住，因为它处处不像 
 		opts->expected_attach_type = 0;
 ```
 
-两种 cgroup socket-buffer 的 section 都带着这个"可选"标志，于是一个 egress 程序在 attach type 为 0 的情况下被加载，也就是当成 ingress。校验器接着按 ingress 的规则评判它。这个程序类型的返回值范围默认是 0 到 1，校验器只在程序按 egress attach type 加载时才把它放宽到 0 到 3。所以返回那两个额外取值之一的程序会在加载时被拒，报出的信息里有寄存器和范围，却没有一行提到 token。作者的那句话就是重点：loader 把 egress 程序按 ingress 加载，校验器于是拒掉那些返回 2 或 3 的程序。
+两种 cgroup skb 的 section 定义都带着这个"可选"标志，于是一个 egress 程序会在 attach type 为 0 的情况下被加载，而内核会把 0 读成那个默认类型。校验器接着按 ingress 的规则评判它。这个程序类型的返回值范围默认是 0 到 1，校验器只在程序按 egress attach type 加载时才把它放宽到 0 到 3。所以返回那两个额外取值之一的程序会在加载时被拒，报出的信息里有寄存器和范围，却没有一行提到 token。作者的那句话就是重点：loader 把 egress 程序按 ingress 加载，校验器于是拒掉那些返回 2 或 3 的程序。
 
 ### 3. 第二种情形，失败得更安静
 
-另外两个例子是全局数据和 per-CPU 数据这两项特性。它们的探测先创建一个小的 array 或者 per-CPU array，然后加载一个从里面读取的 socket-filter 程序。窄 token 的清单里同样没有 socket filter，于是两次探测都是否定，而 loader 针对内部数据 section 的老内核规则随即生效：这个 map 不创建。
+另外两个例子是全局数据和 per-CPU 数据这两项特性。它们的探测先创建一个小的 array 或者 per-CPU array，然后加载一个从里面读取的 socket-filter 程序。如果 token 没有列出 socket filter，这次探测就变成去问系统级的 capability；而在那种非特权 BPF 被关掉的环境里，两次探测都会是否定，于是 loader 针对内部数据 section 的老内核规则生效，这个 map 不创建。
 
 ```c
 			feat_id = is_percpu ? FEAT_PERCPU_DATA : FEAT_GLOBAL_DATA;
