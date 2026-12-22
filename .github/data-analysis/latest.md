@@ -2,36 +2,36 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-12-21 16:59 UTC`
+Generated: `2026-12-22 15:09 UTC`
 
 ## Collection health
 
 | Source | Status | Observed | Changed |
 | --- | --- | ---: | ---: |
 | websites | succeeded | 1 | 0 |
-| github | succeeded | 162 | 0 |
+| github | succeeded | 163 | 0 |
 | devto | succeeded | 95 | 0 |
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `250 ms`.
+- Homepage: `200` in `265 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `1000`.
+- Sitemap entries observed: `1004`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
-- Active, non-fork repositories: `105`.
-- Current stars: `10933`; forks: `1424`; open issue/PR records: `445`.
+- Active, non-fork repositories: `106`.
+- Current stars: `10934`; forks: `1424`; open issue/PR records: `412`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
-| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4357 | 612 | 36 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1651 | 206 | 136 |
-| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 80 | 39 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 838 | 126 | 66 |
+| [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4355 | 612 | 36 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1651 | 205 | 107 |
+| [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 914 | 79 | 37 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 840 | 127 | 66 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 457 | 36 | 12 |
-| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 421 | 21 | 5 |
+| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 421 | 21 | 4 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 278 | 26 | 8 |
 | [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 42 | 78 |
 
