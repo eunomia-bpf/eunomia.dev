@@ -5,7 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
-- [为什么同一个高位字节，BPF 的一个字符串查找能找到、另一个却找不到，而修复为什么可能跟 CPU 架构有关？](/zh/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
+- [为什么同一个高位字节，BPF 的一个字符串查找能找到、另一个却找不到，而修复为什么跟 CPU 架构有关？](/zh/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
 - [为什么一次特性探测会在范围很窄的 BPF token 下失败，而 loader 为什么必须去读内核返回的错误码，而不是探测结果本身？](/zh/ebpf-qa/2026-12-20-feature-probe-with-a-narrow-token/)
 - [为什么一个 BPF LSM 程序能把一个还没搭好的 socket 塞进 socket storage map？校验器在这里为什么查不出来？](/zh/ebpf-qa/2026-12-19-sk-storage-helper-on-untrusted-lsm-sock/)
 - [为什么 BPF 校验器会接受一个 tracepoint 程序读取自己上下文起点之前的内存？是哪一次比较放它过关的？](/zh/ebpf-qa/2026-12-18-tracepoint-ctx-negative-offset-unsigned-bound/)
