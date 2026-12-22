@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why can a BPF string search find a high byte in one kfunc and miss it in another, and why can the fix depend on the CPU?](/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
 - [Why can a feature probe fail under a narrow BPF token, and why must the loader then read the kernel error code instead of the probe result?](/ebpf-qa/2026-12-20-feature-probe-with-a-narrow-token/)
 - [Why can a BPF LSM program put a half-built socket into a socket storage map, and what is the verifier unable to check here?](/ebpf-qa/2026-12-19-sk-storage-helper-on-untrusted-lsm-sock/)
 - [Why does the BPF verifier accept a tracepoint read before the start of its own context, and which comparison lets it through?](/ebpf-qa/2026-12-18-tracepoint-ctx-negative-offset-unsigned-bound/)
