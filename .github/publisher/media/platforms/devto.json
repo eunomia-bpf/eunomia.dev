@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-21",
+  "last_checked": "2026-12-22",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,12 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "public_article_api_no_rate_limit",
+      "status": "unchanged",
+      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt, 95 articles - unchanged since 2026-12-12, listing complete down to `1604538` (2023-09-19), newest still `5244715`. `5244715` and `5182707` both read 0 reactions / 0 comments with `canonical_url` = their own dev.to URL. Today's Medium publication of `docs/tutorials/16-memleak/README.md` did not touch DEV: that source's DEV copy remains the 2024-01-20 `1j3b` (article 1736317), and the DEV sequence stays stopped since 2026-12-12, which is the operator's choice, not a defect. The Medium copy now carries two paragraph repairs that `1j3b` does not (source `README.md:45`, `:297`) and already contains the three newer source sections `1j3b` predates, so DEV is now behind Medium on this tutorial - recorded, not acted on, because re-editing a public DEV body is not a patrol action."
+    },
     {
       "checked_at": "2026-12-21",
       "checked_via": "public_article_api_no_rate_limit",

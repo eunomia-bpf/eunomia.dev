@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-21",
+  "last_checked": "2026-12-22",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,20 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "views_up",
+      "notes": "The Lean-proof post reads `2 replies, 4 reposts, 20 likes, 8 bookmarks, 2061 views` at 00:24:19Z - only views moved (2060 -> 2061), every interaction counter byte-identical to the 2026-12-21 reading. The thread is still the same two reply chains, both already answered, so no reply is due."
+    },
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122011756633665955",
+      "status": "unchanged",
+      "notes": "The GPU-server post reads `1 reply, 31 likes, 9 bookmarks, 1105 views` at 00:24:22Z - byte-identical to 2026-12-21."
+    },
     {
       "checked_at": "2026-12-21",
       "checked_via": "visible_signed_out_guest_read_aria_labels",

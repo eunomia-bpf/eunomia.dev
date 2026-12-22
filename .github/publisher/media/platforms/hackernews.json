@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-21",
+  "last_checked": "2026-12-22",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
+      "status": "unchanged",
+      "notes": "Window `created_at_i>1797811200` (2026-12-21T00:00Z) with `facetFilters=[[\"story\",\"comment\"]]` (the corrected method; the `tags=story,comment` AND artifact was reproduced again: no-date facet probe 10,421 hits vs 0 for `tags=story,comment`). Eight terms returned 31 hits and **0 of them are ours** after reading the text: `eunomia` 1 false positive (`50990710`, the word absent), `agentsight` 1 (`50993689`), `gthulhu` 6, `bpftime` 5, and `actplane` 18 where `_highlightResult` shows `matchedWords [\"actplane\"]` matching `<em>Airplane</em>` - Algolia typo tolerance, not a mention. `ebpfos`, `yunwei37` and `\"eunomia.dev\"` are true zeros (`exhaustiveNbHits: true`). Control `control_ebpf` is 0 at the window cutoff and independently 0 under `tags=story` and `tags=comment` separately, so 2026-12-21 was a genuinely quiet Sunday; widening the window to `>1797724860` returns only `50977854` (2026-12-20, the third-party SBPF-to-GPU Show HN already on record). Carried items flat: `50755000` 13 points / 1 child (answered 2026-12-06), `50766386` 2/0, `50385391` 2/0. Today's Medium story `ff9bdd9268f3` has no HN hit and no story of its own."
+    },
     {
       "checked_at": "2026-12-21",
       "checked_via": "public_algolia_api_facetfilter_or_per_tag",
