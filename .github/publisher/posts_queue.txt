@@ -1,1 +1,0 @@
-{"path": "draft/media/2026-12-23/17-biopattern/medium-upload.md", "tags": ["ebpf", "linux", "tutorial"]}
