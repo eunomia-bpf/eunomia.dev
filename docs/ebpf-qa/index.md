@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why can one BPF getsockopt call from a softirq hang a CPU, and why does the usercopy check run when nothing is copied to user space?](/ebpf-qa/2026-12-23-bpf-getsockopt-usercopy-softirq-deadlock/)
 - [Why can an fexit program crash an IBT kernel when a kprobe or a livepatch shares the same function?](/ebpf-qa/2026-12-22-fexit-ipmodify-ibt-crash/)
 - [Why can a BPF string search find a high byte in one kfunc and miss it in another, and why can the fix depend on the CPU?](/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
 - [Why can a feature probe fail under a narrow BPF token, and why must the loader then read the kernel error code instead of the probe result?](/ebpf-qa/2026-12-20-feature-probe-with-a-narrow-token/)
