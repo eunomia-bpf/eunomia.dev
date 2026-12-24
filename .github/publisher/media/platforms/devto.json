@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-24",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,13 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "visible_signed_out_dashboard_probe_plus_public_api_and_raw_article_html_read",
+      "url": "https://dev.to/dashboard",
+      "status": "unchanged",
+      "notes": "`/dashboard` still redirects to `https://dev.to/magic_links/new` with an empty cookie jar, and `DEV_TO_API_KEY` is absent in this shell, so DEV stays signed out and nothing could be authored today; no DEV publish this run (the parent published Medium tutorial 17 at `2026-12-23T00:11:42Z` and is queueing tutorial 19), so the self-canonical syndication set is unchanged. Public author API at `00:10Z` returned HTTP 200 first try, no throttle: **95 account articles, no delta vs 2026-12-20 / 12-21 / 12-22** (sixth consecutive flat read), listing complete to `1604538` (`2023-09-19`); newest `5244715` (`2026-12-12`) still `positive_reactions_count 0` / `comments_count 0` with `canonical_url` = its own dev.to URL, and visible-page QA is unchanged (exact title, canonical = self, 25 `pre`, 0 tables, `Top comments (0)`). Closes the 2026-12-22 undated-row gap: 21 of 95 rows carry any engagement at all, and the four `1 comment` rows date from that same listing — `…-egg` `2026-05-31`, `…-20kp` `2025-05-25`, `…-ibl` `2024-10-25`, `…-44n6` `2024-10-12` — all outside the `2026-12-22T00:01Z` → `2026-12-24T00:01Z` window, so DEV has no window activity (a real zero, not an unread one). DEV has now been idle 12 days while Medium published tutorials 13, 14, 16 and 17: an operator decision, not a ledger gap."
+    },
     {
       "checked_at": "2026-12-22",
       "checked_via": "public_article_api_no_rate_limit",

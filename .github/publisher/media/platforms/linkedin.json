@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-24",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
+      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
+      "visible_reactions": 23,
+      "visible_comments": null,
+      "previous_reactions": 23,
+      "notes": "Login state first: `/feed/` redirects through `/uas/login?session_redirect=…` to `/login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F` with only `JSESSIONID` in the jar and no `li_at`, so LinkedIn stays signed out and nothing could be authored. The Lean-proof post reads `23 Reactions` at `00:14Z`, flat against 2026-12-22's 23 and 2026-12-21's 23. Zhicheng Zhao's question is still the last guest-visible comment and still has no reply from us — the standing reply candidate, gated on explicit publishing authority; no reply was taken today. Method note, repeating 2026-12-22's: the first guest load this run also rendered a `5 Comments` label, but a second independent guest load at ~`00:36Z` rendered only the shell page with no counter at all, so the comment count is recorded null = not reliably visible, never 0. Impressions and the full thread stay login-gated, i.e. unavailable."
+    },
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
+      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
+      "visible_reactions": 24,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "The Akeep post reads `24 Reactions` at `00:14Z`, flat against 2026-12-22's 24; no comment count rendered on the guest load, so null = not visible, not zero. Nothing on this post asks anything of us, and no engagement was taken."
+    },
     {
       "checked_at": "2026-12-22",
       "checked_via": "normal_visible_signed_out_post_read",

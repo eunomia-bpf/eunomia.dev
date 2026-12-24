@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-24",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
+      "status": "unchanged",
+      "notes": "Window sweep at `numericFilters=created_at_i>1797897600` with `facetFilters=[[\"story\",\"comment\"]]` (never `tags=story,comment`, which is AND): `ebpfos` 0, `\"eunomia.dev\"` 0 with `exhaustiveNbHits: true`, `yunwei37` 0, `agentsight` 0 — and each non-exhaustive zero was corroborated independently per tag (`tags=story` 0 **and** `tags=comment` 0). `eunomia` 4, `gthulhu` 4, `bpftime` 5, `actplane` 25: all 38 returned hits are false positives on text inspection — author `encomiast`, the word \"everyone\", `Cthulhu_`, \"bedtime\", and 0 of 25 `actplane` hits contain the word at all. Control at the same cutoff: `ebpf` returns 1 (`51005915`, a Linux 7.4 summary comment, not ours) with `exhaustiveNbHits: true`, which proves the index is live inside the window, so the tracked zeros are real rather than filter artifacts. Firebase item reads unchanged: `50755000` 13 points / 1 child (`matt_d`; jimbobbam's question is still answered in-thread by `yunwei37`, so no reply is due), `50766386` 2/0 (`polyrand`), `50385391` 2/0 (`rsyring`). No engagement was taken."
+    },
     {
       "checked_at": "2026-12-22",
       "checked_via": "public_algolia_api_facetfilter_or_per_tag",
