@@ -328,6 +328,16 @@ commit was pushed and the four URLs answered 200, yet the corrected sentence
 appeared only when that tip's `app-static-pages` run finished. After any such
 fix, watch the Pages run whose head SHA is the new tip and re-fetch the page for
 the changed wording; the receipt proves nothing about it.
+The same wait belongs to a *first* publish too, and there it fails the receipt
+rather than quietly passing it. A 12-23 run passed `content_test`, `build`,
+`render`, `commit_push` and `remote_contains_commit`, then wrote the receipt as
+`failed` with `public check failed ... HTTP 404`, because the Pages deploy of its
+own new tip had not finished when the live poll ran. Do not re-edit the pair and
+do not rebuild: `gh run list --workflow=app-static-pages.yml` shows whether the
+run whose `headSha` is your commit is still `in_progress` (only that run's deploy
+publishes your words), `gh run watch <id> --exit-status` blocks until it lands,
+and the same validator command then closes the receipt in about twenty seconds on
+the re-verify path.
 
 Re-count the archive before repeating a coverage sentence from an earlier
 draft. A resumed candidate can state that both windows were empty while the
