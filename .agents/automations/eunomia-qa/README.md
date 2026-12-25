@@ -71,6 +71,21 @@ fresh candidate's validator.
 6. Any failure is reported as incomplete and repaired in the same work chain;
    only a successful live verification is publication success.
 
+## Known race recoveries (observed 2026-12-24)
+
+- If the push is rejected as non-fast-forward, another agent pushed meanwhile.
+  A plain `git rebase` fails in the shared checkout because other agents keep
+  unrelated staged files. Replay only the validator's commit onto the fetched
+  `origin/main` with plumbing on a temporary `GIT_INDEX_FILE` (`read-tree
+  origin/main`, `update-index` the four owned paths from the old commit,
+  `commit-tree`, `update-ref`), push, then rerun the same validator command;
+  it skips the finished checks and closes the receipt on the live pages.
+- The 20-minute public check can expire while the Pages deploy for the pushed
+  tip is still queued (deploys here have taken 30-50 minutes). When the receipt
+  says `public check failed ... HTTP 404` and `gh run list` shows the run for
+  the pushed SHA still in progress, watch that run to success and rerun the
+  same validator command once; do not treat the 404 as a content failure.
+
 ## Security invariants
 
 - All intermediate files live in the private temporary directory (0700);
