@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,13 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_guest_read",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Visible browser, guest-only (cookies `guest_id*`, no `auth_token`/`ct0`). The Lean-proofs post reads `\"2 replies, 4 reposts, 20 likes, 8 bookmarks, 2063 views\"` at `00:19Z`: **views +1 vs 2026-12-24 (2062) and every interaction counter flat**, the third consecutive day with no new interaction. The thread is unchanged and closed for us — `@difficultyang` (\"You could also just make your agents not write extremely expensive to check proofs lol\") and `@sk_196883` (\"怎么大家都在写证明\") are observations, not questions, so no reply is due. The GPU post `2122011756633665955` reads `1 reply, 32 likes, 9 bookmarks, 1106 views`, byte-identical to 2026-12-24, with the repost field absent at zero (known guest-DOM limit, never recorded as 0). Not inspected: profile-level counters and the `akeep` project post."
+    },
     {
       "checked_at": "2026-12-24",
       "checked_via": "visible_signed_out_guest_read_aria_labels",

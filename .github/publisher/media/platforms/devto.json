@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,12 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "public_article_api_no_rate_limit",
+      "status": "unchanged",
+      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt at `00:26Z` — 95 articles, the seventh consecutive flat read, listing complete to `1604538` (2023-09-19); newest `5244715` (2026-12-12) still 0 reactions / 0 comments with `canonical_url` = its own dev.to URL, and **no row has `created_at`, `updated_at` or `last_comment_at` on or after 2026-12-24**, so DEV has no window activity at all. Still exactly 21 of 95 rows carry any engagement, unchanged. The parent published Medium tutorial 20 (`docs/tutorials/20-tc/README.md`) at `2026-12-25T00:10:23Z` and DEV did not move; DEV has now been idle 13 days while Medium published five tutorials, which remains the operator's choice and not a defect. `/dashboard` still redirects to `https://dev.to/magic_links/new` with an empty cookie jar, so DEV stays signed out and nothing could be authored; nothing moved, so no visible-page QA was needed beyond that login landing."
+    },
     {
       "checked_at": "2026-12-24",
       "checked_via": "visible_signed_out_dashboard_probe_plus_public_api_and_raw_article_html_read",

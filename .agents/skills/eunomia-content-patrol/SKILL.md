@@ -153,6 +153,14 @@ dead browser blocks the whole run, not one platform.
   `sudo chown -R gem:gem ~/.config/chromium` and
   `sudo find ~/.config/browser -user root -exec chown gem:gem {} +`.
   Then wait for the supervisor to relaunch and re-probe 9222.
+- A different signature is the supervisor stopping at
+  `waiting for config /var/run/gem/browser-supervisor.json` with no Chromium line
+  at all and no `/var/run/gem/browser.pid`: the container image is missing
+  `/usr/local/bin/runuser`, so the launch script dies before starting Chrome. Fix
+  with `sudo -n ln -sfn /usr/sbin/runuser /usr/local/bin/runuser`; the supervisor
+  then logs `Chromium ready on 127.0.0.1:9222` within seconds. Recurred ten times
+  across fresh containers (through 2026-12-25); no host reboot is needed, and the
+  image is still not fixed upstream.
 - Verify the fix from the user's own `HOME` before concluding, because a clean
   `HOME` can mask the fault: launching with `HOME=/tmp/...` succeeds while
   `HOME=/home/gem` still fails.

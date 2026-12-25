@@ -532,6 +532,13 @@
       "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
       "status": "public_story_rendered_signed_out",
       "notes": "First load of `medium.com/p/16af5b79674d` sat behind the Cloudflare interstitial (`Just a moment...`), the second load rendered completely with no challenge: `document.title` = `eBPF Tutorial by Example 20: tc Traffic Control | by yunwei37 | Dec, 2026 | Medium`, exact `h1`, 6 `pre`, the source's 5 `##` rendered as 5 `h3` plus Medium's own `Get yunwei37’s stories in your inbox` block, 0 tables, the only `img` the 32px author avatar, 4 backtick characters which are the source's own inside the docker console block, and `link[rel=canonical]` + `og:url` both self-referential. Method note repeated from 2026-12-24: with two agents on one CDP browser a read can return another tab's document, so the read was gated on `location.href` matching 16af5b79674d; the ungated first attempt returned eunomia.dev's tutorial-19 page instead."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_story_action_bar_and_profile_list",
+      "url": "https://medium.com/@yunwei356",
+      "status": "clap_and_response_baseline_readable_signed_out",
+      "notes": "The baseline blocked for seven runs is available without a login: the story action bar and the profile list both expose the clap and response counts. Tutorial 16 `ff9bdd9268f3` = 7 claps / 1 response (a praise reply from Asiagijoseph, no question); SchedCP `0f0a7e11dd73` = 1 clap / 0 responses. Tutorials 11/12/13/14/17/19, the Lean and GPU posts and today's 20 render no counter, which means zero: SchedCP shows the clap counter but omits the response one, so a zero is omitted rather than hidden. Story pages rendered unchallenged in the visible browser today; only the plain-fetch channel still 403s. Same read also fixed the duplicate question: the public profile list holds 80 posts, newest today's 20-tc and oldest Wasm-bpf (2023-02-17), and no other tc or Traffic Control story exists, so `16af5b79674d` is the only Medium copy of tutorial 20."
     }
   ],
   "references": [],

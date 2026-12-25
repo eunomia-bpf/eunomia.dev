@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
+      "status": "unchanged",
+      "notes": "`search_by_date` at `00:24Z` with `numericFilters=created_at_i>1798070400` (window start) and `facetFilters=[[\"story\",\"comment\"]]`: `ebpfos` 0 and `\"eunomia.dev\"` 0, both `exhaustiveNbHits: true`; `yunwei37` 0, `agentsight` 0, `eunomia` 0, `gthulhu` 0, `ebpf` 0, with each non-exhaustive zero corroborated per tag (`tags=story` **and** `tags=comment` separately, all 0). `bpftime` returned 4 and `actplane` 2, and text inspection rejects all six: the four `bpftime` comments (`51043894`, `51043710`, `51042139` on `51032936`, `51033612` on `51031812`) are about an IBM mainframe and an OVH outage and contain no such word — Algolia typo tolerance on **\"uptime\"**, the same class as 12-24's \"bedtime\" — and neither `actplane` hit (`51039084`, `51032026`) contains the word. Control proving the zero real and the index live: `ebpf` is 0 at the window start and at `>1798012800`, and widening to `>1797926400` returns only `51005915` (2026-12-22, the Linux 7.4 summary already recorded 12-24). Firebase on the carried items is flat: `50755000` 13 points / 1 kid, `50766386` 2/0, `50385391` 2/0, none dead or deleted."
+    },
     {
       "checked_at": "2026-12-24",
       "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",

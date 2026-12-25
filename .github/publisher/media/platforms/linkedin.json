@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
+      "visible_reactions": 23,
+      "visible_comments": null,
+      "previous_reactions": 23,
+      "notes": "Still signed out (`/feed/` -> `/login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F`; cookie jar has `JSESSIONID`, `bcookie`, `lidc`, `lang`, `g_state` but **no `li_at`**). **23 Reactions, flat** for the fourth consecutive run (12-21/12-22/12-24). A `5 Comments` label rendered again on the guest load and is recorded `null`, never 5 and never 0, per the standing method note; impressions stay sign-in-gated. **Zhicheng Zhao's question remains the last guest-visible comment with no answer from us** (\"...Curious which side you think gives way first\", shown as `1mo`, followed by \"To view or add a comment, sign in\"), so the standing reply candidate is unchanged and nothing was posted. Method: the counter must be anchored to an ancestor whose text contains the post body — the page also renders `22 / 14 / 52 / 378 / 23 / 18 / 3 / 41 Reactions` for \"More Relevant Posts\", so a bare first-aria-label read is unsafe."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
+      "visible_reactions": 24,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "**24 Reactions, flat** vs 2026-12-24; comment count `null` (guest). New rendering note worth keeping: the bare `linkedin.com/posts/activity-<id>` form returned a shell-only page — 741 chars, the language picker, no post content — on three separate attempts for both posts, while the ledger's full-slug URL and `/feed/update/urn:li:activity:<id>/` rendered the content (19,544 chars). Use the full-slug or `urn` form on first try; a short-form null page is a rendering artifact, not a deleted post."
+    },
     {
       "checked_at": "2026-12-24",
       "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
