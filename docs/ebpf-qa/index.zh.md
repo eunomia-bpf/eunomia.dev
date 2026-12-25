@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么一条跨 cgroup 的 SIGIO 策略在 BPF LSM 里只能等到信号投递时才能裁决，而 fcntl 那道钩子为什么还什么都不知道？](/zh/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)
 - [为什么一次在软中断里发起的 getsockopt 调用能把整个 CPU 挂住，而明明没有往用户空间复制，那次检查却照样要跑？](/zh/ebpf-qa/2026-12-23-bpf-getsockopt-usercopy-softirq-deadlock/)
 - [一个 fexit 程序为什么会让启用 IBT 的内核崩溃，只要同一个函数上还挂着 kprobe 或 livepatch？](/zh/ebpf-qa/2026-12-22-fexit-ipmodify-ibt-crash/)
 - [为什么同一个高位字节，BPF 的一个字符串查找能找到、另一个却找不到，而修复为什么跟 CPU 架构有关？](/zh/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
