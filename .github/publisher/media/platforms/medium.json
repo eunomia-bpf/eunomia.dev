@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-25",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-16af5b79674d",
+      "status": "confirmed",
+      "date": "2026-12-25",
+      "title": "eBPF Tutorial by Example 20: tc Traffic Control",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/20-tc/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Eighth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc now). `publish-posts` run 51691708816 (platforms=medium, publish_count=1, draft_only=false, head 33786e99a11) returned `publishStatus: public` with `publishedAt 1798157423481` = 2026-12-25T00:10:23.481Z = LA 2026-12-24 16:10 PST, which spent the LA 2026-12-24 normal slot; the queue was emptied by bot commit d32cf2c3fbb. The upload `draft/media/2026-12-25/20-tc/medium-upload.md` (114 lines, 6,289 bytes, sha256 03592f17e3f8db5171859a77dd828a31cdc29de31c5068b4f89122f5d488a9d2) is the source plus the duplicated H1 (diff = 3a4,5), and the source is byte-identical to `draft/media/2026-11-25/20-tc/devto.md` (sha256 89412b38… both), so the Medium and DEV bodies are necessarily the same text. Gap evidence: `check_media_ledger.py --show-missing --platform medium` listed it first among publishable tutorials; the DEV copy 224e (article 5112060) has been public since 2026-11-25T00:24:40Z; this file had zero occurrences of 20-tc or traffic control in any form and `git log -S 20-tc` on this file is empty, so the `not-published.md` claim that its Medium copy was confirmed in 2023 was unsupported and is corrected (the same defect class as tutorials 13, 14 and 19). Public body QA against the official feed: exact title, `pubDate Fri, 25 Dec 2026 00:10:23 GMT` second-for-second with the API timestamp, tags tutorial/ebpf/linux, 6 `<pre>` byte-identical to the artifact's 6 fences after `<br>` folding (the 4 backticks inside the docker `console` block are the source's own), 5 `<h4>` for the source's 5 `##`, 0 tables, 0 residual fences, only the `medium.com/_/stat` pixel image, 840 words, 7 deduplicated external links all reachable (`https://eunomia.dev/tutorials/20-tc` is 308 to the trailing slash, then 200). The feed took ~10 minutes to carry the story (lastBuildDate 00:04:31Z at publish+10m, 00:20:21Z when it appeared)."
+    },
     {
       "id": "medium-7010592f5b40",
       "status": "confirmed",
@@ -366,7 +382,8 @@
     "docs/tutorials/14-tcpstates/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-14-recording-tcp-connection-status-and-tcp-rtt-d9d3e3f9315f",
     "docs/tutorials/16-memleak/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-16-monitoring-memory-leaks-ff9bdd9268f3",
     "docs/tutorials/17-biopattern/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-17-count-random-sequential-disk-i-o-11f3ad3dbda6",
-    "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40"
+    "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
+    "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d"
   },
   "browser_observations": [
     {
@@ -508,6 +525,13 @@
       "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
       "status": "public_story_rendered_signed_out",
       "notes": "Both December stories verified in the visible Chrome. From 00:14Z to 00:17Z the story path sat behind the Cloudflare interstitial (`Just a moment...`, Ray a6eb5c62adf3c541) for three consecutive loads, and by 00:41Z both rendered completely on the first load with no challenge: 11f3ad3dbda6 gave the exact `document.title` (`... | by yunwei37 | Dec, 2026 | Medium`), exact `h1`, 11 `pre`, 5 body headings in the DOM (`h3`; Medium shifts the source's 4 `##` + 1 `###` down one level), 0 tables, 0 backtick characters in the body text (so the seven inline-code repairs render as real code spans), 2,127 words / 40 paragraphs, and the only image the 64px author avatar; 7010592f5b40 gave the exact title and `h1`, 9 `pre`, 7 body `h3` = the source's 7 `##`, 0 tables, 0 fused sentences, 1,068 words / 29 paragraphs, the repaired trace block with both `wget-7061` rows inside the code block and no `16843009\".` remnant. For the first time in this sequence the story documents themselves were readable, so `link[rel=canonical]` and `og:url` were both captured and both self-referential for the two new posts, which matches the empty API `canonicalUrl`. Claps/responses are still not on the signed-out story DOM (`clapText: none`), so the clap baseline stays gated on an operator login. Method note for anyone driving CDP 9222 while another agent is also driving it: a page read can return a different tab's document (one probe returned a Zhihu title on a Medium URL), so assert on `location.href` containing the expected story id before trusting any reading."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_story_dom_plus_official_rss_body_diff",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+      "status": "public_story_rendered_signed_out",
+      "notes": "First load of `medium.com/p/16af5b79674d` sat behind the Cloudflare interstitial (`Just a moment...`), the second load rendered completely with no challenge: `document.title` = `eBPF Tutorial by Example 20: tc Traffic Control | by yunwei37 | Dec, 2026 | Medium`, exact `h1`, 6 `pre`, the source's 5 `##` rendered as 5 `h3` plus Medium's own `Get yunwei37’s stories in your inbox` block, 0 tables, the only `img` the 32px author avatar, 4 backtick characters which are the source's own inside the docker console block, and `link[rel=canonical]` + `og:url` both self-referential. Method note repeated from 2026-12-24: with two agents on one CDP browser a read can return another tab's document, so the read was gated on `location.href` matching 16af5b79674d; the ungated first attempt returned eunomia.dev's tutorial-19 page instead."
     }
   ],
   "references": [],
