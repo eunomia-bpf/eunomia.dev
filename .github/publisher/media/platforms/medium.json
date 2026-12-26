@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-4fcffcea43a9",
+      "status": "confirmed",
+      "date": "2026-12-26",
+      "title": "eBPF Tutorial by Example 21: Programmable Packet Processing with XDP",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/21-xdp/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Ninth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp now). `publish-posts` run 51869672318 (platforms=medium, publish_count=1, draft_only=false, head a0655af00cd) returned `publishStatus: public` with `publishedAt 1798244256718` = 2026-12-26T00:17:36.718Z = LA 2026-12-25 16:17 PST, which spent the LA 2026-12-25 normal slot; the queue was emptied by bot commit f849f63c332. The upload `draft/media/2026-12-26/21-xdp/medium-upload.md` (167 lines, 11,107 bytes, sha256 df23dfca4833b71a230b08a08cf92b4dc8901d93b4928c530a83469ed430ed87) is the source plus the duplicated H1 (diff = 2a3,4), and the source is byte-identical to upstream `bpf-developer-tutorial/src/21-xdp/README.md` (sha256 7324438eb21fdbfebc356251fdeabdaf99955857760672f69087f8f94d0eabee). The existing DEV copy 47f7 (article 2021029, public since 2024-09-30T20:51:06Z) differs from the H1-stripped source in exactly two places: it keeps its own H1 (2024 API path) and omits the source's `> The complete source code: <…/src/21-xdp>` blockquote, which this Medium copy carries. Pre-publish duplicate checks were clean on four channels: no 21-xdp/47f7 hit in this file, `git log -S 21-xdp` empty, `published.md` holds only the Zhihu/Juejin Chinese copies, and the account RSS listed no XDP title. Post-publish QA on two channels: (1) official RSS (feed at 00:23:44Z, story newest) — exact title, `pubDate Sat, 26 Dec 2026 00:17:36 GMT` matching the API to the second, 3 tags, 6 `<pre>` byte-equal to the artifact's 6 fences after `<br>`→newline plus whitespace collapse, 13 `<h4>` for the source's 7 `##` + 6 `###`, 0 tables, 0 residual `` ``` ``, the only `<img>` is the `/_/stat` pixel, 1,418 words, all 12 unique links 200. (2) visible public story page — `document.title` `eBPF Tutorial by Example 21: Programmable Packet Processing with XDP | by yunwei37 | Dec, 2026 | Medium`, exact h1, 13 body h3, 6 `pre`, 0 tables, 0 content images, and both `link[rel=canonical]` and `og:url` self-referential, confirming the API's empty `canonicalUrl`."
+    },
     {
       "id": "medium-16af5b79674d",
       "status": "confirmed",
@@ -383,7 +399,8 @@
     "docs/tutorials/16-memleak/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-16-monitoring-memory-leaks-ff9bdd9268f3",
     "docs/tutorials/17-biopattern/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-17-count-random-sequential-disk-i-o-11f3ad3dbda6",
     "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
-    "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d"
+    "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+    "docs/tutorials/21-xdp/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9"
   },
   "browser_observations": [
     {
@@ -539,6 +556,13 @@
       "url": "https://medium.com/@yunwei356",
       "status": "clap_and_response_baseline_readable_signed_out",
       "notes": "The baseline blocked for seven runs is available without a login: the story action bar and the profile list both expose the clap and response counts. Tutorial 16 `ff9bdd9268f3` = 7 claps / 1 response (a praise reply from Asiagijoseph, no question); SchedCP `0f0a7e11dd73` = 1 clap / 0 responses. Tutorials 11/12/13/14/17/19, the Lean and GPU posts and today's 20 render no counter, which means zero: SchedCP shows the clap counter but omits the response one, so a zero is omitted rather than hidden. Story pages rendered unchallenged in the visible browser today; only the plain-fetch channel still 403s. Same read also fixed the duplicate question: the public profile list holds 80 posts, newest today's 20-tc and oldest Wasm-bpf (2023-02-17), and no other tc or Traffic Control story exists, so `16af5b79674d` is the only Medium copy of tutorial 20."
+    },
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "official_rss_body_diff_plus_visible_public_story_dom",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+      "status": "published_confirmed",
+      "notes": "Story 4fcffcea43a9 (tutorial 21) confirmed on both channels ~6 minutes after publication: the feed carried it as newest with the API-exact pubDate and 6 byte-equal `pre`, and the visible story page rendered unchallenged on the first load (exact h1, 13 h3, 6 pre, 0 tables, self-canonical og:url) while the clap/response action bar shows no counters, i.e. 0/0 as usual minutes after publish. The same run's guest story/profile reads for the older stories (16af5b79674d, 7010592f5b40, ff9bdd9268f3, and the profile list) hit the Cloudflare interstitial on every load and never cleared, so the December clap baseline for tutorials 19/20 could not be re-read today — the feed served 200 throughout, so it is a client-path challenge, not a story outage (the 12-25 condition inverted again)."
     }
   ],
   "references": [],

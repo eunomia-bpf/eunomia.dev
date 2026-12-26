@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
+      "visible_reactions": 24,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "Still signed out. 24 Reactions, flat vs 12-24/12-25; comments login-gated as always. No reply due."
+    },
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
+      "visible_reactions": 23,
+      "visible_comments": null,
+      "previous_reactions": 23,
+      "notes": "Still signed out (comment surface reads \"To view or add a comment, sign in\"). 23 Reactions, flat for the fifth consecutive run (12-21/12-22/12-24/12-25). The Zhicheng Zhao reply candidate on this post remains awaiting explicit operator authorization; the patrol takes no engagement action."
+    },
     {
       "checked_at": "2026-12-25",
       "checked_via": "visible_signed_out_post_page",

@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "public_algolia_api_read_facetfilters",
+      "status": "unchanged",
+      "notes": "Window 2026-12-25T00:01Z → 2026-12-26T00:2xZ, cutoff created_at_i>1798156860 with facetFilters=[[\"story\",\"comment\"]] (the only correct form; a stray tags=facetFilters parameter silently zeroes every query and was caught by the ebpf control). ebpfos 0, \"eunomia.dev\" 0 (exhaustive), yunwei37 0 (exhaustive), agentsight 0, eunomia 1, gthulhu 1, bpftime 3, actplane 5 — all ten returned hits rejected on text inspection: eunomia matched a France/Spain hacking-news comment, gthulhu a Samsung thread, bpftime a Ruby-compiler comment plus two IBM-mainframe comments (typo tolerance on \"uptime\", the 12-24/12-25 class), actplane five \"airplane\" matches (KFC breach, Opus, AirDrop). Control ebpf = 0 with exhaustiveNbHits true, so the quiet window is real, not a dead index. No eunomia.dev story or comment exists in the window; nothing to answer."
+    },
     {
       "checked_at": "2026-12-25",
       "checked_via": "public_algolia_api_facetfilter_or_per_tag",

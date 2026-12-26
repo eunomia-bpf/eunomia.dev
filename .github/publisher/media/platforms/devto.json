@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-26",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -812,6 +812,13 @@
     "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "public_author_api_plus_public_article_api",
+      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
+      "status": "unchanged",
+      "notes": "Flat for an eighth consecutive run, no throttle (HTTP 200 first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments with canonical_url = its own dev.to URL; no row has created_at/updated_at/last_comment_at inside the 2026-12-25T00:01Z → 2026-12-26 window, so DEV has no window activity whatsoever, and the 21 engaged rows of 95 are unchanged. DEV has now been idle 14 days while Medium published tutorials 12/13/14/16/17/19/20/21; still an operator decision, not a gap. `/dashboard` was not re-probed this run; the signed-out state is unchanged from the standing matrix."
+    },
     {
       "checked_at": "2026-12-25",
       "checked_via": "public_article_api_no_rate_limit",
