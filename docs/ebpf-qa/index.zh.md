@@ -6,6 +6,7 @@
 
 ## 最新回答
 - [为什么一条跨 cgroup 的 SIGIO 策略在 BPF LSM 里只能等到信号投递时才能裁决，而 fcntl 那道钩子为什么还什么都不知道？](/zh/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)
+- [为什么从 BPF 指针里减去一个常量之后，一次完全在边界内的 map value 写入会被校验器拒绝？](/zh/ebpf-qa/2026-12-25-map-value-negative-pointer-offset-rejected/)
 - [为什么一次在软中断里发起的 getsockopt 调用能把整个 CPU 挂住，而明明没有往用户空间复制，那次检查却照样要跑？](/zh/ebpf-qa/2026-12-23-bpf-getsockopt-usercopy-softirq-deadlock/)
 - [一个 fexit 程序为什么会让启用 IBT 的内核崩溃，只要同一个函数上还挂着 kprobe 或 livepatch？](/zh/ebpf-qa/2026-12-22-fexit-ipmodify-ibt-crash/)
 - [为什么同一个高位字节，BPF 的一个字符串查找能找到、另一个却找不到，而修复为什么跟 CPU 架构有关？](/zh/ebpf-qa/2026-12-21-char-signedness-in-kfunc-arguments/)
