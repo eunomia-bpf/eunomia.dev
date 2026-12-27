@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-45aafc85f19f",
+      "status": "confirmed",
+      "date": "2026-12-27",
+      "title": "eBPF Tutorial by Example: Using eBPF Programs on Android",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/22-android/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Tenth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp 12-26, 22-android now). `publish-posts` run 52029623275 (platforms=medium, publish_count=1, draft_only=false, head 448c487a58a) returned `publishStatus: public` with `publishedAt 1798330240150` = 2026-12-27T00:10:40.150Z = LA 2026-12-26 16:10 PST, which spent the LA 2026-12-26 normal slot; the queue was emptied by bot commit 6ebf2e13124. The upload `draft/media/2026-12-27/22-android/medium-upload.md` (155 lines, 12,716 bytes, sha256 caa0cc25d1f2b6055f3e8f55247db80ec538f90c22e5fff4e70acaa427ac0373) is the DEV artifact `draft/media/2026-11-26/22-android/devto.md` plus the duplicated H1 (diff = 2a3,4), so against the English source the only content change is DEV's repair of `README.md:44`, where two list rows are fused as `... /data/eadb/deb.tar.gz`+ `rm -r /data/local/tmp/assets` (`README.zh.md:42-43` keeps them separate); on the public page `rm -r /data/local/tmp/assets` is its own bullet. Five duplicate checks were clean before publishing: `medium.json` had zero `android` matches in its 20 `published` rows and 76 `confirmed_source_urls`, `git log -S 22-android -- platforms/medium.json` is empty, `published.md` carried only the Chinese Zhihu `p/633818828` and Juejin `7692860578532933642` copies plus the DEV `cj2` copy, the account feed's 10 items (back to 2026-12-14) had no such title, and Medium's signed-out `search/posts?q=\"Using eBPF Programs on Android\"` returned 0 story results. Evidence the absence was a gap, not a rejected source: the DEV copy of this source (`cj2`, article 5120170) has been public since 2026-11-26. QA after publishing: the official feed (`lastBuildDate Sun, 27 Dec 2026 00:12:47 GMT`) carried it as newest with `pubDate Sun, 27 Dec 2026 00:10:40 GMT` equal to the API `publishedAt` to the second, tags `ebpf`/`tutorial`/`linux`, 4 `<pre>` byte-equal to the artifact's 4 fences, 10 `<h4>` for the source's 7 `##` + 1 `###` + 2 `####`, 0 tables, 0 residual fences, only the `medium.com/_/stat` pixel, 1,449 words and 15 deduplicated external links, all HTTP 200. `not-published.md` line 133 claimed this source's \"Medium copy was confirmed earlier\"; none of the four record channels supports that, corrected here the way tutorials 13, 14, 19 and 20 were corrected on 12-20/12-21/12-24/12-25."
+    },
     {
       "id": "medium-4fcffcea43a9",
       "status": "confirmed",
@@ -400,7 +416,8 @@
     "docs/tutorials/17-biopattern/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-17-count-random-sequential-disk-i-o-11f3ad3dbda6",
     "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
     "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
-    "docs/tutorials/21-xdp/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9"
+    "docs/tutorials/21-xdp/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+    "docs/tutorials/22-android/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f"
   },
   "browser_observations": [
     {
@@ -563,6 +580,13 @@
       "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
       "status": "published_confirmed",
       "notes": "Story 4fcffcea43a9 (tutorial 21) confirmed on both channels ~6 minutes after publication: the feed carried it as newest with the API-exact pubDate and 6 byte-equal `pre`, and the visible story page rendered unchallenged on the first load (exact h1, 13 h3, 6 pre, 0 tables, self-canonical og:url) while the clap/response action bar shows no counters, i.e. 0/0 as usual minutes after publish. The same run's guest story/profile reads for the older stories (16af5b79674d, 7010592f5b40, ff9bdd9268f3, and the profile list) hit the Cloudflare interstitial on every load and never cleared, so the December clap baseline for tutorials 19/20 could not be re-read today — the feed served 200 throughout, so it is a client-path challenge, not a story outage (the 12-25 condition inverted again)."
+    },
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "official_rss_body_diff_plus_visible_public_story_dom",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+      "status": "published_confirmed",
+      "notes": "Story 45aafc85f19f (tutorial 22-android) confirmed on both channels inside 15 minutes of publication: the feed served it as newest with the API-exact pubDate, 3 tags and 4 byte-equal `pre`, and the visible story page rendered on the second load after the first hit the Cloudflare interstitial (exact h1, 4 `pre` with line counts 7/8/20/5 equal to the artifact, 0 tables, `link[rel=canonical]` and `og:url` self-referential, tags `Ebpf`/`Linux`/`Tutorial`). The repaired list row is visible as three separate bullets. The three `[^...]` footnote markers render literally, as they do on DEV and the canonical page, because the source carries no footnote definitions. No clap/response counters were read this run, so the reader baseline for the December tutorials is the radar's channel, not this one."
     }
   ],
   "references": [],
