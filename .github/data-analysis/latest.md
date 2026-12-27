@@ -2,7 +2,7 @@
 
 > Internal operating context generated from structured, public-safe observations. This file is not part of the website build.
 
-Generated: `2026-12-26 14:19 UTC`
+Generated: `2026-12-27 14:42 UTC`
 
 ## Collection health
 
@@ -14,24 +14,24 @@ Generated: `2026-12-26 14:19 UTC`
 
 ## eunomia.dev technical surface
 
-- Homepage: `200` in `129 ms`.
+- Homepage: `200` in `95 ms`.
 - robots.txt: `200`; sitemap: `200`.
-- Sitemap entries observed: `1012`.
+- Sitemap entries observed: `1014`.
 - Canonical URL: `https://eunomia.dev/`.
 
 ## GitHub portfolio
 
 - Active, non-fork repositories: `106`.
-- Current stars: `10952`; forks: `1419`; open issue/PR records: `430`.
+- Current stars: `10957`; forks: `1421`; open issue/PR records: `433`.
 
 | Repository | Stars | Forks | Open issue/PR records |
 | --- | ---: | ---: | ---: |
 | [eunomia-bpf/bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) | 4356 | 612 | 36 |
-| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1654 | 204 | 119 |
+| [eunomia-bpf/bpftime](https://github.com/eunomia-bpf/bpftime) | 1654 | 203 | 123 |
 | [eunomia-bpf/eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) | 917 | 78 | 37 |
-| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 843 | 127 | 73 |
+| [eunomia-bpf/agentsight](https://github.com/eunomia-bpf/agentsight) | 844 | 129 | 73 |
 | [eunomia-bpf/wasm-bpf](https://github.com/eunomia-bpf/wasm-bpf) | 457 | 35 | 12 |
-| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 424 | 22 | 3 |
+| [eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos) | 428 | 23 | 2 |
 | [eunomia-bpf/GPTtrace](https://github.com/eunomia-bpf/GPTtrace) | 278 | 26 | 8 |
 | [eunomia-bpf/eunomia.dev](https://github.com/eunomia-bpf/eunomia.dev) | 246 | 41 | 78 |
 
