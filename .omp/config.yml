@@ -1,0 +1,5 @@
+# Community patrol: at most 5 concurrent review subagents, quality before volume
+# (operator, 2026-12-26: “最大併發也要改成 5 要保證質量而不是大量”).
+# The rule lives in .agents/skills/eunomia-community-patrol/SKILL.md.
+task:
+  maxConcurrency: 5
