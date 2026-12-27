@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
+      "visible_reactions": 24,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "Still signed out: /feed/ -> /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F and no li_at cookie. 24 Reactions read from the aria label, flat vs 2026-12-24/12-25/12-26; the comment surface reads \"To view or add a comment, sign in\". The guest profile card on the post page reads 2,972 followers against 2,942 on 2026-12-18 - recorded as an observation, no action."
+    },
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
+      "visible_reactions": 23,
+      "visible_comments": 5,
+      "previous_reactions": 23,
+      "notes": "23 Reactions flat for the sixth consecutive run, with the guest-visible \"5 Comments\" label present again (the same pair read on 2026-12-18; 2026-12-24/12-25/12-26 recorded the comment count as null), so the thread count is guest-visible while the thread itself is not. Zhicheng Zhao's question is still the last guest-visible comment with no answer from us; the reply candidate remains awaiting explicit operator authorization and the patrol takes no engagement action."
+    },
     {
       "checked_at": "2026-12-26",
       "checked_via": "visible_signed_out_post_page",

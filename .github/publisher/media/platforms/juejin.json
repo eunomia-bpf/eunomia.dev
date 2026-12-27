@@ -3,7 +3,7 @@
   "platform_id": "juejin",
   "label": "Juejin",
   "kind": "longform_chinese",
-  "last_checked": "2026-11-07",
+  "last_checked": "2026-12-27",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -277,6 +277,15 @@
       "checked_via": "visible_chrome_cdp_target_url_probe",
       "status": "blocked_signed_out",
       "notes": "https://juejin.cn/creator/home now lands on the juejin.cn root page in the persistent visible Chrome instead of the creator dashboard, so the session is signed out again. The 2026-10-21 reading and comment observations are the last ones taken from a signed-in surface."
+    },
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "visible_signed_out_public_page_qa",
+      "article_url": "https://juejin.cn/post/7692860578532933642",
+      "status": "blocked_signed_out",
+      "visible_views": 94,
+      "visible_comments": 0,
+      "notes": "First re-read of this copy since the 2026-10-05 publication QA. The public page is live with the exact title 在 Android 上使用 eBPF 程序, its header reads 94 阅读 / 16分钟 against the 1 阅读 recorded at publish time, the comment section header reads 评论 0 with the 暂无评论数据 empty state, and the body is intact at 4 code blocks, 0 tables and no review or update marker. 展现/impressions exist only in the creator center: /creator/home lands on the juejin.cn root page with the signed-out nav (登录/注册), so no signed-in counter was read."
     }
   ],
   "published": [

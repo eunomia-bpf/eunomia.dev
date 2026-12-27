@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-26",
+  "last_checked": "2026-12-27",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "public_algolia_api_read_facetfilters",
+      "status": "unchanged",
+      "notes": "Window 2026-12-26T00:01Z -> 2026-12-27T00:23Z, cutoff created_at_i>1798243260 with facetFilters=[[\"story\",\"comment\"]] (never tags=story,comment, which ANDs). ebpfos 0, \"eunomia.dev\" 0 and the ebpf control 0, all three with exhaustiveNbHits true; yunwei37, agentsight, eunomia and gthulhu are 0 and each zero is corroborated per tag (tags=story 0 AND tags=comment 0 for all four). bpftime returns 4 and actplane 8, and none of the twelve returned texts contains the tracked word: bpftime matched three \"uptime/uptimes\" comments plus one \"bedtime\", actplane matched \"airplane(s)\" (Algolia typo tolerance, the 12-24/12-25/12-26 class). 12 returned hits, 0 real, no echo of the December series or of today's story; nothing to answer."
+    },
     {
       "checked_at": "2026-12-26",
       "checked_via": "public_algolia_api_read_facetfilters",
