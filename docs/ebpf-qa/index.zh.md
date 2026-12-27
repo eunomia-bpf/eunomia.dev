@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么 cat 一个被 pin 住的 BPF 迭代器会重复打印一些条目，而断点续读到底要记住什么、为什么记住桶号不够？](/zh/ebpf-qa/2026-12-26-pinned-iterator-resume-duplicate-entries/)
 - [为什么一条跨 cgroup 的 SIGIO 策略在 BPF LSM 里只能等到信号投递时才能裁决，而 fcntl 那道钩子为什么还什么都不知道？](/zh/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)
 - [为什么从 BPF 指针里减去一个常量之后，一次完全在边界内的 map value 写入会被校验器拒绝？](/zh/ebpf-qa/2026-12-25-map-value-negative-pointer-offset-rejected/)
 - [为什么一次在软中断里发起的 getsockopt 调用能把整个 CPU 挂住，而明明没有往用户空间复制，那次检查却照样要跑？](/zh/ebpf-qa/2026-12-23-bpf-getsockopt-usercopy-softirq-deadlock/)

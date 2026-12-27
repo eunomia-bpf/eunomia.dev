@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why does cat of a pinned BPF iterator print some entries twice, and what must a resume path remember that a bucket number does not?](/ebpf-qa/2026-12-26-pinned-iterator-resume-duplicate-entries/)
 - [Why does a cross-cgroup SIGIO policy in BPF LSM have to judge at delivery, and what can the fcntl hook not know yet?](/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)
 - [Why does the verifier reject an in-bounds map value store after you subtract from the pointer, and what did the fixed offset become?](/ebpf-qa/2026-12-25-map-value-negative-pointer-offset-rejected/)
 - [Why can one BPF getsockopt call from a softirq hang a CPU, and why does the usercopy check run when nothing is copied to user space?](/ebpf-qa/2026-12-23-bpf-getsockopt-usercopy-softirq-deadlock/)
