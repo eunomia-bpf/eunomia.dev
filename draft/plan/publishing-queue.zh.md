@@ -1,10 +1,23 @@
 # 内容发布滚动队列
 
-> 状态：内部执行草案，不发布。更新时间：2026-12-26。
+> 状态：内部执行草案，不发布。更新时间：2026-12-27。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
 
 
+
+### 2026-12-27 排期（LA 时区）
+
+- [x] Medium：`docs/tutorials/22-android/README.md`（巡检补入，非 `排队` 行）。由 `publish-posts` workflow（run `52029623275`，`platforms=medium`，`publish_count=1`，`draft_only=false`，head `448c487a58a`）在 `2026-12-27T00:10:40.150Z` 公开：<https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f>（story id `45aafc85f19f`，`publishStatus: public`，tag `ebpf`/`linux`/`tutorial`；API 的 `canonicalUrl` 为空即自指，并已在本轮从公开页的 `link[rel=canonical]` 与 `og:url` 复核为自指）。准备稿 `draft/media/2026-12-27/22-android/medium-upload.md`，发布记录同目录 `medium.md`；队列由 bot 提交 `6ebf2e13124` 清空。
+- 授权依据：巡检补入的依据是台账缺口——该教程自 2026-11-26 起已有 DEV 英文副本（`cj2`，article `5120170`），而 Medium 侧 20 条 `published` 与 76 条 `confirmed_source_urls` 对 `android` 零命中，`git log -S 22-android -- platforms/medium.json` 为空，可读快照只有知乎（`p/633818828`）与掘金（`7692860578532933642`）的中文副本，账号 feed 最近 10 条（回到 2026-12-14）没有该标题，Medium 退出登录的 `search/posts?q="Using eBPF Programs on Android"` 返回 0 条故事。本轮的台账更正：`not-published.md` 的 2026-11-26 段原写「its Medium copy was confirmed earlier」，四条记录渠道都不支持这一句（该文 2026-12-18 段末尾本就警告过这句未经台账核实），已按 12-20/12-21/12-24/12-25 对教程 13/14/19/20 的同类做法改正。
+- 额度口径：`2026-12-27T00:10:40.150Z` = LA `2026-12-26` 16:10 PST，因此占用 LA 12-26 正常额度，本轮不补漏发；LA 12-01 补发额度仍记未动用——Medium 每个 LA 日只能发一条，其余平台都不可执行。
+- 准备稿构成：`draft/media/2026-12-27/22-android/medium-upload.md`（155 行，12,716 字节，sha256 `caa0cc25…`）= DEV 准备稿 `draft/media/2026-11-26/22-android/devto.md`（153 行，12,656 字节，sha256 `c560658b…`）+ 复制一份 H1（`diff` = `2a3,4`），因此两份英文副本必然同文。源码 `docs/tutorials/22-android/README.md`（152 行，12,652 字节，sha256 `25247e16978a…`）在本仓库自 `34eb7423d73`（2025-10-06）未变，也就是 DEV 副本当初用的同一份；本 checkout 没有上游 `bpf-developer-tutorial` 克隆，因此本轮没有再比上游。相对源码唯一的实质改动是 DEV 对 `README.md:44` 的修复（两行命令被融合成一行，`README.zh.md:42-43` 是分开的），修复只写在准备稿里，不改同步来的 `docs/tutorials/**`。源码结构干净（1 H1 / 7 `##` / 1 `###` / 2 `####` / 4 个 `console` 围栏 / 0 表格 / 0 图片 / 0 Mermaid / 0 相对链接 / 0 融合句）；三个 `[^…]` 脚注标记没有定义，在官网、DEV 与 Medium 一样按字面渲染，本轮公开页复核确认未变。
+- 正文 QA（发布后 15 分钟内，RSS 与可见页两条通道）：feed（`lastBuildDate 2026-12-27T00:12:47Z`）最新一条即该文，`pubDate` 与 API 的 `publishedAt` 精确到秒一致，tag 三项、4 个 `<pre>` 与准备稿的 4 个围栏逐字节相等、10 个 `<h4>` 对应源码的 7 `##` + 1 `###` + 2 `####`、0 表格、0 残留围栏、图片只有 `medium.com/_/stat` 像素、1,449 词、去重后 15 个外链 `curl -L` 全部 200。可见页第一次加载停在 Cloudflare `Just a moment…`，第二次渲染出正文：h1 完全一致、4 个 `pre` 行数为 7/8/20/5、0 表格、标签芯片 `Ebpf`/`Linux`/`Tutorial`，且 `rm -r /data/local/tmp/assets` 已是独立列表项——`:44` 的修复在公开页可见。
+- 发布流程：本地 `MEDIUM_API_KEY`/`DEV_TO_API_KEY` 仍缺失（`env` 命中数 0），Medium 唯一免登录通道仍是带 repository secret 的 `publish-posts` workflow；队列行由提交 `448c487a58a` 写入，发布成功后由 bot 提交清空。
+- 会话实测（可见 Chrome；CDP 9222 直接可用，`Chrome/146.0.7680.31`，无需修复）：知乎退出登录（`/creator` → `signin`，有 `d_c0` 无 `z_c0`，23 条知乎 `排队` 项（另有一条 `阻塞`）仍属平台阻塞）；掘金退出登录（`/creator/home` 落到首页并显示 `登录/注册`，读不到展现）；DEV 退出登录（`/dashboard` → `magic_links/new`）；LinkedIn 退出登录（`/feed/` → login，无 `li_at`）；X 只有游客 cookie（有 `guest_id`/`gt`，无 `auth_token`/`ct0`）。默认 `omp.browser.headless` 仍是 `failed exit=21`，`web_search` 照旧不稳：本轮三条探测查询在 ecosia/google/mojeek 全部失败，radar 后来的两条精确标题查询却有返回——即自 12-23 记录的部分不稳级别。
+- 监控：social radar 窗口 `2026-12-26T00:01Z` → `2026-12-27T00:35Z`，checkpoint 见 `.github/publisher/media/community-feedback.md` 的 `### 2026-12-27`；本轮没有回复任何消息、没有点赞或转发。要点：Medium 鼓掌通道今天可读（三次未受质询加载），教程 21 在约 24 小时后仍是 0 鼓掌/0 回应，今天这条在 20 分钟时也是 0/0，教程 16 仍 7 鼓掌/1 回应（自 12-25 无增长）；DEV 连续第 9 轮无变化（95 篇，最新仍 `5244715`），已 15 天没发而 Medium 发了 12/13/14/16/17/19/20/21/22；掘金中文副本首次读到 94 阅读（发表检查点时是 1），知乎 7 赞同/1 评论；HN 12 条返回命中 0 条真实；GitHub 唯一新事是 `maxgio92/xcover-build#6`——bpftime 改写为 Rust 之后第一个被记录的下游构建成本。engineering 侧真正的 ask 仍是合 `agentsight#329`、rebase 并合入 `ubpf#844`–`#847`（批准已过五天）。
+- Ledger：`platforms/medium.json` 新增 1 条 `published`（21）、1 条 `confirmed_source_urls`（77）、1 条 `browser_observations`（24），`last_checked` → 2026-12-27；`sources.json`、`published.md`（LF，新增 1 行 Medium，并把「maps 79 of 128」改为 80/128）、`not-published.md`（CRLF，新增 12-27 段并改正 2026-11-26 段的旧结论）、`media/README.md` 的摘要日期 → 2026-12-27。radar 侧 `devto`/`hackernews`/`x`/`linkedin`/`zhihu`/`juejin` 六个 JSON 各追加观察项并更新 `last_checked`。`check_media_ledger.py --show-missing` 退出码 0，Medium 覆盖 79/128 → 80/128。本轮提交：`448c487a58a`（准备稿+队列）、`6ebf2e13124`（bot 清队列）、`da995101513`（台账）、`54d35693e82`（radar）。
+- 下一步：下一个 LA 额度（LA 2026-12-27，即 UTC 08:00 之后）发 `docs/tutorials/24-hide/README.md`——DEV 准备稿 `draft/media/2026-11-27/24-hide/devto.md` 已在仓库，可直接复制再加一份 H1，但发布前要先核对它与当前源码的差异仍是 DEV 的两处修复（`:368` 重复句、`:384` 断链）。`18-further-reading` 是目录页，`38-btf-uprobe/test-verify`、`42-xdp-loadbalancer/connect.md` 是子页，都不算候选；`check_media_ledger.py` 仍列出 15 篇英文教程 README 没有 Medium 行。发布后仍要在同一次运行里写完台账行、映射、快照行、排期段和 radar checkpoint。
 
 ### 2026-12-26 排期（LA 时区）
 
