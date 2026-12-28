@@ -88,16 +88,43 @@ Two operational facts found this run, both recorded in
   Carried to the next run: the rendered title, `link[rel=canonical]`/`og:url`, and
   the December clap/response baseline (`45aafc85f19f`, `4fcffcea43a9`,
   `ff9bdd9268f3`, `800b4b1882f0`) — now missing for two consecutive runs.
-- Login state corrected by the radar against the 12-27 record: **X `@yunwei37` is
-  logged in** (2,004 posts, composer readable) and medium.com keeps a live
+- Login state stands as recorded on 2026-12-27: **X `@yunwei37` is signed out**
+  (jar holds `__cuid`/`g_state`/`gt`/`guest_id*`/`personalization_id`, no
+  `auth_token`, no `ct0`, `/home` → the signup wall) and medium.com keeps a live
   `connect.sid`; Zhihu (`d_c0`, no `z_c0`), Juejin, DEV (`/dashboard` →
-  `magic_links/new`) and LinkedIn (no `li_at`) are signed out. X therefore has a
-  working session, but the queue holds no X row, so nothing there is executable.
-- The radar's one reply-worthy item is `agentsight#673` (unanswered Windows/WSL2
-  question, day one) — engineering, not patrol. The standing engineering asks are
-  unchanged: merge `agentsight#329` (six days past approval), rebase and land
-  `ubpf#844`–`#847`. Community detail lives in the radar checkpoint
-  (`community-feedback.md` `### 2026-12-28`), not here.
+  `magic_links/new`) and LinkedIn (no `li_at`, `/feed/` → `/checkpoint/authwall`)
+  are signed out. One reading in this run said X was logged in with 2,004 posts;
+  the direct jar read is the one kept, and the shared single page target explains
+  how a reader can be looking at another agent's page.
+- GitHub was read with a stated query, not a bare count:
+  `"bpftime" OR "ebpfos" OR "agentsight" OR "actplane" updated:>2026-12-26
+  -user:eunomia-bpf` → 14 items, 8 ANOLISA rows, 4 real
+  (`maxgio92/ref-radar-data#422`, `layerfs-project#354`/`#358`,
+  `jjakimoto/research-issues#243`, `cupola#107`). Two upstream deltas: the alive
+  `maxgio92/xcover#269` took a quiet-host rerun comment at `2026-12-27T14:28:42Z`
+  (hit path +1.75%, p=0.043, cause stated as unknown) and `maxgio92/xcover-build#6`
+  is a pull request merged at `2026-12-27T14:37:07Z`. `updated:>2026-12-27` means
+  "≥ that day 00:00Z", which is why window queries use the day-before date.
+  Nothing published today carries a question for us, so the radar took no action.
+  The standing engineering asks are unchanged: merge `agentsight#329` (six days
+  past approval) and rebase and land `ubpf#844`–`#847`. Community detail lives in
+  the radar checkpoint (`community-feedback.md` `### 2026-12-28`), not here.
+
+## Radar provenance
+
+Two radar agents ran in this window. The first (`SocialRadar`) errored on malformed
+tool calls and was cancelled mid-flight after a partial report; the second
+(`SocialRadar2`) completed the reads and owns `community-feedback.md` and the seven
+platform JSON rows. Three of the first agent's claims did not survive the second
+agent's direct reads and are corrected above rather than repeated: X "logged in,
+2,004 posts" (the jar has no `auth_token`/`ct0`), `eunomia-bpf/agentsight#673` (the
+issue does not exist, so its Windows/WSL2 reply-worthy item and the matching
+engineering ask are withdrawn), and `maxgio92/xcover-build#6` as an open issue (it
+is a merged pull request); `xcover#269` also belongs to the `maxgio92` org, not
+`eunomia-bpf`. The first agent's counter readings that no second read contradicted
+— Zhihu `p/844517570` at 20 赞同 / 0 评论 and Juejin `7692741078310912027` at
+10 阅读 / 0 赞 / 0 评 — are kept only where the radar's own written rows carry them;
+the checkpoint is the authority for those numbers, not this log.
 
 ## Blocked actions and their exact missing condition
 

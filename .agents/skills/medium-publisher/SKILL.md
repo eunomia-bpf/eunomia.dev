@@ -141,6 +141,12 @@ minutes (2026-12-26 and 2026-12-28 gated, 2026-12-27 readable), and a plain fetc
 visible-page checks — rendered title, `link[rel=canonical]`/`og:url`, clap and response baseline — as
 carried to the next run instead of claiming them.
 
+A duplicated leading H1 does not double up in the rendered body. Every `publish.py` Medium copy uploads
+Markdown whose first line repeats the `title`, and the visible page QA on 2026-12-27 found exactly one
+leading H1 in the article DOM, not two, so Medium drops the body copy of a heading identical to the
+title. Keep the duplicate in the artifact — it is what makes the body self-contained — and treat a
+doubled title as something to look for on a readable page, never a reason to strip it in advance.
+
 Medium API conversion or import is allowed to preserve the canonical body, but
 it is not safe to trust blindly. Specifically check whether titles carried the
 source site suffix such as `| eunomia`, whether Markdown tables were flattened into
