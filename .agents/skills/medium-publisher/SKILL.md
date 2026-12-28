@@ -128,6 +128,19 @@ reads as a false failure; and the account feed takes minutes to carry a new stor
 (`0f0a7e11dd73` appeared about seven minutes after publication, 2026-12-14), so one
 empty poll is not evidence that the publish failed.
 
+Two mechanics of the feed channel decide whether a shell QA pass reads the body correctly. Compare
+`<pre>` blocks by stripping markup first and unescaping entities afterwards: Medium serves code text as
+`&lt;bpf/bpf_helpers.h&gt;`, so unescaping first turns real code into something the tag-stripping regex
+deletes and produces a false mismatch (observed on `800b4b1882f0`, 2026-12-28). And Medium trims blank
+lines at both fence edges plus the leading indent of a fence's first line; those are the only expected
+differences against the upload artifact, not body loss.
+
+The public story page can be unavailable for a whole window while the API and feed answer: the
+Cloudflare interstitial held for every load of `medium.com/@yunwei356/…` and of `/p/<id>` across ~6
+minutes (2026-12-26 and 2026-12-28 gated, 2026-12-27 readable), and a plain fetch returns 403. Record the
+visible-page checks — rendered title, `link[rel=canonical]`/`og:url`, clap and response baseline — as
+carried to the next run instead of claiming them.
+
 Medium API conversion or import is allowed to preserve the canonical body, but
 it is not safe to trust blindly. Specifically check whether titles carried the
 source site suffix such as `| eunomia`, whether Markdown tables were flattened into

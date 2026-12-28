@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-800b4b1882f0",
+      "status": "confirmed",
+      "date": "2026-12-28",
+      "title": "eBPF Practical Tutorial: Hiding Process or File Information",
+      "url": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/24-hide/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_official_rss_body_diff",
+      "notes": "Published 2026-12-28T00:11:54.745Z (LA 2026-12-27 16:11 PST, +08 12-28 08:11) by `publish-posts` run 52193059855 from head cf48c6cc745 with `platforms=medium`, `publish_count=1`, `draft_only=false`; story `800b4b1882f0`, `publishStatus: public`, API `canonicalUrl` empty i.e. self-referential; the queue was cleared by bot commit dc6252b6d18. Upload artifact `draft/media/2026-12-28/24-hide/medium-upload.md` (431 lines, 21,680 bytes) = DEV artifact `draft/media/2026-11-27/24-hide/devto.md` plus one duplicated H1, so the two English copies carry the same body and the same two repairs of the synced English source (`:368` orphan duplicate sentence, `:384` broken `https: [//github.com/...` URL). Duplicate check before publishing: 0 matches for this source or title anywhere in this ledger, empty `git log -S 24-hide` for this file, the readable snapshot carried only the Chinese Zhihu and Juejin copies plus DEV `2f6n`, and the account feed had no such title."
+    },
     {
       "id": "medium-45aafc85f19f",
       "status": "confirmed",
@@ -417,9 +433,17 @@
     "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
     "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
     "docs/tutorials/21-xdp/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
-    "docs/tutorials/22-android/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f"
+    "docs/tutorials/22-android/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+    "docs/tutorials/24-hide/README.md": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "official_rss_body_diff_only_visible_story_page_gated_by_cloudflare",
+      "url": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
+      "status": "published_confirmed_body_qa_rss_only",
+      "notes": "Story 800b4b1882f0 (tutorial 24-hide) confirmed public by the API response (`publishStatus: public`) and by the official feed, which carried it as the newest item at `lastBuildDate Mon, 28 Dec 2026 00:21:31 GMT` about ten minutes after publication, with `pubDate` second-for-second equal to the API `publishedAt`, the three tags `ebpf`/`tutorial`/`linux`, and a body whose 14 `pre` blocks equal the 14 artifact fences line-for-line after whitespace normalisation; the only differences are Medium trimming blank lines at the fence edges (blocks 1, 2, 3) and the leading indent of a fence's first line (blocks 4, 5, 6). 5 `h4` = the artifact's 4 `##` + 1 `###` (the story title is not carried in `content:encoded` on this account, as already recorded); 0 tables; 0 residual fences; the only `img` is the `/_/stat` pixel; all 4 content URLs answered 200; the `README.md:368` orphan sentence appears 0 times, so the artifact's repair is live; `#include <bpf/bpf_helpers.h>` survives as `&lt;...&gt;` inside `pre`, i.e. no angle-bracket tag-eating defect. The visible story page could NOT be read this window: 12 navigations over ~6 minutes stayed on the Cloudflare interstitial ('Verification successful. Waiting for medium.com to respond') and a plain fetch returned 403 'Attention Required!', the same alternating gate class as 2026-12-26. Carried over to the next run: read the rendered title and `link[rel=canonical]`/`og:url` on the public page, and the clap/response baseline for the December series, once the gate lifts."
+    },
     {
       "checked_at": "2026-12-22",
       "checked_via": "visible_signed_out_editor_probe_plus_visible_story_dom_plus_official_rss_read",

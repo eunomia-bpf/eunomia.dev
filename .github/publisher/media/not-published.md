@@ -1,11 +1,22 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-27
+Last checked: 2026-12-28
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-28: the `publish-posts` workflow (run 52193059855, head `cf48c6cc745`, queue cleared by bot commit `dc6252b6d18`)
+published `docs/tutorials/24-hide/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0>,
+`2026-12-28T00:11:54.745Z` = LA 2026-12-27 16:11 PST, story id `800b4b1882f0`, `publishStatus: public`), using the LA 12-27 normal slot;
+the second dispatched run 52193128754 found the queue already empty and published nothing, so there is no duplicate story.
+Prepared from `draft/media/2026-12-28/24-hide/medium-upload.md` (the DEV artifact `draft/media/2026-11-27/24-hide/devto.md`
+plus one duplicated H1). Medium coverage is now 81 of 128 English sources; the checker lists 17 unmapped English tutorial paths, of which
+12 are publish candidates (`28-detach` next, DEV copy already in the repository; then `29-sockops`, `33-funclatency`,
+`35-user-ringbuf`, `37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`, `44-scx-simple`,
+`49-hid`, `bpftrace-tutorial`, `xpu/flamegraph`) and 5 are not (`18-further-reading` directory index,
+`38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages). The LA 12-01 catch-up slot stays unredeemed:
+Medium cannot publish twice on the same LA day and no other platform is executable.
 2026-12-27: the `publish-posts` workflow (run 52029623275, head `448c487a58a`) published `docs/tutorials/22-android/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f>, `2026-12-27T00:10:40.150Z` = LA 2026-12-26 16:10 PST, story id `45aafc85f19f`, `publishStatus: public`) from `draft/media/2026-12-27/22-android/medium-upload.md`, so it is no longer a Medium gap; the queue was emptied by bot commit `6ebf2e13124`. The upload is the DEV artifact `draft/media/2026-11-26/22-android/devto.md` plus the duplicated H1 (`diff` = `2a3,4`), so the one content change against the English source is DEV's repair of `README.md:44`, where two list rows are fused into one bullet (`README.zh.md:42-43` keeps them separate); the rest of the source is structurally clean (1 H1 / 7 `##` / 1 `###` / 2 `####` / 4 `console` fences / 0 tables / 0 images / 0 Mermaid / 0 relative links), and its three `[^...]` footnote markers have no definitions, so they render literally on the canonical page, on DEV and now on Medium. This entry closes the warning at the end of the 2026-12-18 paragraph and the sentence in the 2026-11-26 paragraph: the Medium copy of this source had never been confirmed (`platforms/medium.json` held no `android` row, `git log -S 22-android -- platforms/medium.json` is empty, the readable snapshot carried only the Chinese Zhihu and Juejin copies plus the DEV copy, and the account feed had no such title), and it is now ledgered as `medium-45aafc85f19f`. After this publish `check_media_ledger.py` still lists 15 English tutorial READMEs with no Medium row; the next in sequence is `docs/tutorials/24-hide/README.md`, whose DEV copy `draft/media/2026-11-27/24-hide/devto.md` already carries two English-source repairs. `18-further-reading` is a directory index, and `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` are sub-pages rather than tutorials.
 
 2026-12-26: the `publish-posts` workflow (run 51869672318, head `a0655af00cd`) published `docs/tutorials/21-xdp/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9>, `2026-12-26T00:17:36.718Z` = LA 2026-12-25 16:17 PST, story id `4fcffcea43a9`, `publishStatus: public`) from `draft/media/2026-12-26/21-xdp/medium-upload.md`, so it is no longer a Medium gap; the queue was emptied by bot commit `f849f63c332`. The upload is the source plus the duplicated H1 (`diff` = `2a3,4`); the source is byte-identical to upstream `bpf-developer-tutorial/src/21-xdp/README.md` and structurally clean (1 H1 / 7 `##` / 6 `###` / 6 fences / 0 tables / 0 images / 0 relative links), so no repair was needed. The 2024 DEV copy (`47f7`, article 2021029) keeps its own H1 and omits the source's `> The complete source code:` blockquote; this Medium copy carries the current source including that blockquote. QA: the official feed and the visible public page both pass (exact title, 6 `<pre>` byte-equal to the artifact fences, 13 headings for 7 `##` + 6 `###`, 0 tables, 0 residual fences, 12 unique links live, `link[rel=canonical]` and `og:url` self-referential). 14 candidate Medium tutorial gaps remain (earliest in sequence: `docs/tutorials/22-android/README.md`); `18-further-reading`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` stay non-candidates (index/reference pages or sub-pages of an already-published tutorial).
@@ -115,9 +126,8 @@ after a successful publish; the author listing still returned 89 posts without t
 endpoint and public page served it, so the listing lag reproduced again.
 2026-11-27: the `publish-posts` workflow (run 45915263748) published `docs/tutorials/24-hide/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-practical-tutorial-hiding-process-or-file-information-2f6n>, `2026-11-27T00:14:08Z`, article id 5128109)
-from `draft/media/2026-11-27/24-hide/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this
-source (its feed of 11 stories does not list it), and Medium stays unpublishable while `MEDIUM_API_KEY` is absent and
-`/me/stories` is signed out.
+from `draft/media/2026-11-27/24-hide/devto.md`, so it is no longer a pending DEV source; the Medium copy was recorded as missing at the time and
+was published on 2026-12-28 (see the 2026-12-28 paragraph), so this source is now covered on both English platforms.
 The artifact repairs two defects of the English sync source that the Chinese source does not have: `README.md:368` repeats
 `and then print the corresponding message.` as its own paragraph after the paragraph already ending with it (`README.zh.md:364`
 has it once), and `:384` writes the repository link as `https: [//github.com/...`, which the live site renders as

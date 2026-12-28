@@ -1,6 +1,6 @@
 # Media Publishing Notes
 
-Last checked: 2026-12-27
+Last checked: 2026-12-28
 
 This folder records cross-platform publishing state, public-page QA, and
 community feedback for eunomia.dev content.
@@ -40,6 +40,19 @@ commit message, so writing it in *our* message also suppresses the whole push
 event. Either way the source fix reaches git but not `app/out`; re-run with
 `gh workflow run app-static-pages.yml --ref main` and confirm the changed
 markup in the deployed HTML before calling a content fix done.
+
+Dispatch gotcha: `gh workflow run` can print `Error: failed to parse: value expected`
+yet the run has in fact been created (2026-12-28: run 52193059855 published the
+queued post, and the retry's run 52193128754 read `No posts in queue to publish` and
+published nothing). Confirm with `gh run list` before re-dispatching, so a loud
+failure never becomes a duplicate story.
+
+Browser concurrency limit: CDP 9222 exposes exactly one page target — `/json/list`
+returns one page however many tabs are opened — so tab names do not isolate agents,
+and every `open`/`goto` navigates that same shared visible tab. A patrol and the
+radar running at once interrupt each other's pages, which is enough to keep a
+Cloudflare pass-through from ever completing. Serialize browser ownership between
+lanes (or run a second profile on another port); do not rely on tab naming.
 
 The legacy shared `publish.py` path removes the source H1 before sending a
 shared content body. Medium's API does not render its separate `title` field in
