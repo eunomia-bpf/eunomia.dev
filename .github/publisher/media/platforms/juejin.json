@@ -3,7 +3,7 @@
   "platform_id": "juejin",
   "label": "Juejin",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -286,6 +286,24 @@
       "visible_views": 94,
       "visible_comments": 0,
       "notes": "First re-read of this copy since the 2026-10-05 publication QA. The public page is live with the exact title 在 Android 上使用 eBPF 程序, its header reads 94 阅读 / 16分钟 against the 1 阅读 recorded at publish time, the comment section header reads 评论 0 with the 暂无评论数据 empty state, and the body is intact at 4 code blocks, 0 tables and no review or update marker. 展现/impressions exist only in the creator center: /creator/home lands on the juejin.cn root page with the signed-out nav (登录/注册), so no signed-in counter was read."
+    },
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_public_page_qa",
+      "article_url": "https://juejin.cn/post/7692860578532933642",
+      "status": "blocked_signed_out",
+      "visible_views": 94,
+      "visible_comments": 0,
+      "notes": "Re-read of the tutorial 22 copy: header still reads 94 阅读 / 16分钟 (flat vs the 2026-12-27 first reading, which itself was up from 1 阅读 at publication), comment header reads 评论 0, exact title 在 Android 上使用 eBPF 程序, body intact at 4 code blocks, 0 tables, no review or update marker. Nothing to answer."
+    },
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_public_page_qa",
+      "article_url": "https://juejin.cn/post/7692741078310912027",
+      "status": "blocked_signed_out",
+      "visible_views": 83,
+      "visible_comments": 0,
+      "notes": "First dated counter reading for this copy (the Chinese copy of docs/tutorials/24-hide/README.zh.md, whose English counterpart Medium published today). Live with the ledger's exact title eBPF 开发实践：使用 eBPF 隐藏进程或文件信息, header reads 83 阅读 / 16分钟, comment header reads 评论 0 with the 暂无评论数据 empty state, body intact at 14 code blocks (the source's 14 fences) and 0 tables, no review or update marker. The zh canonical page matches the same structure (4 h2 / 1 h3 / 14 pre, self-canonical), so the two copies say the same thing. 展现/impressions exist only in the creator center: /creator/home lands on https://juejin.cn/ with only s_v_web_id and __tea_* cookies, so the session is signed out."
     }
   ],
   "published": [

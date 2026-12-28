@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -1053,6 +1053,13 @@
       "url": "https://dev.to/dashboard",
       "status": "blocked",
       "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new` and DEV_TO_API_KEY is absent locally, so DEV stays signed out and nothing can be authored; no DEV publish this run (the 2026-12-19 publish was Medium-only), so the self-canonical syndication set is unchanged. Public author API lists 95 account articles. 5244715 (55ne) and 5182707 (552l) both report positive_reactions_count 0 / comments_count 0 / public_reactions_count 0 with canonical_url = their own dev.to URL, never eunomia.dev. Method note: the 5182707 article probe returned HTTP 429 on the first attempt and 200 on immediate retry, so a single 429 from the DEV API is rate limiting, not a missing article."
+    },
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "public_author_api_plus_public_article_api_plus_visible_article_dom_read_plus_public_search",
+      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
+      "status": "unchanged",
+      "notes": "Flat for a tenth consecutive run (HTTP 200 on the first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments with canonical_url = its own dev.to URL; no row has created_at, updated_at or last_comment_time inside 2026-12-27T00:35Z -> 2026-12-28T01:21Z, and the 21 engaged rows of 95 are unchanged. DEV is idle 16 days while Medium published tutorials 12/13/14/16/17/19/20/21/22/24 - still an operator decision, not a ledger gap. Tracked copies re-read on the visible pages: 2f6n (the DEV copy of today's Medium source 24-hide) exact h1, body 14 pre / 1 h3 / 0 tables = the source's 14 fences + 1 '###', Top comments (0), 0 reactions, canonical still its own dev.to URL, body line 'The original link of this article: https://eunomia.dev/tutorials/24-hide'; 552l (The bpftrace One-Liner Tutorial) exact h1, 13 h1 + 12 pre + 0 tables = the source's title plus 12 lesson headings and 12 fences, 0 reactions / 0 comments; 55ne and cj2 (22-android) also 0/0. DEV's own signed-out search answered the echo check - 'Hiding Process or File Information' returns no copy of ours in its top results and no third-party copy at all (nearest neighbour is an independent 2026-12-18 post, 'A 60-line eBPF getdents64 hook hides a process from ps and pgrep', which cites neither eunomia nor bpftime), and 'Using eBPF Programs on Android' returns our own cj2 first. /dashboard still redirects to https://dev.to/magic_links/new with an empty cookie jar, so the account is signed out."
     }
   ],
   "references": [],

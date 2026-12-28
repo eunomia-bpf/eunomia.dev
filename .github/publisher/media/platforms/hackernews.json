@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "public_algolia_api_read_facetfilters",
+      "status": "unchanged",
+      "notes": "Window 2026-12-27T00:35Z -> 2026-12-28T01:21Z, cutoff created_at_i>1798331700 with facetFilters=[[\"story\",\"comment\"]] (never tags=story,comment, which ANDs). ebpfos 0, \"eunomia.dev\" 0, the ebpf control 0, yunwei37 0, agentsight 0, gthulhu 0, bpftime 0 and 'bpftime rust' 0; every zero corroborated per tag (tags=story 0 AND tags=comment 0 for ebpfos/yunwei37/agentsight/gthulhu/bpftime; eunomia = story 0 + comment 1). Two terms returned text and both were rejected on inspection: eunomia 1 (wvlia5, 2026-12-27T23:55:34Z, on 'Ask HN: What is your favorite deep, elegant, or beautiful explanation?' - Euler-Lagrange, material derivative, Poisson-as-a-limit-of-Binomial, Price's equation; the string 'eunomia' does not occur in the 284-character comment) and actplane 3 (KLM airplane-photo privacy 18:13:18Z and a Raymer aircraft-design book recommendation 14:20:35Z, both 'airplane'; the third, an Intel GPU socket/HBM comment at 09:08:16Z, contains neither 'actplane' nor 'airplane' - pure typo tolerance, the 12-24/12-25/12-26/12-27 class). So 4 returned hits, 0 real. Method note: exhaustiveNbHits came back false on most zero-hit queries today while the same queries reported true on 2026-12-27, so that flag is not the corroboration - the per-tag reads are. No echo of the December series or of tutorial 24; nothing to answer."
+    },
     {
       "checked_at": "2026-12-27",
       "checked_via": "public_algolia_api_read_facetfilters",

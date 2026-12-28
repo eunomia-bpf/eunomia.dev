@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
+      "visible_reactions": null,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "Unavailable today, and not zero: the guest post URL auto-redirects to a LinkedIn language-selection interstitial (a <select name=\"selectLanguage\"> page, URL gains ?_l=en_US) and serves a ~740-character shell with no reaction count, no comment count, no comment thread and no follower card, on three loads and after an attempt to set English in the picker. The last real value is 2026-12-27's 24 Reactions. Still signed out: /feed/ redirects to /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F and the jar has lidc, bcookie, JSESSIONID, lang, sdui_ver, timezone but no li_at."
+    },
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
+      "visible_reactions": null,
+      "visible_comments": null,
+      "previous_reactions": 23,
+      "notes": "Same guest language-gate shell as the other tracked post, so neither the reaction count nor the '5 Comments' label that was guest-visible on 2026-12-18 and 2026-12-27 could be read, and Zhicheng Zhao's question could not be confirmed still unanswered from the public page - the reply candidate therefore stands on the 2026-12-27 reading and still awaits explicit operator authorization. Last real values: 23 Reactions (flat for six runs through 2026-12-27)."
+    },
     {
       "checked_at": "2026-12-27",
       "checked_via": "visible_signed_out_post_page",

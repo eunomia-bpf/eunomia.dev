@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-27",
+  "last_checked": "2026-12-28",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,13 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Guest reads at both canonical ledger URLs, no login wall on either. Lean-proofs 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2067 views - views +2 vs 2026-12-27, every interaction counter flat, same two replies, nothing to answer. GPU-server 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1106 views, byte-identical for the fourth consecutive run. Session: /home redirects to https://x.com/ with the signup wall and the jar is __cuid, g_state, gt, guest_id, guest_id_ads, guest_id_marketing, personalization_id - no auth_token and no ct0, so the account is signed out, unchanged since 2026-12-27. A 'logged in, 2,004 posts, composer readable' reading circulated in this window from another agent driving the same single shared CDP page target; it does not describe this browser and is recorded as a conflict, not a change. Profile counters and the akeep project post were not read."
+    },
     {
       "checked_at": "2026-12-27",
       "checked_via": "visible_signed_out_guest_read_aria_labels",
