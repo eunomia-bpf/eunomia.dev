@@ -4,7 +4,7 @@
 
 Scheduled patrol run, window opened `2026-12-28T00:00:37Z` (= LA 2026-12-27 16:00 PST).
 Child skills invoked: `eunomia-social-radar` (one run, window `2026-12-27T00:35Z` →
-`2026-12-28T00:5xZ`, checkpoint appended to
+`2026-12-28T01:21Z`, probes `00:18Z`-`01:21Z`), checkpoint appended to
 `.github/publisher/media/community-feedback.md`) and `medium-publisher` for the
 publication itself. Medium ran on the documented secret-backed `publish-posts` API
 path, Medium's only login-free channel; no other publisher was executable today
@@ -92,8 +92,12 @@ Two operational facts found this run, both recorded in
   (jar holds `__cuid`/`g_state`/`gt`/`guest_id*`/`personalization_id`, no
   `auth_token`, no `ct0`, `/home` → the signup wall) and medium.com keeps a live
   `connect.sid`; Zhihu (`d_c0`, no `z_c0`), Juejin, DEV (`/dashboard` →
-  `magic_links/new`) and LinkedIn (no `li_at`, `/feed/` → `/checkpoint/authwall`)
-  are signed out. One reading in this run said X was logged in with 2,004 posts;
+  `magic_links/new`) are signed out. LinkedIn is signed out (no `li_at`,
+  `/feed/` → `/login/?session_redirect=…`) and its guest counter channel closed
+  today: both tracked post URLs auto-redirect a signed-out visitor to a
+  language-selection interstitial and serve a ~740-character shell, so reactions
+  and comments are unavailable, not zero (24 and 23 stay the last readable values).
+  LinkedIn also needs the operator's authorization for the standing reply. One reading in this run said X was logged in with 2,004 posts;
   the direct jar read is the one kept, and the shared single page target explains
   how a reader can be looking at another agent's page.
 - GitHub was read with a stated query, not a bare count:
@@ -109,6 +113,16 @@ Two operational facts found this run, both recorded in
   The standing engineering asks are unchanged: merge `agentsight#329` (six days
   past approval) and rebase and land `ubpf#844`–`#847`. Community detail lives in
   the radar checkpoint (`community-feedback.md` `### 2026-12-28`), not here.
+- Two checks closed before the day ended. The Medium feed did catch up: the
+  radar's `00:19Z`/`00:30Z` reads saw the previous build (`lastBuildDate
+  00:05:12Z`), which predates the `00:11:55Z` publish, and the build at
+  `00:21:31Z` lists `800b4b1882f0` as newest — lag, not a syndication failure.
+  And the two source defects are still live on the site, as expected: the
+  deployed `/tutorials/24-hide/` text carries the `:368` orphan sentence and
+  renders `:384` as the literal `https: ` before a link whose visible text is the
+  bare `//github.com/...` path, so the repairs exist only in the DEV and Medium
+  copies. Fixing them belongs upstream in `bpf-developer-tutorial`, which this
+  checkout does not hold.
 
 ## Radar provenance
 
@@ -122,9 +136,12 @@ issue does not exist, so its Windows/WSL2 reply-worthy item and the matching
 engineering ask are withdrawn), and `maxgio92/xcover-build#6` as an open issue (it
 is a merged pull request); `xcover#269` also belongs to the `maxgio92` org, not
 `eunomia-bpf`. The first agent's counter readings that no second read contradicted
-— Zhihu `p/844517570` at 20 赞同 / 0 评论 and Juejin `7692741078310912027` at
-10 阅读 / 0 赞 / 0 评 — are kept only where the radar's own written rows carry them;
-the checkpoint is the authority for those numbers, not this log.
+counter readings were replaced by the second agent's written rows: Juejin
+`7692741078310912027` reads 83 阅读 / 评论 0 (not 10), the Zhihu `24-hide` copy was
+not read at all (creator center signed out), LinkedIn's counters are unavailable
+rather than 0, and Reddit's signed-out cards do expose real comment counts, which
+retires the "0 comments is a login limit" note. The checkpoint and the seven JSON
+rows are the authority for community numbers, not this log.
 
 ## Blocked actions and their exact missing condition
 
@@ -132,8 +149,9 @@ the checkpoint is the authority for those numbers, not this log.
 - DEV, LinkedIn, and any X action: needs login (X now has one; no X queue row
   exists), Medium additionally needs `MEDIUM_API_KEY` for anything the workflow
   cannot do.
-- Reddit stays signed out; its SSR cards serve zero comments, so "0 comments" is a
-  login limit, not absence of discussion. A real reading needs an operator login.
+- Reddit needs an operator login for anything we could act on: posting, commenting
+  and full deep reply branches. Counting is not one of them — signed-out cards do
+  expose real per-post comment counts, which corrects this run's earlier note.
 - LinkedIn reply to Zhicheng Zhao on `activity-7528503602819149824`: needs the
   operator's authorization.
 - Visible-page QA for `800b4b1882f0`: needs the Medium Cloudflare gate to lift.
