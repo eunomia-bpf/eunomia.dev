@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why does a packet that passes through an XDP program on a virtual device arrive with a checksum nobody verified, and which of the three checksum states did it lose?](/ebpf-qa/2026-12-28-xdp-packet-loses-its-verified-checksum/)
 - [Why does one BPF bind helper crash the kernel when it is handed an IPv6 address, and which of the two families should the program have checked?](/ebpf-qa/2026-12-27-bpf-bind-ipv6-address-on-an-ipv4-socket/)
 - [Why does cat of a pinned BPF iterator print some entries twice, and what must a resume path remember that a bucket number does not?](/ebpf-qa/2026-12-26-pinned-iterator-resume-duplicate-entries/)
 - [Why does a cross-cgroup SIGIO policy in BPF LSM have to judge at delivery, and what can the fcntl hook not know yet?](/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)

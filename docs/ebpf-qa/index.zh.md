@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么一个 XDP 程序在虚拟设备上放行的报文，到达时校验和却处于没有人核验过的状态，它丢掉的又是三种状态里的哪一种？](/zh/ebpf-qa/2026-12-28-xdp-packet-loses-its-verified-checksum/)
 - [为什么一个 BPF 绑定辅助函数只是收到一个 IPv6 地址就能让内核崩溃，程序本来该检查的是两个地址族中的哪一个？](/zh/ebpf-qa/2026-12-27-bpf-bind-ipv6-address-on-an-ipv4-socket/)
 - [为什么 cat 一个被 pin 住的 BPF 迭代器会重复打印一些条目，而断点续读到底要记住什么、为什么记住桶号不够？](/zh/ebpf-qa/2026-12-26-pinned-iterator-resume-duplicate-entries/)
 - [为什么一条跨 cgroup 的 SIGIO 策略在 BPF LSM 里只能等到信号投递时才能裁决，而 fcntl 那道钩子为什么还什么都不知道？](/zh/ebpf-qa/2026-12-24-bpf-lsm-sigio-owner-known-only-at-delivery/)
