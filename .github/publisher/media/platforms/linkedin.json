@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-28",
+  "last_checked": "2026-12-29",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,24 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28",
+      "visible_reactions": null,
+      "visible_comments": 5,
+      "previous_reactions": 23,
+      "notes": "The 2026-12-28 language interstitial is gone: the post page renders (19.5k characters) instead of the ~740-character shell. The guest-visible '5 Comments' label is present again, and for the first run since 2026-12-18 the thread itself renders to a guest - exactly one comment, Zhicheng Zhao asking whether the fix is mainly parallelizing the checker or changing proof style so checking stays cheap and which side gives way first, followed by 'To view or add a comment, sign in'. No reply from us, so the standing reply candidate is now confirmed on today's page rather than resting on the 2026-12-27 reading; it still needs explicit authorization and today's patrol did not route it. The post-level reaction count is NOT rendered to a guest today (no 'N Reactions' string anywhere on the page), so the count is unavailable, not zero; last real value 23 on 2026-12-27. Still signed out: /feed/ -> /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F, jar lidc, bcookie, JSESSIONID, lang, sdui_ver, timezone and the Adobe/analytics cookies, no li_at."
+    },
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/yunwei37_github-eunomia-bpfakeep-privacy-first-activity-7489412627769548800-SV__",
+      "visible_reactions": 24,
+      "visible_comments": null,
+      "previous_reactions": 24,
+      "notes": "24 read from the bare counter line under the post (immediately before the Like / Comment / Share controls), flat for the seventh consecutive run back to 2026-12-21. The comment surface reads 'To view or add a comment, sign in', so no comment count is visible for this post and none is recorded as zero."
+    },
     {
       "checked_at": "2026-12-28",
       "checked_via": "visible_signed_out_post_page",

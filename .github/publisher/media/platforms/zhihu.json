@@ -3,7 +3,7 @@
   "platform_id": "zhihu",
   "label": "Zhihu",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-28",
+  "last_checked": "2026-12-29",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -109,6 +109,15 @@
       "visible_upvotes": 7,
       "visible_comments": 1,
       "notes": "Second dated reading of this copy's public counters: 7 赞同 / 1 评论, flat against the 2026-12-27 baseline; title still the ledger's exact text including the source's 'Andorid' typo, body intact at 4 code blocks and 0 tables. The header reads 1 条评论 but no comment node is served to a signed-out reader (the page shows the app-scan login prompt), so after three runs the single comment's author and text are still unread and it is recorded as unavailable, not as a non-question. /creator still resolves to https://www.zhihu.com/signin?next=%2Fcreator; the jar has d_c0 and no z_c0, so the queued Zhihu tasks stay platform-blocked."
+    },
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "visible_signed_out_article_read",
+      "article_url": "https://zhuanlan.zhihu.com/p/633818828",
+      "status": "unchanged",
+      "visible_upvotes": 7,
+      "visible_comments": 1,
+      "notes": "Buttons read ' 赞同 7' and ' 1 条评论' - flat for the eighth run back to 2026-12-20. Title still carries the source's 'Andorid' typo, body 4 pre / 0 tables, no competing copy. The comment thread stays login-gated, so its single comment remains unread. Still signed out: jar has d_c0 but no z_c0, and /creator redirects to https://www.zhihu.com/signin?next=%2Fcreator, so creator-center impressions are unread and no reply is possible."
     }
   ],
   "published": [

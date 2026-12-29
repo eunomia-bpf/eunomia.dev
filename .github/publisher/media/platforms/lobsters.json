@@ -3,7 +3,7 @@
   "platform_id": "lobsters",
   "label": "Lobsters",
   "kind": "community",
-  "last_checked": "2026-12-22",
+  "last_checked": "2026-12-29",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -25,5 +25,14 @@
   ],
   "pending_verification": [
     "No Lobsters submission by our own account is recorded; the only known submission (`/s/6himy4`) is third-party."
+  ],
+  "browser_observations": [
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "visible_browser_html_search",
+      "url": "https://lobste.rs/s/6himy4",
+      "status": "unchanged",
+      "notes": "This ledger had no browser_observations array before today; the row is added in the shared schema rather than leaving the reading only in community-feedback.md. HTML search (search.json is 404; recipe on record): q=eunomia 2 results, q=bpftime 2, q=agentsight 0, q=ebpfos 0 - identical to 2026-12-24/12-25, the pairs being our own GPU-server story plus one unrelated MariaDB and one tracing-methods hit. Our submission 6himy4 is unchanged at -5 points with the same 2 comments (adrien, valpackett) and no open question from us; tags hardware/linux. Nothing new to answer."
+    }
   ]
 }
