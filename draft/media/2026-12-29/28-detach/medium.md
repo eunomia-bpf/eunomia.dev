@@ -75,25 +75,21 @@
   `pre` block separates its lines with `<br>`, never newlines — that lesson is now in
   `medium-publisher`; comparing before converting produced a false mismatch on the
   32-line C block and two `bash` blocks.
-- Carried to the next run (the gate never lifted): rendered title,
-  `link[rel=canonical]` and `og:url` for this story and for `800b4b1882f0`, plus the
-  clap/response baseline for `45aafc85f19f`, `4fcffcea43a9`, `ff9bdd9268f3`,
-  `800b4b1882f0`, `29e6a9c6155e`. Seventeen loads of the story URL and one load each of
-  `/p/29e6a9c6155e`, `/@yunwei356` and signed-out `search/posts?q="<exact title>"` all
-  stayed on the Cloudflare interstitial ("Performing security verification", 258
-  characters) while the feed answered 200, so this is the per-path/per-session challenge
-  again, not a story outage. The exact missing condition is the gate lifting, or the
-  operator signing in.
-- Source defect found, and a fix suggestion for upstream: the two `References` URLs at
-  `README.md:129-130` return 404 because they hyphenate date path segments that both
-  hosts serve with slashes. Live forms, both verified 200:
-  `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` and
-  `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf`. The
-  hyphenated forms are in the synced source and on the deployed canonical page, so the
-  Medium and DEV copies inherit them; the fix belongs in `bpf-developer-tutorial`, which
-  this checkout does not hold. Probe such pairs with `/` escaped in the output — terminal
-  display collapses `/2018/08/31/` into `-2018-08-31-` (the trap `community-feedback.md:59`
-  already records).
+- Public page: checked inside this window, nothing carried. The page sat behind the Cloudflare interstitial from
+  00:13Z (seventeen loads of the story URL plus one each of `/p/29e6a9c6155e`, `/@yunwei356` and signed-out
+  `search/posts?q="<exact title>"`, all showing the 258-character "Performing security verification" shell) and cleared
+  on its own at ~01:39Z, when `eunomia-social-radar` read the rendered title, `h1`, `link[rel=canonical]` and `og:url` of
+  all five December stories as self-referential to their own medium.com URLs - no eunomia.dev canonical on any - with
+  claps/responses 0/0 here, 0/0 for `800b4b1882f0` (~25.5 h, first mature reading), 0/0 for `45aafc85f19f` and
+  `4fcffcea43a9`, and 7 claps / 1 response for `ff9bdd9268f3` (flat since 2026-12-25). Signed-out search for the exact
+  title answered at 01:45Z with exactly one post, this one, so the sixth duplicate channel is clean too.
+- Links: all three `References` targets are live. `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` returns 200, and `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf`
+  returns 200 through a 301 to its trailing-slash form. Both slash-dated forms are what this source itself carries at
+  `README.md:129-130`, verified byte-level, so no upstream repair is needed. A retraction: an interim claim earlier in this
+  run said the two were 404 because the date path was hyphenated. That was wrong - the hyphenated URLs came from
+  transcribing collapsed display output, which renders `/2018/08/31/` as `2018-08-31`, and the radar's byte-level check
+  caught it. The rule that survives: compare a URL's bytes, not its rendered text, before declaring it dead
+  (`community-feedback.md:59` is the same class).
 - Ledger written in the same run: `platforms/medium.json` (+1 `published` row, +1
   `confirmed_source_urls` mapping, +1 `browser_observations`, `pending_verification`
   item 3 extended, `last_checked` → 2026-12-29), `sources.json`, `published.md` (LF, one

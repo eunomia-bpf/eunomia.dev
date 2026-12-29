@@ -138,11 +138,12 @@ A third: inside `content:encoded` a `<pre>` block's line breaks are `<br>` tags,
 convert `<br>` to newlines before normalising or every multi-line block collapses to one line and reads as a mismatch
 (observed on `29e6a9c6155e`, 2026-12-29, where a 32-line C block and two `bash` blocks falsely differed on the first pass).
 
-The public story page can be unavailable for a whole window while the API and feed answer: the
-Cloudflare interstitial held for every load of `medium.com/@yunwei356/…` and of `/p/<id>` across ~6
-minutes (2026-12-26 and 2026-12-28 gated, 2026-12-27 readable), and a plain fetch returns 403. Record the
-visible-page checks — rendered title, `link[rel=canonical]`/`og:url`, clap and response baseline — as
-carried to the next run instead of claiming them.
+The public story page can be gated while the API and feed answer: the Cloudflare interstitial held every load of
+`medium.com/@yunwei356/…` and `/p/<id>` on 2026-12-26, 2026-12-28 and 2026-12-29 (2026-12-27 readable), and a plain fetch
+returns 403. The gate is transient, not persistent — on 2026-12-29 it held from 00:13Z and lifted by itself at ~01:39Z with
+no sign-in, and the same checks then passed. So before recording the visible-page checks (rendered title,
+`link[rel=canonical]`/`og:url`, clap and response baseline) as carried, re-navigate once about forty minutes after the first
+block; carry them only if it is still holding at the end of the run.
 
 A duplicated leading H1 does not double up in the rendered body. Every `publish.py` Medium copy uploads
 Markdown whose first line repeats the `title`, and the visible page QA on 2026-12-27 found exactly one

@@ -17,13 +17,16 @@ English tutorial paths, of which 11 are publish candidates (`29-sockops` next, D
 `49-hid`, `bpftrace-tutorial`, `xpu/flamegraph`) and 5 are not (`18-further-reading` directory index,
 `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages).
 The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same LA day and no other platform is executable.
-Body QA passed on the official feed (6 `pre` equal to the 6 artifact fences, 7 headings, 0 tables, 8 content URLs). The public Medium
-HTML page stayed behind the Cloudflare interstitial for the whole window (17 story loads plus `/p/<id>`, the profile and signed-out
-search), so the rendered title, `link[rel=canonical]`/`og:url` and the December clap/response baseline are carried again.
-One source defect: the two `References` URLs at `README.md:129-130` 404 because they hyphenate date path segments that both hosts
-serve with slashes (`facebookmicrosites.github.io/bpf/blog/2018-08-31/object-lifetime.html` and
-`bpfman.io/main/blog/2023-09-07/bpfman-a-novel-way-to-manage-ebpf`; the slash-date forms are 200), so the fix belongs upstream in
-`bpf-developer-tutorial`.
+Body QA passed on the official feed (6 `pre` equal to the 6 artifact fences, 7 headings, 0 tables, 8 content URLs). The public
+Medium HTML page sat behind the Cloudflare interstitial from 00:13Z (17 story loads plus `/p/<id>`, the profile and signed-out
+search) and cleared on its own at ~01:39Z, inside the same window: the radar then read the rendered title, `h1`,
+`link[rel=canonical]` and `og:url` of all five December stories as self-referential, with 0/0 claps and responses for this
+story and 7 claps / 1 response for `ff9bdd9268f3`, so nothing is carried from this run on Medium.
+Link check, and a retraction: all three `References` links are live - `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` returns 200 and `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf`
+returns 200 through a 301 to its trailing-slash form - and those slash-dated paths are what the source itself carries at
+`README.md:129-130`. An interim claim earlier in this run, that two of them 404'd through hyphenated date paths, is retracted:
+it came from probing URLs transcribed out of collapsed display output, which renders `/2018/08/31/` as `2018-08-31`
+(the class `community-feedback.md:59` records). No upstream repair is needed for this source.
 
 2026-12-28: the `publish-posts` workflow (run 52193059855, head `cf48c6cc745`, queue cleared by bot commit `dc6252b6d18`)
 published `docs/tutorials/24-hide/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0>,

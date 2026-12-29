@@ -44,30 +44,29 @@
   inside `content:encoded`, a `<pre>` block's line breaks are `<br>` tags with no
   newlines, so `<br>` must be converted before any block comparison. Recorded in
   `.agents/skills/medium-publisher/SKILL.md` and `platforms/medium.json`.
-- Source defect, found while checking links: the two `References` URLs at
-  `docs/tutorials/28-detach/README.md:129-130` return 404 because they hyphenate
-  date path segments that both hosts serve with slashes. Verified live forms
-  (both 200): `facebookmicrosites.github.io/bpf/blog/2018-08-31/object-lifetime.html`
-  and `bpfman.io/main/blog/2023-09-07/bpfman-a-novel-way-to-manage-ebpf`. The
-  hyphenated URLs are also live on `https://eunomia.dev/tutorials/28-detach/`, so
-  both platform copies inherit them and the repair belongs upstream in
-  `bpf-developer-tutorial` (not cloned here). Verify such pairs with `/` escaped in
-  the output — terminal display collapses `/2018/08/31/` into `-2018-08-31-`.
+- Link check, and a retraction: all three `References` targets are live - `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` returns 200,
+  and `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf` returns 200 through a 301 to its trailing-slash form - and those slash-dated forms are exactly what
+  `docs/tutorials/28-detach/README.md:129-130` and the deployed `https://eunomia.dev/tutorials/28-detach/`
+  carry (verified byte-level), so no upstream repair is needed. An interim claim earlier in this run, that two of them 404'd
+  through hyphenated date paths, was wrong: the hyphenated URLs had been transcribed out of collapsed display output, which
+  renders `/2018/08/31/` as `2018-08-31`; `eunomia-social-radar` caught it with a byte-level check. The procedural lesson
+  stands: compare a URL's bytes, not its rendered text, before declaring a link dead (the class `community-feedback.md:59`
+  records).
 - Browser state: CDP 9222 healthy on the first probe (`Chrome/146.0.7680.31`,
   supervisor pid 43457 since 2026-12-25 08:01:41), fifth consecutive run with no
   `runuser`/ownership repair; `omp.browser.headless` still fails `exit=21`.
 
 ## Blockers
 
-- Medium's public HTML surface (story page, `/p/<id>`, signed-out profile,
-  signed-out `search/posts?q=`) stayed behind the Cloudflare interstitial for the
-  whole window — 17 story loads plus one each of the other three — while the
-  official feed answered 200 from the same host, so it is a per-path/per-session
-  challenge, not an outage. Carried, with the exact missing condition (the gate
-  lifting, or the operator signing in): rendered title plus
-  `link[rel=canonical]`/`og:url` for `29e6a9c6155e` and `800b4b1882f0`, and the
-  clap/response baseline for `45aafc85f19f`, `4fcffcea43a9`, `ff9bdd9268f3`,
-  `800b4b1882f0`, `29e6a9c6155e`.
+- Medium's public HTML surface was gated, then not (resolved inside the window). From 00:13Z the story page, `/p/<id>`,
+  the signed-out profile and signed-out `search/posts?q=` all showed the Cloudflare interstitial - 17 story loads plus one
+  each of the other three, 258-character shell - while the official feed answered 200 from the same host, so it was a
+  per-path/per-session challenge, not a story outage. It cleared on its own at ~01:39Z and `eunomia-social-radar` then
+  closed both checks that had been carried into this run: rendered title, `h1`, `link[rel=canonical]` and `og:url` are
+  self-referential for all five December stories (no eunomia.dev canonical on any), and the clap/response baseline is 0/0
+  for `29e6a9c6155e` (~1.5 h), 0/0 for `800b4b1882f0` (~25.5 h, first mature reading), 0/0 for `45aafc85f19f` and
+  `4fcffcea43a9`, 7 claps with 1 response for `ff9bdd9268f3` (flat since 2026-12-25). Signed-out search for the exact title
+  answered at 01:45Z with exactly one post, this one. Nothing is carried from this run on Medium.
 - The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the
   same LA day, and no other platform is executable — all account surfaces are
   signed out and only `MEDIUM_API_KEY`/`DEV_TO_API_KEY` could carry a publish, and
@@ -92,11 +91,14 @@
 
 ## Next concrete action
 
-On the next LA slot (LA 2026-12-29, from `2026-12-29T08:00Z`): publish
-`docs/tutorials/29-sockops/README.md` to Medium. Its DEV artifact
-`draft/media/2026-11-29/29-sockops/devto.md` differs from the current source in
-exactly one line — `:21` rewrites the relative image `![merbridge](merbridge.png)`
-to `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`
-(verified 200), a mechanically-needed rewrite that also fixes a source defect for
-Medium — so the upload is that artifact plus a duplicated H1. Keep the image URL
-absolute.
+Publish `docs/tutorials/29-sockops/README.md` to Medium on the next LA slot (LA 2026-12-29, which the daily cadence
+reaches at about `2026-12-30T00:0xZ`). The upload is already built and committed:
+`draft/media/2026-12-30/29-sockops/medium-upload.md` (263 lines, 15,218 bytes, sha256
+`e36d247d72dde99dfbcb6e8ae6b85185a26fbe19efc37ea5d84d466f984234d3`) = the DEV artifact
+`draft/media/2026-11-29/29-sockops/devto.md` plus a duplicated H1 (`diff` = `2a3,4`), with the prep record beside it
+in `medium.md`. The only content delta against the source is that artifact's `:21`, which rewrites the relative image
+`![merbridge](merbridge.png)` to the absolute site asset (verified 200) - mechanically necessary on Medium too, so the
+URL stays absolute. Re-check the source sha256
+(`44d71a276ecd25b1dee8f7e0266991a08a319bd0399c5b7dcc844078cdc3e8a4`) before queueing, since `docs/tutorials/**` is
+synced and can move; then queue, dispatch, run the feed QA with the `<br>` rule, and take the clap baseline again near
+the ~48 h mark, which the radar recommends now that the gate is proven transient.
