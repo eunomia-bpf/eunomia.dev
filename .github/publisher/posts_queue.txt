@@ -1,0 +1,1 @@
+{"path": "draft/media/2026-12-29/28-detach/medium-upload.md", "tags": ["ebpf", "linux", "tutorial"]}
