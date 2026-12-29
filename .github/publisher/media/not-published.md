@@ -1,10 +1,29 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
+
+2026-12-29: the `publish-posts` workflow (run 52414749659, head `da702cbac84`, queue cleared by bot commit `73581ae8ce0`)
+published `docs/tutorials/28-detach/README.md` to Medium (<https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e>,
+`2026-12-29T00:12:43.804Z` = LA 2026-12-28 16:12 PST, story id `29e6a9c6155e`, `publishStatus: public`), using the LA 12-28 normal slot.
+Prepared from `draft/media/2026-12-29/28-detach/medium-upload.md` = the English source plus one duplicated H1 (`diff` = `2a3,4`);
+DEV's artifact `draft/media/2026-11-28/28-detach/devto.md` is byte-identical to the source, so no content repair was needed and the
+two English copies necessarily say the same thing. Medium coverage is now 82 of 128 English sources; the checker lists 16 unmapped
+English tutorial paths, of which 11 are publish candidates (`29-sockops` next, DEV copy already in the repository; then
+`33-funclatency`, `35-user-ringbuf`, `37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`, `44-scx-simple`,
+`49-hid`, `bpftrace-tutorial`, `xpu/flamegraph`) and 5 are not (`18-further-reading` directory index,
+`38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages).
+The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same LA day and no other platform is executable.
+Body QA passed on the official feed (6 `pre` equal to the 6 artifact fences, 7 headings, 0 tables, 8 content URLs). The public Medium
+HTML page stayed behind the Cloudflare interstitial for the whole window (17 story loads plus `/p/<id>`, the profile and signed-out
+search), so the rendered title, `link[rel=canonical]`/`og:url` and the December clap/response baseline are carried again.
+One source defect: the two `References` URLs at `README.md:129-130` 404 because they hyphenate date path segments that both hosts
+serve with slashes (`facebookmicrosites.github.io/bpf/blog/2018-08-31/object-lifetime.html` and
+`bpfman.io/main/blog/2023-09-07/bpfman-a-novel-way-to-manage-ebpf`; the slash-date forms are 200), so the fix belongs upstream in
+`bpf-developer-tutorial`.
 
 2026-12-28: the `publish-posts` workflow (run 52193059855, head `cf48c6cc745`, queue cleared by bot commit `dc6252b6d18`)
 published `docs/tutorials/24-hide/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0>,
@@ -100,8 +119,8 @@ because the workflow pops each entry after a successful publish. The public auth
 rendered `/yunwei37` profile listed 90 posts with this article first. Remaining unmapped English tutorials for DEV: `40-mysql`, `49-hid`, `bpftrace-tutorial`.
 2026-11-28: the `publish-posts` workflow (run 46088331081) published `docs/tutorials/28-detach/README.md` to DEV
 (<https://dev.to/yunwei37/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-fhk>, `2026-11-28T00:31:40Z`, article id 5135832)
-from `draft/media/2026-11-28/28-detach/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
-Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+from `draft/media/2026-11-28/28-detach/devto.md`, so it is no longer a pending DEV source; Medium had no copy of this source until the 2026-12-29 patrol published one, and
+Medium was unpublishable for the same reason on every earlier run: `MEDIUM_API_KEY` is absent locally, so the secret-backed `publish-posts` workflow is the only channel (it worked on 2026-12-29; `/me/stories` is still signed out and the public HTML page stays behind the Cloudflare gate).
 The artifact is a byte-identical copy of the English sync source (9,248 bytes, same sha256) and so is the upstream
 `bpf-developer-tutorial` copy, so this source needed no repair: 1 H1, 4 body H2, 1 H3, 2 H4, 12 labelled fences (1 `c`, 5 `bash`),
 0 images, 0 tables, 0 relative links. The published `body_markdown` matches the artifact after the H1 strip character for character

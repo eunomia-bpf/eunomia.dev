@@ -128,12 +128,15 @@ reads as a false failure; and the account feed takes minutes to carry a new stor
 (`0f0a7e11dd73` appeared about seven minutes after publication, 2026-12-14), so one
 empty poll is not evidence that the publish failed.
 
-Two mechanics of the feed channel decide whether a shell QA pass reads the body correctly. Compare
+Three mechanics of the feed channel decide whether a shell QA pass reads the body correctly. Compare
 `<pre>` blocks by stripping markup first and unescaping entities afterwards: Medium serves code text as
 `&lt;bpf/bpf_helpers.h&gt;`, so unescaping first turns real code into something the tag-stripping regex
 deletes and produces a false mismatch (observed on `800b4b1882f0`, 2026-12-28). And Medium trims blank
 lines at both fence edges plus the leading indent of a fence's first line; those are the only expected
 differences against the upload artifact, not body loss.
+A third: inside `content:encoded` a `<pre>` block's line breaks are `<br>` tags, with no newline characters at all, so
+convert `<br>` to newlines before normalising or every multi-line block collapses to one line and reads as a mismatch
+(observed on `29e6a9c6155e`, 2026-12-29, where a 32-line C block and two `bash` blocks falsely differed on the first pass).
 
 The public story page can be unavailable for a whole window while the API and feed answer: the
 Cloudflare interstitial held for every load of `medium.com/@yunwei356/…` and of `/p/<id>` across ~6

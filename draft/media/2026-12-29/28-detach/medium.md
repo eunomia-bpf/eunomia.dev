@@ -64,5 +64,40 @@
 - Publication path: `.github/publisher/posts_queue.txt` → `publish-posts` workflow
   (secret-backed; there is no local `MEDIUM_API_KEY`), `platforms=medium`,
   `publish_count=1`, `draft_only=false`.
-- QA state: pending — artifact inspected in full, public-page QA to be recorded
-  after publication in `platforms/medium.json` and the queue section.
+- QA state: published and body-QA-passed; public-page QA carried. Story `29e6a9c6155e`
+  went public at `2026-12-29T00:12:43.804Z` (LA 2026-12-28 16:12 PST, LA 12-28 normal
+  slot) through `publish-posts` run `52414749659` (head `da702cbac84`; queue cleared by
+  bot commit `73581ae8ce0`). The official feed (build `00:21:30Z`, ~9 min later) served
+  it as the newest item with `pubDate` second-for-second against the API, 3 tags, 6 `pre`
+  equal line-for-line to the artifact's 6 fences (40 lines), 7 `h4` = the artifact's
+  4 `##` + 1 `###` + 2 `####`, 0 tables, 0 residual fences, only the `/_/stat` pixel,
+  1,287 words, and 8 content URLs identical to the artifact's 8 unique URLs. A feed
+  `pre` block separates its lines with `<br>`, never newlines — that lesson is now in
+  `medium-publisher`; comparing before converting produced a false mismatch on the
+  32-line C block and two `bash` blocks.
+- Carried to the next run (the gate never lifted): rendered title,
+  `link[rel=canonical]` and `og:url` for this story and for `800b4b1882f0`, plus the
+  clap/response baseline for `45aafc85f19f`, `4fcffcea43a9`, `ff9bdd9268f3`,
+  `800b4b1882f0`, `29e6a9c6155e`. Seventeen loads of the story URL and one load each of
+  `/p/29e6a9c6155e`, `/@yunwei356` and signed-out `search/posts?q="<exact title>"` all
+  stayed on the Cloudflare interstitial ("Performing security verification", 258
+  characters) while the feed answered 200, so this is the per-path/per-session challenge
+  again, not a story outage. The exact missing condition is the gate lifting, or the
+  operator signing in.
+- Source defect found, and a fix suggestion for upstream: the two `References` URLs at
+  `README.md:129-130` return 404 because they hyphenate date path segments that both
+  hosts serve with slashes. Live forms, both verified 200:
+  `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` and
+  `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf`. The
+  hyphenated forms are in the synced source and on the deployed canonical page, so the
+  Medium and DEV copies inherit them; the fix belongs in `bpf-developer-tutorial`, which
+  this checkout does not hold. Probe such pairs with `/` escaped in the output — terminal
+  display collapses `/2018/08/31/` into `-2018-08-31-` (the trap `community-feedback.md:59`
+  already records).
+- Ledger written in the same run: `platforms/medium.json` (+1 `published` row, +1
+  `confirmed_source_urls` mapping, +1 `browser_observations`, `pending_verification`
+  item 3 extended, `last_checked` → 2026-12-29), `sources.json`, `published.md` (LF, one
+  new row, 81/128 → 82/128), `not-published.md` (CRLF, new 12-29 paragraph plus the
+  2026-11-28 "Medium still has no copy" clause corrected), and `media/README.md` summary
+  dates. `check_media_ledger.py --show-missing` exits 0 at 82/128 with 16 unmapped
+  tutorial paths, 11 of them publish candidates, next `29-sockops`.
