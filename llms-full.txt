@@ -10,7 +10,7 @@ This is the expanded version of https://eunomia.dev/llms.txt with complete page 
 - Brand: Eunomia
 - Website: https://eunomia.dev
 - GitHub: https://github.com/eunomia-bpf
-- Contact: team@eunomia.dev
+- Contact: yusheng@eunomia.dev
 
 ## Brand Hierarchy
 
