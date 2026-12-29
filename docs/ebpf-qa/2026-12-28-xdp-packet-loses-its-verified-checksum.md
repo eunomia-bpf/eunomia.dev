@@ -391,16 +391,26 @@ the address in the completion path instead. Both shapes are worth knowing: share
 buffer areas are visible to anything that later clones or forwards the buffer, and
 the cheapest audit is to ask what an unrelated reader of that area would see.
 
-**A loader cost, measured and contested.** The newest message of the window is a
-bug-and-performance report on the loader library's type-deduplication step, which
-approaches quadratic behaviour on one class of input and adds a further fixed cost
-in debug output that is compiled in but discarded. The trigger is a language whose
-generated type names collide, because the hash that buckets them deliberately
-excludes the identifiers that would tell them apart. The reason this stays a lead
-rather than a verdict is the same one the previous day's run recorded for it: the
-measurements were taken against a revision some weeks old. The practical step for a
-slow build is to count colliding type names in the debug information you actually
-ship, which is one pass over a file, before blaming the loader.
+**A loader cost, measured twice in one day, and shrinking.** A bug-and-performance
+report on the loader library's type-deduplication step claims quadratic behaviour on
+one class of input plus a fixed cost in debug output that is compiled in but
+discarded. The trigger is a language whose generated type names collide, because the
+hash that buckets structures deliberately excludes the identifiers that would tell
+them apart. The measurements behind the original claim were taken against a revision
+some weeks old, so a follow-up in the same window brought numbers from a real
+program instead: a large Rust binary, and on it the deduplication step accounted for
+under four percent of the profile while the debug-information parsing took about
+forty. Grouping the emitted types by the same bucket key gave a few thousand distinct
+buckets whose largest held a few hundred entries, which is why the report itself
+calls the quadratic term quiet at that size — while noting it grows fast if several
+large crates end up in one image. The same message simulated a cheap fix: fold a one
+hop of each member's referenced type into the hash key, deliberately grouping the
+forward-declaration, structure and union cases together so equivalence is not broken,
+and the largest bucket fell by roughly two orders of magnitude, along with the pair
+comparisons. The practical reading for a slow build is unchanged and now better
+supported: profile where the time actually goes before blaming the deduplication
+step, and count colliding type names in the debug information you ship, which is one
+pass over a file.
 
 **JIT correctness, two architectures, one day.** Three independent fixes in the
 window were JIT miscompilations on 32-bit architectures, and each is a rule one of
@@ -445,7 +455,9 @@ but not against the doorbell cost it adds. The bridge fix was accepted as a real
 crash but its placement is contested — the reviewer wants one central check rather
 than a guard repeated at each caller — and that disagreement is unresolved. The
 timestamp fix has a competing implementation that needs no extra memory. The loader
-performance report still asks whether the collision is a bug to fix or a documented
-limitation to accept, and nobody in the window answered. And the proposal to record
+performance report ends the day with a proposed direction — widen the structure hash
+with one hop of the referenced types — and the open question is whether the extra
+hashing cost is worth it on the images that actually matter, since on the binary
+measured in the window the step was not where the time went. And the proposal to record
 program loads into a measurement log took a flat objection on placement grounds and
 no counter-proposal, so as of this run it has no path forward.
