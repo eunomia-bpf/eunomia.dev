@@ -297,7 +297,7 @@ test("configured section landing copy is sourced from mkdocs config", async () =
     sectionPages.get("products/index.md")?.links.map((link) => link.href),
     [
       "/bpftime/",
-      "mailto:team@eunomia.dev",
+      "mailto:yusheng@eunomia.dev",
       "https://github.com/eunomia-bpf/bpftime",
       "/products/agent-runtime-infrastructure/",
       "/presentations/agent-system-layer/",

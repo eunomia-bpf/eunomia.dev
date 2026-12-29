@@ -3,7 +3,7 @@
   "platform_id": "reddit",
   "label": "Reddit",
   "kind": "community",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-07-19",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -99,24 +99,6 @@
   ],
   "pending_verification": [
     "No full Reddit user export was done.",
-    "No evidence yet that current 2026 flagship posts were submitted to r/eBPF, r/netsec or r/LocalLLaMA. The lobste.rs half of this assertion was corrected on 2026-12-20: `https://lobste.rs/s/6himy4` is a third-party submission of the bpf-gpu-server post and is recorded in `lobsters.json`. Reddit itself stayed unreadable this run (search.json 403).",
-    "Signed-out Reddit cards do expose per-post comment counts (observed values 1, 0, 1, 2, 0, 1 on r/eBPF on 2026-12-28), so a 0 in a card is the platform's own count rather than a login artifact; what a signed-out reader cannot do is post, comment, or see an un-hydrated deep reply branch, so a thread's full reply tree may still be under-read.",
-    "Reddit's search results page is not built from shreddit-post elements, so an extractor written for the subreddit feed returns 0 results on a page that visibly lists them. Extract /comments/ anchors from search pages before recording a zero: this run's first pass produced exactly that false zero."
-  ],
-  "browser_observations": [
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "visible_signed_out_browser_read",
-      "url": "https://www.reddit.com/r/eBPF/",
-      "status": "read_signed_out",
-      "notes": "First real Reddit browser read in eight runs, and the standing 'a logged-in session is required' assumption is wrong: signed out, r/eBPF served 28 post cards with titles, scores and per-post comment counts, no bot block and no wall - newest 'scry is my experimental bpftrace clone that can run over SSH' (2026-12-25, 13 / 1 comment), 'Project CASSANDRA' (12-22, 6 / 0), Outweir secret-exfiltration blocker (12-19, 18 / 1), 'Attributing accelerator ioctls to Kubernetes pods with fentry on drm_ioctl' (12-18, 15 / 2), 'clifr 0.5.0 ... the recording now survives an acc...' (12-16, 11 / 0), 'Not Shirudo, but programmable' (12-15, 27 / 1). Post pages also render comments signed out (r/eBPF 1mmepph: 2 comment nodes; r/CUDA 1opreg5: 1). None of those items mentions Eunomia, AgentSight, bpftime or eunomia.dev, so there was no in-window discussion to answer. Two gotchas worth keeping: bare search?q=eunomia is silently auto-corrected (the page reads 'Showing results for eunoia' and returns word-game and Destiny threads, i.e. a plausible looking but useless answer), while the quoted form q=\"eunomia.dev\" answers and finds 6 threads - our own 17hugts / 17dzoib / 17dzl5b tutorial-index submissions plus three third-party threads (r/CUDA 1opreg5, r/eBPF 1mmepph, r/linuxquestions 18sa621), all marked '1y ago' and none of whose visible comments still carries the citation, so those are old backlinks and none asks anything new. Reading needs no login; posting and commenting do."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_subreddit_and_search_read",
-      "url": "https://www.reddit.com/r/eBPF/",
-      "status": "unchanged",
-      "notes": "r/eBPF readable signed out: 28 post cards, none mentioning Eunomia, AgentSight, bpftime, eBPFOS, ActPlane or Gthulhu, so nothing in-window here is ours to answer. Two of yesterday's cards ticked and neither is about us: 'scry is my experimental bpftrace clone that can run over SSH' (2026-12-25) 13 -> 14 score and 1 -> 2 comments - the same project today's HN quoted-\"ebpf\" control returned - and 'Project CASSANDRA' 0 -> 1 comment. Adjacent rather than an echo: a front-page card 'No cgo: libbpf ported to pure Go (gobpfgo)' is about the loader our own xcover#269 thread benchmarks under bpftime. Quoted searches answered as documents: \"eunomia.dev\" returns four results and \"eunomia-bpf\" eleven, all token-matched third-party threads plus our own old 17hugts card - no new mention of the project, the domain, or today's story. Access note: the subreddit read worked after the page auto-solved a JS challenge (the URL gains solution= / js_challenge= / jsc_token= parameters), which is a challenge, not a wall."
-    }
+    "No evidence yet that current 2026 flagship posts were submitted to r/eBPF, r/netsec, r/LocalLLaMA, HN, or lobste.rs."
   ]
 }

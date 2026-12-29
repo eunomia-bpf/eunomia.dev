@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-11-07",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -49,60 +49,6 @@
   ],
   "browser_observations": [
     {
-      "checked_at": "2026-12-29",
-      "checked_via": "public_algolia_api_read_facetfilters",
-      "status": "unchanged",
-      "notes": "Window 2026-12-28T01:21Z -> 2026-12-29T01:52Z, cutoff created_at_i>1798420860 with facetFilters=[[\"story\",\"comment\"]] (never tags=story,comment, which ANDs): ebpfos 0 and \"eunomia.dev\" 0 (both exhaustiveNbHits true), eunomia 0, yunwei37 0, agentsight 0, gthulhu 0 - each of the four non-exhaustive zeros corroborated per tag (tags=story 0 AND tags=comment 0 for all four). bpftime 3 and actplane 15 returned text, and the quoted \"ebpf\" control returned 1, so 19 hits for the ninth clean day and 0 real: a literal-word test over every returned title and comment_text found zero occurrences of the tracked term while _highlightResult.matchedWords still names it - the recorded Algolia typo-tolerance class. The control's single hit is 51095364, the r/eBPF 'Scry' comment, not ours. Caveat repeated because it is what makes a zero mean zero: exhaustiveNbHits is neither evidence of a miss when false nor corroboration when true; the per-tag reads are."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "public_algolia_api_read_facetfilters",
-      "status": "unchanged",
-      "notes": "Window 2026-12-27T00:35Z -> 2026-12-28T01:21Z, cutoff created_at_i>1798331700 with facetFilters=[[\"story\",\"comment\"]] (never tags=story,comment, which ANDs). ebpfos 0, \"eunomia.dev\" 0, the ebpf control 0, yunwei37 0, agentsight 0, gthulhu 0, bpftime 0 and 'bpftime rust' 0; every zero corroborated per tag (tags=story 0 AND tags=comment 0 for ebpfos/yunwei37/agentsight/gthulhu/bpftime; eunomia = story 0 + comment 1). Two terms returned text and both were rejected on inspection: eunomia 1 (wvlia5, 2026-12-27T23:55:34Z, on 'Ask HN: What is your favorite deep, elegant, or beautiful explanation?' - Euler-Lagrange, material derivative, Poisson-as-a-limit-of-Binomial, Price's equation; the string 'eunomia' does not occur in the 284-character comment) and actplane 3 (KLM airplane-photo privacy 18:13:18Z and a Raymer aircraft-design book recommendation 14:20:35Z, both 'airplane'; the third, an Intel GPU socket/HBM comment at 09:08:16Z, contains neither 'actplane' nor 'airplane' - pure typo tolerance, the 12-24/12-25/12-26/12-27 class). So 4 returned hits, 0 real. Method note: exhaustiveNbHits came back false on most zero-hit queries today while the same queries reported true on 2026-12-27, so that flag is not the corroboration - the per-tag reads are. No echo of the December series or of tutorial 24; nothing to answer."
-    },
-    {
-      "checked_at": "2026-12-27",
-      "checked_via": "public_algolia_api_read_facetfilters",
-      "status": "unchanged",
-      "notes": "Window 2026-12-26T00:01Z -> 2026-12-27T00:23Z, cutoff created_at_i>1798243260 with facetFilters=[[\"story\",\"comment\"]] (never tags=story,comment, which ANDs). ebpfos 0, \"eunomia.dev\" 0 and the ebpf control 0, all three with exhaustiveNbHits true; yunwei37, agentsight, eunomia and gthulhu are 0 and each zero is corroborated per tag (tags=story 0 AND tags=comment 0 for all four). bpftime returns 4 and actplane 8, and none of the twelve returned texts contains the tracked word: bpftime matched three \"uptime/uptimes\" comments plus one \"bedtime\", actplane matched \"airplane(s)\" (Algolia typo tolerance, the 12-24/12-25/12-26 class). 12 returned hits, 0 real, no echo of the December series or of today's story; nothing to answer."
-    },
-    {
-      "checked_at": "2026-12-26",
-      "checked_via": "public_algolia_api_read_facetfilters",
-      "status": "unchanged",
-      "notes": "Window 2026-12-25T00:01Z → 2026-12-26T00:2xZ, cutoff created_at_i>1798156860 with facetFilters=[[\"story\",\"comment\"]] (the only correct form; a stray tags=facetFilters parameter silently zeroes every query and was caught by the ebpf control). ebpfos 0, \"eunomia.dev\" 0 (exhaustive), yunwei37 0 (exhaustive), agentsight 0, eunomia 1, gthulhu 1, bpftime 3, actplane 5 — all ten returned hits rejected on text inspection: eunomia matched a France/Spain hacking-news comment, gthulhu a Samsung thread, bpftime a Ruby-compiler comment plus two IBM-mainframe comments (typo tolerance on \"uptime\", the 12-24/12-25 class), actplane five \"airplane\" matches (KFC breach, Opus, AirDrop). Control ebpf = 0 with exhaustiveNbHits true, so the quiet window is real, not a dead index. No eunomia.dev story or comment exists in the window; nothing to answer."
-    },
-    {
-      "checked_at": "2026-12-25",
-      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
-      "status": "unchanged",
-      "notes": "`search_by_date` at `00:24Z` with `numericFilters=created_at_i>1798070400` (window start) and `facetFilters=[[\"story\",\"comment\"]]`: `ebpfos` 0 and `\"eunomia.dev\"` 0, both `exhaustiveNbHits: true`; `yunwei37` 0, `agentsight` 0, `eunomia` 0, `gthulhu` 0, `ebpf` 0, with each non-exhaustive zero corroborated per tag (`tags=story` **and** `tags=comment` separately, all 0). `bpftime` returned 4 and `actplane` 2, and text inspection rejects all six: the four `bpftime` comments (`51043894`, `51043710`, `51042139` on `51032936`, `51033612` on `51031812`) are about an IBM mainframe and an OVH outage and contain no such word — Algolia typo tolerance on **\"uptime\"**, the same class as 12-24's \"bedtime\" — and neither `actplane` hit (`51039084`, `51032026`) contains the word. Control proving the zero real and the index live: `ebpf` is 0 at the window start and at `>1798012800`, and widening to `>1797926400` returns only `51005915` (2026-12-22, the Linux 7.4 summary already recorded 12-24). Firebase on the carried items is flat: `50755000` 13 points / 1 kid, `50766386` 2/0, `50385391` 2/0, none dead or deleted."
-    },
-    {
-      "checked_at": "2026-12-24",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Window sweep at `numericFilters=created_at_i>1797897600` with `facetFilters=[[\"story\",\"comment\"]]` (never `tags=story,comment`, which is AND): `ebpfos` 0, `\"eunomia.dev\"` 0 with `exhaustiveNbHits: true`, `yunwei37` 0, `agentsight` 0 — and each non-exhaustive zero was corroborated independently per tag (`tags=story` 0 **and** `tags=comment` 0). `eunomia` 4, `gthulhu` 4, `bpftime` 5, `actplane` 25: all 38 returned hits are false positives on text inspection — author `encomiast`, the word \"everyone\", `Cthulhu_`, \"bedtime\", and 0 of 25 `actplane` hits contain the word at all. Control at the same cutoff: `ebpf` returns 1 (`51005915`, a Linux 7.4 summary comment, not ours) with `exhaustiveNbHits: true`, which proves the index is live inside the window, so the tracked zeros are real rather than filter artifacts. Firebase item reads unchanged: `50755000` 13 points / 1 child (`matt_d`; jimbobbam's question is still answered in-thread by `yunwei37`, so no reply is due), `50766386` 2/0 (`polyrand`), `50385391` 2/0 (`rsyring`). No engagement was taken."
-    },
-    {
-      "checked_at": "2026-12-22",
-      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
-      "status": "unchanged",
-      "notes": "Window `created_at_i>1797811200` (2026-12-21T00:00Z) with `facetFilters=[[\"story\",\"comment\"]]` (the corrected method; the `tags=story,comment` AND artifact was reproduced again: no-date facet probe 10,421 hits vs 0 for `tags=story,comment`). Eight terms returned 31 hits and **0 of them are ours** after reading the text: `eunomia` 1 false positive (`50990710`, the word absent), `agentsight` 1 (`50993689`), `gthulhu` 6, `bpftime` 5, and `actplane` 18 where `_highlightResult` shows `matchedWords [\"actplane\"]` matching `<em>Airplane</em>` - Algolia typo tolerance, not a mention. `ebpfos`, `yunwei37` and `\"eunomia.dev\"` are true zeros (`exhaustiveNbHits: true`). Control `control_ebpf` is 0 at the window cutoff and independently 0 under `tags=story` and `tags=comment` separately, so 2026-12-21 was a genuinely quiet Sunday; widening the window to `>1797724860` returns only `50977854` (2026-12-20, the third-party SBPF-to-GPU Show HN already on record). Carried items flat: `50755000` 13 points / 1 child (answered 2026-12-06), `50766386` 2/0, `50385391` 2/0. Today's Medium story `ff9bdd9268f3` has no HN hit and no story of its own."
-    },
-    {
-      "checked_at": "2026-12-21",
-      "checked_via": "public_algolia_api_facetfilter_or_per_tag",
-      "status": "unchanged",
-      "notes": "**Method correction that retires the 2026-12-20 note's claim.** `hn.algolia.com` ANDs the values inside `tags`, so `tags=story,comment` returns `nbHits 0` for *every* query - `query=ebpf` with that parameter is 0 with no date filter at all, while `tags=story` returns `50977854` + `50905091` and `tags=comment` returns 18. Every zero ever recorded with it, including the widening probe the 2026-12-20 row called a proof, is a filter artifact; use `facetFilters=[[\"story\",\"comment\"]]` (or one read per tag) and inspect the returned text before calling a zero real. Re-run that way at the standing cutoff `created_at_i>1797552000` and at the window start `>1797724860`: `eunomia`, `ebpfos`, `agentsight`, `yunwei37`, `gthulhu` and `\"eunomia.dev\"` are 0 (the last two with `exhaustiveNbHits: true`); `bpftime` returns 3 and `actplane` 8, and all eleven are false positives on text inspection (`actplane` matched `plane`/`airplane` in an aviation thread, `bpftime` matched a 99.9%-uptime reply and a VPS rant). Control probe `ebpf` at the window cutoff = exactly one in-window item, `50977854` `Show HN: Verified Compilation of SBPF to GPU (and CPU)` (github.com/emberian/trjitt, 1 point, 0 comments, 2026-12-20T15:25:36Z) - adjacent to our ubpf JIT work, no mention of us. Carried items are flat: `50755000` 13 points with its single child `50773458` still answered by our `50781536` (2026-12-06), `50766386` 2/0, `50385391` 2/0. Nothing due."
-    },
-    {
-      "checked_at": "2026-12-20",
-      "checked_via": "public_algolia_api",
-      "status": "unchanged",
-      "notes": "Carried items flat: `50755000` 13 points with one child comment (\"Interesting. But why?\") already answered by `yunwei37` on 2026-12-06, `50766386` 2 points / 0 children, `50385391` 2 points / 0 children. Keyword probes on the relevance index with `tags=story,comment` return 0 hits at `created_at_i>1797552000` for `eunomia`, `ebpfos`, `bpftime`, `agentsight`, `actplane`, `yunwei37` and `gthulhu`, and the zero is proven rather than a filter artifact: the control probe `ebpf` is 0 at the same cutoff while widening to >1797292800 returns `50905091`, and `\"eunomia.dev\"` reports `exhaustiveNbHits: true`. `query=yunwei` at >1796688000 returns exactly one hit, `50877260`, which is a substring match inside \"unweildly\" and unrelated to us - do not count it as an echo."
-    },
-    {
       "checked_at": "2026-11-03",
       "checked_via": "public_algolia_api_plus_visible_item_pages",
       "status": "unchanged",
@@ -119,36 +65,6 @@
       "checked_via": "public_algolia_api_read",
       "status": "unchanged",
       "notes": "Date-filtered Algolia re-sweep (created_at_i > 2026-11-01): the 'eunomia' story query returns 22 hits dated back to 2026-06, with 50385391 (AgentSight project page, 2 points, 0 comments) still the newest and no new submission; the 'eunomia.dev' comment query returns only 50383008 (2026-11-05, the AgentSight recommendation in the Stroq Show HN thread) inside the window; the 'dev.to/yunwei37' comment query returns 0. The qwen3 item 49854228 stays at 7 points / 3 comments and bpf-gpu-server 50138075 at 1 point / 0 comments. No reply is due."
-    },
-    {
-      "checked_at": "2026-12-15",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Item scores read from the official Firebase item API (item pages still serve `Sorry.` signed out): 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and its thread text unchanged - `jimbobbam`'s question is still answered in-thread by `yunwei37`, so no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight, `rsyring`) unchanged at 2 / 0 since 2026-11-06. `Algolia search_by_date` for stories created after 2026-12-08 returns 0 for `ebpfos`, 0 for `eunomia.dev` and 0 for `ebpfos-linux`; the one `eunomia` hit is `Jev-Enomics: Accuracy, Confidence, Cost` (`tomedwrds`, 2026-12-14), an unrelated substring match. So there is still no third-party echo of the 2026-12-13 or 2026-12-14 Medium posts. Correction kept for the record: 45963914, listed by an earlier checkpoint as a monitored 1-point story, is a comment (`thomascountz`, 2025-11-18), never a submission of ours; it is dropped from monitoring."
-    },
-    {
-      "checked_at": "2026-12-16",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Firebase item reads: 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and 2 descendants and unchanged thread texts (`Interesting. But why?` (50773458, `jimbobbam`) answered by `Better performance, observability, security and safety, and other things` (50781536, `yunwei37`)), so `jimbobbam`'s question is still answered in-thread by `yunwei37` and no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight, `rsyring`) unchanged at 2 / 0 since 2026-11-06. `Algolia search_by_date` with the epoch cutoff `numericFilters=created_at_i>1796630400` (= 2026-12-07T08:00Z) returns 0 for `ebpfos`, 0 for `eunomia.dev` and 0 for `ebpfos-linux`; the one `eunomia` hit is `Jev-Enomics: Accuracy, Confidence, Cost` (`tomedwrds`, 2026-12-14), an unrelated namesake. Note the trap: the filter wants epoch seconds - a 2025 value silently returns stale hits, so re-check the cutoff before trusting a zero."
-    },
-    {
-      "checked_at": "2026-12-17",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Firebase item reads: 50755000 (ebpfos, `matt_d`) holds 13 points with `kids` 1 and unchanged thread texts - `jimbobbam`'s question (50773458) is still answered in-thread by `yunwei37` (50781536), so no reply is due; 50766386 (ebpfos, `polyrand`) 2 points / 0 comments; 50385391 (AgentSight project page, `rsyring`) flat at 2 / 0 since 2026-11-06. `Algolia search_by_date` with the epoch cutoff `numericFilters=created_at_i>1796630400` (= 2026-12-07T08:00Z): `ebpfos` 0 hits, `eunomia.dev` 0 hits, `ebpfos-linux` 0 hits, and the single `eunomia` hit is `\"Legoland\": secret European spy network...` created 2026-12-16 - an unrelated word match that replaced 2026-12-16's `Jev-Enomics` hit. No third-party HN submission or comment exists for the 2026-12-13/12-14 posts; the first third-party echo of the 2026-12-14 Medium story surfaced on daily.dev instead (see medium.json)."
-    },
-    {
-      "checked_at": "2026-12-18",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Firebase item reads: 50755000 (ebpfos, matt_d) holds 13 points with kids 1 - jimbobbam's question is still answered in-thread by yunwei37, so no reply is due; 50766386 2/0; 50385391 flat at 2 since 2026-11-06. Algolia numericFilters=created_at_i>1796630400: ebpfos 0, eunomia.dev 0, ebpfos-linux 0. query=eunomia -> nbHits 3, all unrelated word matches (Jev-Enomics, the Legoland spy-network post, I don't want your goddamn Claude output). Algolia is healthy and genuinely zero; web_search was down this run, so engine-indexed blogs/Reddit are uncovered, but no HN echo of the December articles exists."
-    },
-    {
-      "checked_at": "2026-12-19",
-      "checked_via": "public_firebase_item_api_read_plus_public_algolia_api_read",
-      "status": "unchanged",
-      "notes": "Firebase item reads: 50755000 (ebpfos, matt_d) holds 13 points with kids 1 - jimbobbam's question is still answered in-thread by yunwei37, so no reply is due; 50766386 2/0; 50385391 flat at 2 since 2026-11-06. Algolia: ebpfos nbHits 0, eunomia.dev nbHits 0, query=eunomia nbHits 3 and all three are unrelated matches - Jev-Enomics (2026-12-14), the Legoland spy-network post (2026-12-16), and new this run 50929417, which matches on the author name encomiast rather than on our content. Nothing new about ebpfos, eunomia.dev or the December articles."
     }
   ]
 }

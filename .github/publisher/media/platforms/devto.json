@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-12",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -813,51 +813,6 @@
   },
   "browser_observations": [
     {
-      "checked_at": "2026-12-27",
-      "checked_via": "public_author_api_plus_public_article_api_plus_visible_article_dom_read",
-      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
-      "status": "unchanged",
-      "notes": "Flat for a ninth consecutive run (HTTP 200 on the first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments with canonical_url = its own dev.to URL; no row has created_at/updated_at/last_comment_at inside the 2026-12-26T00:01Z -> 2026-12-27T00:35Z window, so DEV has no window activity whatsoever, and the 21 engaged rows of 95 are unchanged. DEV is idle 15 days while Medium published tutorials 12/13/14/16/17/19/20/21/22; still an operator decision, not a gap. Today's source copy 5120170 was re-read on the visible page: exact h1, body 7 H2 / 1 H3 / 2 H4 / 4 pre / 0 tables = the source structure, Top comments (0), 0 reactions (the page's other H2 are DEV's own promo card and the comments heading). link[rel=canonical] is still the dev.to URL - the standing self-canonical defect - yet the body carries the line \"The original link of this article: https://eunomia.dev/tutorials/22-android\", so a reader is pointed at canonical even though the machine field is not. /dashboard -> https://dev.to/magic_links/new: still signed out, nothing can be authored."
-    },
-    {
-      "checked_at": "2026-12-26",
-      "checked_via": "public_author_api_plus_public_article_api",
-      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
-      "status": "unchanged",
-      "notes": "Flat for an eighth consecutive run, no throttle (HTTP 200 first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments with canonical_url = its own dev.to URL; no row has created_at/updated_at/last_comment_at inside the 2026-12-25T00:01Z → 2026-12-26 window, so DEV has no window activity whatsoever, and the 21 engaged rows of 95 are unchanged. DEV has now been idle 14 days while Medium published tutorials 12/13/14/16/17/19/20/21; still an operator decision, not a gap. `/dashboard` was not re-probed this run; the signed-out state is unchanged from the standing matrix."
-    },
-    {
-      "checked_at": "2026-12-25",
-      "checked_via": "public_article_api_no_rate_limit",
-      "status": "unchanged",
-      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt at `00:26Z` — 95 articles, the seventh consecutive flat read, listing complete to `1604538` (2023-09-19); newest `5244715` (2026-12-12) still 0 reactions / 0 comments with `canonical_url` = its own dev.to URL, and **no row has `created_at`, `updated_at` or `last_comment_at` on or after 2026-12-24**, so DEV has no window activity at all. Still exactly 21 of 95 rows carry any engagement, unchanged. The parent published Medium tutorial 20 (`docs/tutorials/20-tc/README.md`) at `2026-12-25T00:10:23Z` and DEV did not move; DEV has now been idle 13 days while Medium published five tutorials, which remains the operator's choice and not a defect. `/dashboard` still redirects to `https://dev.to/magic_links/new` with an empty cookie jar, so DEV stays signed out and nothing could be authored; nothing moved, so no visible-page QA was needed beyond that login landing."
-    },
-    {
-      "checked_at": "2026-12-24",
-      "checked_via": "visible_signed_out_dashboard_probe_plus_public_api_and_raw_article_html_read",
-      "url": "https://dev.to/dashboard",
-      "status": "unchanged",
-      "notes": "`/dashboard` still redirects to `https://dev.to/magic_links/new` with an empty cookie jar, and `DEV_TO_API_KEY` is absent in this shell, so DEV stays signed out and nothing could be authored today; no DEV publish this run (the parent published Medium tutorial 17 at `2026-12-23T00:11:42Z` and is queueing tutorial 19), so the self-canonical syndication set is unchanged. Public author API at `00:10Z` returned HTTP 200 first try, no throttle: **95 account articles, no delta vs 2026-12-20 / 12-21 / 12-22** (sixth consecutive flat read), listing complete to `1604538` (`2023-09-19`); newest `5244715` (`2026-12-12`) still `positive_reactions_count 0` / `comments_count 0` with `canonical_url` = its own dev.to URL, and visible-page QA is unchanged (exact title, canonical = self, 25 `pre`, 0 tables, `Top comments (0)`). Closes the 2026-12-22 undated-row gap: 21 of 95 rows carry any engagement at all, and the four `1 comment` rows date from that same listing — `…-egg` `2026-05-31`, `…-20kp` `2025-05-25`, `…-ibl` `2024-10-25`, `…-44n6` `2024-10-12` — all outside the `2026-12-22T00:01Z` → `2026-12-24T00:01Z` window, so DEV has no window activity (a real zero, not an unread one). DEV has now been idle 12 days while Medium published tutorials 13, 14, 16 and 17: an operator decision, not a ledger gap."
-    },
-    {
-      "checked_at": "2026-12-22",
-      "checked_via": "public_article_api_no_rate_limit",
-      "status": "unchanged",
-      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt, 95 articles - unchanged since 2026-12-12, listing complete down to `1604538` (2023-09-19), newest still `5244715`. `5244715` and `5182707` both read 0 reactions / 0 comments with `canonical_url` = their own dev.to URL. Today's Medium publication of `docs/tutorials/16-memleak/README.md` did not touch DEV: that source's DEV copy remains the 2024-01-20 `1j3b` (article 1736317), and the DEV sequence stays stopped since 2026-12-12, which is the operator's choice, not a defect. The Medium copy now carries two paragraph repairs that `1j3b` does not (source `README.md:45`, `:297`) and already contains the three newer source sections `1j3b` predates, so DEV is now behind Medium on this tutorial - recorded, not acted on, because re-editing a public DEV body is not a patrol action."
-    },
-    {
-      "checked_at": "2026-12-21",
-      "checked_via": "public_article_api_no_rate_limit",
-      "status": "unchanged",
-      "notes": "`dev.to/api/articles?username=yunwei37&per_page=100` answered HTTP 200 on the first attempt (no 429-retry needed, unlike 12-14), 95 articles with the listing complete down to `1604538` (`2023-09-19`), so it is not a page cut. The two tracked ids are unchanged: `5244715` (CUPTI flamegraph, 2026-12-12) and `5182707` (bpftrace one-liner, 2026-12-04) both 0 reactions / 0 comments with `canonical_url` equal to their own dev.to URL. New method note: `/api/articles/<id>/comments` returns 404 for the four older ids that carry 1 comment each (`3791545`, `2523222`, `2056592`, `2035227`), so those comments cannot be dated by API and must never be read as window activity. `/dashboard` still redirects to `/dev.to/magic_links/new` and `DEV_TO_API_KEY` is absent locally, so the public API remains the only DEV channel; DEV has been idle since 2026-12-12 while Medium published 12/13/14, which is an operator decision, not a gap."
-    },
-    {
-      "checked_at": "2026-12-20",
-      "checked_via": "public_article_api_no_rate_limit",
-      "status": "unchanged",
-      "notes": "Account listing 95 articles, flat. `5244715` (`55ne`, CUPTI GPU flamegraph) and `5182707` (`552l`, bpftrace one-liner) both 0 reactions / 0 comments with self-canonical URLs, as recorded since 2026-12-13. No 429 this run, so the retry clause was not needed. Same listing, outside the tracked IDs and with no per-item baseline: `…when-cpu-noise-slows-down-gpu-inference…-egg` and `…tracing-cuda-gpu-operations-20kp` each carry 1 comment; recorded as an observation, not window activity, because DEV is the one lane whose copy is neither syndicated nor canonical for the 11/12/13 series (DEV has all three since November, idle since 2026-12-12 while Medium restarted 2026-12-18), and restarting DEV is an operator decision, not a defect."
-    },
-    {
       "checked_at": "2026-07-20",
       "checked_via": "in_app_browser_normal_profile_scroll",
       "profile_reported_post_count": 57,
@@ -1011,62 +966,6 @@
       "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
       "status": "confirmed",
       "notes": "Per-article endpoint (5244715) and the visible public page agree on the exact title, 11 content H2 / 17 H3 / 5 H4, 25 `pre` blocks (22 kept their `c`/`cpp`/`python`/`bash` labels with `bash` highlighted as `shell`; DEV tagged the 3 unlabeled fences `plaintext` in `body_markdown`), 0 content images, 0 tables, 0 leaked fences, the three tags `#ebpf #gpu #kernel`, `Top comments (0)`, `cover_image` null and published_at 2026-12-12T04:06:53Z; canonical stayed DEV's own URL (thirty-second consecutive) and no `Originally published` notice is shown. The page ended at the complete `Complete source code … Contributions and issue reports welcome!` line and the two repaired CUPTI reference links render with the repaired targets. The public author API still returned 94 posts without 5244715 in the minutes after publication (the previous newest stayed 5182707), so the minute-scale listing lag reproduced again; the per-article endpoint and the visible public page remain the publish evidence. The run itself queued on GitHub's hosted runners for ~70 minutes and its queue-clearing push was rejected (`atomic push failed ... (fetch first)`) because `main` had advanced while it queued, so the queue line stayed in `main` and was removed by hand after the publish was confirmed. The previous run 48914013835 was cancelled before it started because it pinned the pre-repair `head_sha`; DEV reported 0 posts with a flamegraph title before and after the cancellation, so nothing was double-published."
-    },
-    {
-      "checked_at": "2026-12-15",
-      "checked_via": "dev_public_api_read_plus_visible_public_page_dom",
-      "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
-      "status": "unchanged",
-      "notes": "Past the 72h mark: per-article endpoint 5244715 reports `positive_reactions_count 0` and `comments_count 0`, `/api/articles/5244715/comments` returns 404, and the visible page shows `Top comments (0)` with 0 thread nodes, so the copy is still quiet with no reply owed. One pass rendered tile-style counters inside the open article (`5 Likes. Like`, `1 Reply. Reply`, `0 reposts`, `1305 views`); after a forced reload those labels were absent and both siblings read 0/0 in the same window (5182707, 5176707), so that reading is guest-DOM noise, not engagement [INFERENCE]. Canonical is still DEV's own URL. The bpftrace copy 552l is unchanged (self-canonical, 13 H1 / 12 `pre`, `Top comments (0)`) and the author profile still reports 95 posts."
-    },
-    {
-      "checked_at": "2026-12-16",
-      "checked_via": "visible_public_article_dom_read_plus_dev_public_api_read",
-      "url": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
-      "status": "unchanged",
-      "notes": "92.4 h old, past the 72 h mark: exact title, 11 content H2 / 17 H3 / 5 H4, 25 pre, 0 tables, `Top comments (0)`, aria `Like = 0` and `Jump to Comments = 0`, so the copy is quiet and no reply is owed. `link[rel=canonical]` points at the DEV URL - 32nd consecutive check, still not self-referential. Heading counts must exclude the sponsored and comment headings that render inside `<article>` (`Custom VMs From 1 to 96 vCPUs From $0.18/hr`, `Frontier performance, built on AMD`, `Top comments (0)`), which is why the content count is 11 and not 13."
-    },
-    {
-      "checked_at": "2026-12-16",
-      "checked_via": "visible_signed_out_dashboard_probe_plus_visible_profile_dom_read",
-      "url": "https://dev.to/dashboard",
-      "status": "blocked",
-      "notes": "`/dashboard` still redirects to `/magic_links/new`, so DEV remains signed out and no story can be scheduled from a platform queue. Profile `/yunwei37` reads `95 posts`. No new candidate exists for the login-free long-form lane either: the unmapped 2026 English blog posts are only `docs/blog/posts/agent-work-unit.md` (a daily-analysis research piece the patrol never publishes) and `agentpprof-semantic-flamegraph.md` (AgentPProf is `暂停`), and all 5 of DEV's unmapped EN tutorials are index/sub-page files (`18-further-reading/README.md`, `tutorials/index.md`, `compatibility.md`, `38-btf-uprobe/test-verify/README.md`, `42-xdp-loadbalancer/connect.md`)."
-    },
-    {
-      "checked_at": "2026-12-17",
-      "checked_via": "visible_signed_out_dashboard_probe_plus_public_api_and_raw_article_html_read",
-      "url": "https://dev.to/dashboard",
-      "status": "blocked",
-      "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new`, so DEV remains signed out and no story can be scheduled or edited from the platform. Reads: article 5244715 (55ne, 124 h, past the 72 h window) API `positive_reactions_count 0` / `comments_count 0`, and `/api/articles/5244715/comments` returns 404, which is DEV's answer for an article with no comments (the sibling 5182707 endpoint returned 429 in the same window); raw `<article>` HTML 1 H1 / 12 H2 / 17 H3 / 5 H4 / 25 `pre`, 0 tables, `link[rel=canonical]` = self (33rd consecutive read). The H2 count over-counts by one because the ad-slot and comment headings live inside `<article>`, so content H2 is 11 as recorded 2026-12-16, and `Top comments (N)` is client-rendered so it never appears in raw HTML. 5182707 (552l) 13 H1 / 12 `pre`, self-canonical. No new candidate for the login-free long-form lane: on `blog_posts_en` (57 files) this ledger maps 35, and the only 2026 English posts unmapped on both DEV and Medium remain `docs/blog/posts/agent-work-unit.md` (`tags: - daily-analysis`, the research-workflow piece the patrol never publishes) and `docs/blog/posts/agentpprof-semantic-flamegraph.md` (AgentPProf is `暂停`); DEV's unmapped EN tutorials are index/sub-page files (`18-further-reading/README.md`, `38-btf-uprobe/test-verify/README.md`, `42-xdp-loadbalancer/connect.md`, `compatibility.md`, `index.md`). DEV mapping drift recorded without changing coverage: 6 published rows carry a `source_path` absent from `confirmed_source_urls` (82 keys) - tutorials 3-fentry-unlink, 0-introduce, cgroup, features/bpf_token, features/dynptr and blog `ebpf-ai-agent-policy-enforcement.md`. Coverage is computed from `confirmed_source_paths()` (row `source_path` + `equivalent_source_paths` + compact keys), so they are counted; `--show-missing` only truncates its listing."
-    },
-    {
-      "checked_at": "2026-12-18",
-      "checked_via": "public_author_api_plus_public_article_api_plus_visible_article_dom_read",
-      "url": "https://dev.to/dashboard",
-      "status": "blocked",
-      "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new` and DEV_TO_API_KEY is absent locally, so DEV stays signed out and no story can be authored; no DEV publish this run (the 2026-12-18 publish was Medium-only), so the self-canonical syndication set is unchanged. 55ne (5244715) reports positive_reactions_count 0 / comments_count 0 / public_reactions_count 0, /api/articles/5244715/comments returns 404 (the no-comments answer), canonical = own dev.to URL; visible h1 exact, Top comments (0), in-<article> DOM h1 1 / h2 14 / h3 17 / h4 5 / pre 25 / tables 0 (H2 over-counts via ad/comment blocks; content H2 stays 11). 552l (5182707) 0/0, self-canonical. Account reconciliation: the public author API lists 95 account articles; 9 are unmatched by URL/slug against the ledger - 2523222 (title matches docs/tutorials/47-cuda-events/README.md; ledger keeps the newer 3135152) plus 8 pre-universe items (2057070, 2056592, 2035227, 2026185, 2026184, 2024952, 2024950, 2024949). Facts only, no coverage change. Note the pending_verification set counts 32 API syndications that self-canonicalize; DEV canonical is never set to eunomia.dev on this account."
-    },
-    {
-      "checked_at": "2026-12-19",
-      "checked_via": "public_author_api_plus_public_article_api",
-      "url": "https://dev.to/dashboard",
-      "status": "blocked",
-      "notes": "`/dashboard` still redirects to `/dev.to/magic_links/new` and DEV_TO_API_KEY is absent locally, so DEV stays signed out and nothing can be authored; no DEV publish this run (the 2026-12-19 publish was Medium-only), so the self-canonical syndication set is unchanged. Public author API lists 95 account articles. 5244715 (55ne) and 5182707 (552l) both report positive_reactions_count 0 / comments_count 0 / public_reactions_count 0 with canonical_url = their own dev.to URL, never eunomia.dev. Method note: the 5182707 article probe returned HTTP 429 on the first attempt and 200 on immediate retry, so a single 429 from the DEV API is rate limiting, not a missing article."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "public_author_api_plus_public_article_api_plus_visible_article_dom_read_plus_public_search",
-      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
-      "status": "unchanged",
-      "notes": "Flat for a tenth consecutive run (HTTP 200 on the first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments with canonical_url = its own dev.to URL; no row has created_at, updated_at or last_comment_time inside 2026-12-27T00:35Z -> 2026-12-28T01:21Z, and the 21 engaged rows of 95 are unchanged. DEV is idle 16 days while Medium published tutorials 12/13/14/16/17/19/20/21/22/24 - still an operator decision, not a ledger gap. Tracked copies re-read on the visible pages: 2f6n (the DEV copy of today's Medium source 24-hide) exact h1, body 14 pre / 1 h3 / 0 tables = the source's 14 fences + 1 '###', Top comments (0), 0 reactions, canonical still its own dev.to URL, body line 'The original link of this article: https://eunomia.dev/tutorials/24-hide'; 552l (The bpftrace One-Liner Tutorial) exact h1, 13 h1 + 12 pre + 0 tables = the source's title plus 12 lesson headings and 12 fences, 0 reactions / 0 comments; 55ne and cj2 (22-android) also 0/0. DEV's own signed-out search answered the echo check - 'Hiding Process or File Information' returns no copy of ours in its top results and no third-party copy at all (nearest neighbour is an independent 2026-12-18 post, 'A 60-line eBPF getdents64 hook hides a process from ps and pgrep', which cites neither eunomia nor bpftime), and 'Using eBPF Programs on Android' returns our own cj2 first. /dashboard still redirects to https://dev.to/magic_links/new with an empty cookie jar, so the account is signed out."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "public_author_api_plus_visible_article_dom_read_plus_public_search",
-      "url": "https://dev.to/api/articles?username=yunwei37&per_page=100",
-      "status": "unchanged",
-      "notes": "Flat for an eleventh consecutive run (read in the visible browser at dev.to origin, HTTP 200 first try): 95 articles, listing complete to 1604538 (2023-09-19), newest still 5244715 (2026-12-12) at 0 reactions / 0 comments; no row has created_at, updated_at or last_comment_time inside 2026-12-28T01:21Z -> 2026-12-29T01:52Z, and the 21 engaged rows of 95 are unchanged. DEV has been idle 17 days while Medium published tutorials 24-hide (12-28) and 28-detach (12-29) - still an operator decision, not a ledger gap. Tracked copies from the same listing, all still 0 reactions / 0 comments / 0 public reactions with canonical_url = their own dev.to URL: fhk 5135832 (today's Medium twin), 552l 5182707, 55ne 5244715, 2f6n 5128109. Visible page QA on fhk: exact h1, self-canonical, body 6 pre / 1 h3 / 2 h4 / 0 tables = the source's 6 fences + 1 '###' + 2 '####' (the page's other h2 are DEV's promo card and the comment header), 'Top comments (0)', and its three reference links are the same live slash-dated forms as the canonical page. Copy detection through DEV's own search answered but is weak evidence: the engine is token-based, not phrase-based - the exact title returns our own older tutorials plus an unrelated third-party eBPF primer, and fhk itself is not on the first result page - so this run has no third-party DEV copy and no proof of uniqueness from this channel."
     }
   ],
   "references": [],

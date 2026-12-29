@@ -1,6 +1,0 @@
-# Community patrol: quality before volume. The whole run occupies at most 2 concurrent
-# model streams, the one running review subagent plus the main agent
-# (operator, 2026-12-27: “eunomia-patrol 能不能把它調成 他頂多只能佔用2”).
-# The rule lives in .agents/skills/eunomia-community-patrol/SKILL.md.
-task:
-  maxConcurrency: 1

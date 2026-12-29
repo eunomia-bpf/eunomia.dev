@@ -3,7 +3,7 @@
   "platform_id": "juejin",
   "label": "Juejin",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-11-07",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -277,60 +277,6 @@
       "checked_via": "visible_chrome_cdp_target_url_probe",
       "status": "blocked_signed_out",
       "notes": "https://juejin.cn/creator/home now lands on the juejin.cn root page in the persistent visible Chrome instead of the creator dashboard, so the session is signed out again. The 2026-10-21 reading and comment observations are the last ones taken from a signed-in surface."
-    },
-    {
-      "checked_at": "2026-12-27",
-      "checked_via": "visible_signed_out_public_page_qa",
-      "article_url": "https://juejin.cn/post/7692860578532933642",
-      "status": "blocked_signed_out",
-      "visible_views": 94,
-      "visible_comments": 0,
-      "notes": "First re-read of this copy since the 2026-10-05 publication QA. The public page is live with the exact title 在 Android 上使用 eBPF 程序, its header reads 94 阅读 / 16分钟 against the 1 阅读 recorded at publish time, the comment section header reads 评论 0 with the 暂无评论数据 empty state, and the body is intact at 4 code blocks, 0 tables and no review or update marker. 展现/impressions exist only in the creator center: /creator/home lands on the juejin.cn root page with the signed-out nav (登录/注册), so no signed-in counter was read."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "visible_signed_out_public_page_qa",
-      "article_url": "https://juejin.cn/post/7692860578532933642",
-      "status": "blocked_signed_out",
-      "visible_views": 94,
-      "visible_comments": 0,
-      "notes": "Re-read of the tutorial 22 copy: header still reads 94 阅读 / 16分钟 (flat vs the 2026-12-27 first reading, which itself was up from 1 阅读 at publication), comment header reads 评论 0, exact title 在 Android 上使用 eBPF 程序, body intact at 4 code blocks, 0 tables, no review or update marker. Nothing to answer."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "visible_signed_out_public_page_qa",
-      "article_url": "https://juejin.cn/post/7692741078310912027",
-      "status": "blocked_signed_out",
-      "visible_views": 83,
-      "visible_comments": 0,
-      "notes": "First dated counter reading for this copy (the Chinese copy of docs/tutorials/24-hide/README.zh.md, whose English counterpart Medium published today). Live with the ledger's exact title eBPF 开发实践：使用 eBPF 隐藏进程或文件信息, header reads 83 阅读 / 16分钟, comment header reads 评论 0 with the 暂无评论数据 empty state, body intact at 14 code blocks (the source's 14 fences) and 0 tables, no review or update marker. The zh canonical page matches the same structure (4 h2 / 1 h3 / 14 pre, self-canonical), so the two copies say the same thing. 展现/impressions exist only in the creator center: /creator/home lands on https://juejin.cn/ with only s_v_web_id and __tea_* cookies, so the session is signed out."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_article_read",
-      "article_url": "https://juejin.cn/post/7691345821565141019",
-      "status": "updated",
-      "visible_views": 69,
-      "visible_comments": 0,
-      "notes": "First dated radar reading for the Chinese copy of today's source (28-detach, published 2026-10-02): 69 阅读 against the publish-checkpoint reading of 0 展现 / 4 阅读 / 0 点赞 / 0 评论 / 0 收藏 at 2026-10-03 09:01 +08, so the post has accumulated roughly 65 views in twelve weeks - slow but alive, and nothing here argues for or against the standing 2027-01-01 retirement review. Comments 0 with the empty state '暂无评论数据', so nothing to answer. Body intact: 5 pre / 0 tables = README.zh.md's 5 fenced blocks, and the zh canonical page https://eunomia.dev/zh/tutorials/28-detach/ matches it (self-canonical, exact H1, 4 h2 / 1 h3 / 5 pre), so the two copies say the same thing. 展现/impressions unreadable: /creator/home lands on the signed-out juejin.cn shell and the jar holds only __tea_cookie_tokens_2608, _tea_utm_cache_2608, s_v_web_id."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_article_read",
-      "article_url": "https://juejin.cn/post/7692860578532933642",
-      "status": "updated",
-      "visible_views": 95,
-      "visible_comments": 0,
-      "notes": "95 阅读, +1 against 94 on 2026-12-28 (the second observed increment; 92 -> 94 -> 95). Comments 0 with the empty state, body 4 pre / 0 tables, no competing copy. The English original published to Medium 2026-12-28 at 0/0; this Chinese copy keeps a small organic trickle three weeks on."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_article_read",
-      "article_url": "https://juejin.cn/post/7692741078310912027",
-      "status": "updated",
-      "visible_views": 84,
-      "visible_comments": 0,
-      "notes": "84 阅读, +1 against 83 on 2026-12-28. Comments 0 with the empty state, body 14 pre / 0 tables. No reply opportunity; the Medium counterpart 800b4b1882f0 is still 0 claps / 0 responses at ~25.5 hours, so neither surface has drawn interaction."
     }
   ],
   "published": [

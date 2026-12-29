@@ -52,10 +52,6 @@ reachable and that title, media preview, links, and visible formatting are
 intact. Report a broken or incorrect artifact immediately; do not silently edit
 or republish it.
 
-A gate is not an outage, and it can clear by itself. Medium's Cloudflare interstitial held every load from 00:13Z on
-2026-12-29 and lifted at ~01:39Z with no sign-in, after which both checks that had looked unavailable passed on the first
-try. Re-navigate about forty minutes after the first block before recording any check as carried.
-
 Before reporting a page as dead, verify the URL byte-for-byte. Terminal and tool
 output can collapse path segments — a dated route such as `/blog/2026/10/17/x/`
 has been displayed as `/blog/2026-10-17/x/`, and re-probing the displayed form
@@ -84,13 +80,6 @@ directly.
 
 Search engines can discover leads. Inspect the original public page before
 relying on a mention, quotation, or discussion context.
-
-When the general engines are unavailable, ask the platform itself. Medium's
-signed-out `/search/posts?q=<exact title>` and its public profile post list
-settled a duplicate-copy question on 2026-12-25 that five search providers could
-not, and the same profile list carries per-post clap and response counters, so a
-reader baseline needs no login. State plainly which channel answered, because a
-null from one provider is that provider's artifact, not evidence of silence.
 
 ### 4. Read The Conversation
 

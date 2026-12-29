@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-17",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,150 +17,6 @@
     }
   ],
   "browser_observations": [
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28",
-      "visible_reactions": null,
-      "visible_comments": 5,
-      "previous_reactions": 23,
-      "notes": "The 2026-12-28 language interstitial is gone: the post page renders (19.5k characters) instead of the ~740-character shell. The guest-visible '5 Comments' label is present again, and for the first run since 2026-12-18 the thread itself renders to a guest - exactly one comment, Zhicheng Zhao asking whether the fix is mainly parallelizing the checker or changing proof style so checking stays cheap and which side gives way first, followed by 'To view or add a comment, sign in'. No reply from us, so the standing reply candidate is now confirmed on today's page rather than resting on the 2026-12-27 reading; it still needs explicit authorization and today's patrol did not route it. The post-level reaction count is NOT rendered to a guest today (no 'N Reactions' string anywhere on the page), so the count is unavailable, not zero; last real value 23 on 2026-12-27. Still signed out: /feed/ -> /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F, jar lidc, bcookie, JSESSIONID, lang, sdui_ver, timezone and the Adobe/analytics cookies, no li_at."
-    },
-    {
-      "checked_at": "2026-12-29",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/yunwei37_github-eunomia-bpfakeep-privacy-first-activity-7489412627769548800-SV__",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "24 read from the bare counter line under the post (immediately before the Like / Comment / Share controls), flat for the seventh consecutive run back to 2026-12-21. The comment surface reads 'To view or add a comment, sign in', so no comment count is visible for this post and none is recorded as zero."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
-      "visible_reactions": null,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "Unavailable today, and not zero: the guest post URL auto-redirects to a LinkedIn language-selection interstitial (a <select name=\"selectLanguage\"> page, URL gains ?_l=en_US) and serves a ~740-character shell with no reaction count, no comment count, no comment thread and no follower card, on three loads and after an attempt to set English in the picker. The last real value is 2026-12-27's 24 Reactions. Still signed out: /feed/ redirects to /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F and the jar has lidc, bcookie, JSESSIONID, lang, sdui_ver, timezone but no li_at."
-    },
-    {
-      "checked_at": "2026-12-28",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": null,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "Same guest language-gate shell as the other tracked post, so neither the reaction count nor the '5 Comments' label that was guest-visible on 2026-12-18 and 2026-12-27 could be read, and Zhicheng Zhao's question could not be confirmed still unanswered from the public page - the reply candidate therefore stands on the 2026-12-27 reading and still awaits explicit operator authorization. Last real values: 23 Reactions (flat for six runs through 2026-12-27)."
-    },
-    {
-      "checked_at": "2026-12-27",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "Still signed out: /feed/ -> /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F and no li_at cookie. 24 Reactions read from the aria label, flat vs 2026-12-24/12-25/12-26; the comment surface reads \"To view or add a comment, sign in\". The guest profile card on the post page reads 2,972 followers against 2,942 on 2026-12-18 - recorded as an observation, no action."
-    },
-    {
-      "checked_at": "2026-12-27",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": 5,
-      "previous_reactions": 23,
-      "notes": "23 Reactions flat for the sixth consecutive run, with the guest-visible \"5 Comments\" label present again (the same pair read on 2026-12-18; 2026-12-24/12-25/12-26 recorded the comment count as null), so the thread count is guest-visible while the thread itself is not. Zhicheng Zhao's question is still the last guest-visible comment with no answer from us; the reply candidate remains awaiting explicit operator authorization and the patrol takes no engagement action."
-    },
-    {
-      "checked_at": "2026-12-26",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "Still signed out. 24 Reactions, flat vs 12-24/12-25; comments login-gated as always. No reply due."
-    },
-    {
-      "checked_at": "2026-12-26",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "Still signed out (comment surface reads \"To view or add a comment, sign in\"). 23 Reactions, flat for the fifth consecutive run (12-21/12-22/12-24/12-25). The Zhicheng Zhao reply candidate on this post remains awaiting explicit operator authorization; the patrol takes no engagement action."
-    },
-    {
-      "checked_at": "2026-12-25",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "Still signed out (`/feed/` -> `/login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F`; cookie jar has `JSESSIONID`, `bcookie`, `lidc`, `lang`, `g_state` but **no `li_at`**). **23 Reactions, flat** for the fourth consecutive run (12-21/12-22/12-24). A `5 Comments` label rendered again on the guest load and is recorded `null`, never 5 and never 0, per the standing method note; impressions stay sign-in-gated. **Zhicheng Zhao's question remains the last guest-visible comment with no answer from us** (\"...Curious which side you think gives way first\", shown as `1mo`, followed by \"To view or add a comment, sign in\"), so the standing reply candidate is unchanged and nothing was posted. Method: the counter must be anchored to an ancestor whose text contains the post body — the page also renders `22 / 14 / 52 / 378 / 23 / 18 / 3 / 41 Reactions` for \"More Relevant Posts\", so a bare first-aria-label read is unsafe."
-    },
-    {
-      "checked_at": "2026-12-25",
-      "checked_via": "visible_signed_out_post_page",
-      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "**24 Reactions, flat** vs 2026-12-24; comment count `null` (guest). New rendering note worth keeping: the bare `linkedin.com/posts/activity-<id>` form returned a shell-only page — 741 chars, the language picker, no post content — on three separate attempts for both posts, while the ledger's full-slug URL and `/feed/update/urn:li:activity:<id>/` rendered the content (19,544 chars). Use the full-slug or `urn` form on first try; a short-form null page is a rendering artifact, not a deleted post."
-    },
-    {
-      "checked_at": "2026-12-24",
-      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "Login state first: `/feed/` redirects through `/uas/login?session_redirect=…` to `/login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F` with only `JSESSIONID` in the jar and no `li_at`, so LinkedIn stays signed out and nothing could be authored. The Lean-proof post reads `23 Reactions` at `00:14Z`, flat against 2026-12-22's 23 and 2026-12-21's 23. Zhicheng Zhao's question is still the last guest-visible comment and still has no reply from us — the standing reply candidate, gated on explicit publishing authority; no reply was taken today. Method note, repeating 2026-12-22's: the first guest load this run also rendered a `5 Comments` label, but a second independent guest load at ~`00:36Z` rendered only the shell page with no counter at all, so the comment count is recorded null = not reliably visible, never 0. Impressions and the full thread stay login-gated, i.e. unavailable."
-    },
-    {
-      "checked_at": "2026-12-24",
-      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
-      "post_url": "https://www.linkedin.com/posts/activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "The Akeep post reads `24 Reactions` at `00:14Z`, flat against 2026-12-22's 24; no comment count rendered on the guest load, so null = not visible, not zero. Nothing on this post asks anything of us, and no engagement was taken."
-    },
-    {
-      "checked_at": "2026-12-22",
-      "checked_via": "normal_visible_signed_out_post_read",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "The Lean-proof post reads `23 reactions`, flat against 2026-12-21. Zhicheng Zhao's question is still the last comment and still has no reply from us - the standing reply candidate, gated on publishing authority. Method note: this run's load rendered a `5 Comments` label, the first time a comment count looked guest-visible for this post, but a second independent guest read at ~00:50Z rendered only the shell page (language menu, no counter at all), so the count is not reliably readable and stays null = not visible, not zero. A missing LinkedIn number on a guest load means 'not yet rendered', never 0."
-    },
-    {
-      "checked_at": "2026-12-22",
-      "checked_via": "normal_visible_signed_out_post_read",
-      "post_url": "https://www.linkedin.com/posts/yunwei37_github-eunomia-bpfakeep-privacy-first-activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 24,
-      "notes": "The Akeep post reads 24 reactions, flat against 2026-12-21. Same page incidentally showed the profile card at 2,960 followers / 91 Posts (2026-12-17: 2,942 / 90); profile counters are not a ledger field, so nothing was written for them."
-    },
-    {
-      "checked_at": "2026-12-21",
-      "checked_via": "normal_visible_signed_out_post_read",
-      "post_url": "https://www.linkedin.com/posts/activity-7528503602819149824",
-      "visible_reactions": 23,
-      "visible_comments": null,
-      "previous_reactions": 23,
-      "notes": "The Lean-proof post reads `23 reactions`, flat against 2026-12-18. Zhicheng Zhao's question (`is the fix mainly parallelizing the checker, or does proof style need to change…`) still has no reply from us — the standing reply candidate, gated on publishing authority rather than on information. Comment counts are not guest-visible."
-    },
-    {
-      "checked_at": "2026-12-21",
-      "checked_via": "normal_visible_signed_out_post_read",
-      "post_url": "https://www.linkedin.com/posts/yunwei37_github-eunomia-bpfakeep-privacy-first-activity-7489412627769548800",
-      "visible_reactions": 24,
-      "visible_comments": null,
-      "previous_reactions": 22,
-      "notes": "First reading of the Akeep post since 2026-08-04, so 22 -> 24 reactions is ~4.5 months of drift, not a window jump. The page is guest-readable and the reaction counter renders, which 12-20's run could not do at all (it hit `/authwall`); comment counts are never guest-visible, so `visible_comments` is null = not visible, not zero."
-    },
     {
       "checked_at": "2026-08-25",
       "checked_via": "normal_visible_authenticated_post_and_comment_thread",
@@ -257,13 +113,6 @@
       "url": "https://www.linkedin.com/feed/",
       "status": "blocked",
       "notes": "`/feed/` redirects to `/uas/login?session_redirect=...`, so LinkedIn remains signed out and no post can be authored or scheduled; metrics are read from public post pages only. Profile card on the post page reads 2,942 followers / 90 Posts. One unledgered authored post was found and is recorded above (activity 7528503602819149824)."
-    },
-    {
-      "checked_at": "2026-12-18",
-      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
-      "url": "https://www.linkedin.com/feed/",
-      "status": "blocked",
-      "notes": "`/feed/` redirects to `/login/?session_redirect=...` and /in/yunwei37/recent-activity/all/ hits /authwall, so LinkedIn stays signed out; no post can be authored. Guest read of activity-7528503602819149824 (row linkedin-activity-7528503602819149824, source docs/blog/posts/ai-lean-proof-checking-cost.md): the main-post block now reads 23 Reactions / 5 Comments (aria '23 Reactions') vs 2026-12-17's 41 / 15 Comments - guest counters are inconsistent run-to-run, recorded as an observation only, no ledger change. One guest-visible comment is unanswered by us: Zhicheng Zhao (4w) asks whether the fix is mainly parallelizing the checker or changing proof style so checking stays cheap, and which side gives way first. Reply candidate - needs explicit authorization (social replies are not patrol-authorized)."
     }
   ],
   "published": [

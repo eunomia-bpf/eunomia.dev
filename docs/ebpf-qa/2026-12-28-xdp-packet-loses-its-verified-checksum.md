@@ -149,12 +149,11 @@ The series takes the second failure mode away by making the promise true instead
 hoping nobody checks it. While a program is attached to one end, the peer's
 checksum offload is switched off, exactly as that driver already switches off
 segmentation offload, and the reset on a changed header length is added on the
-receive side. The driver is not inventing a policy: a receive-offload driver is
-expected to leave the checksum alone for a device that has no idea what the program
-did to the packet, and the series points at one virtual driver that disables the
-guest checksum on program set, one hardware driver that avoids its running-checksum
-mode while a program is loaded, and a test that already does the equivalent by
-hand.
+receive side. The driver is not inventing a policy here either: the submission cites
+precedent for turning an offload off while a program runs — one virtual driver that
+disables the guest checksum when a program is set, one hardware driver that avoids
+its running-checksum mode while a program is loaded, and a selftest that already
+does the same thing by hand.
 
 The honest cost is CPU, and it is measured: in one virtualized guest a bulk send
 path lost about forty percent and a smaller write path up to twenty, because the
