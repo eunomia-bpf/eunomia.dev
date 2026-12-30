@@ -79,26 +79,6 @@
   fails `exit=21`, and CDP exposes one page target, so tab names isolate nothing. The
   working call from eval/JS is
   `browser.open({ name, url, app: { cdp_url: "http://127.0.0.1:9222" } })`.
-
-## Blockers
-
-- Medium's public HTML surface stayed gated for the whole window: profile 00:02Z,
-  story page 00:11Z / 00:27Z / 00:46Z (Ray `a71d06469c707abb`), and five more story
-  loads by the radar at 00:5x–01:0xZ — every one the 258-character Cloudflare shell,
-  while the API and the official feed answered normally from the same host, so it is a
-  per-path/per-session challenge and not a story outage (series: 12-26 gated, 12-27
-  readable, 12-28 gated, 12-29 gated then self-cleared at ~01:39Z). Carried to the next
-  run, with the load counts recorded: rendered title and single-H1 check,
-  `link[rel=canonical]`/`og:url`, whether the re-hosted image decodes, the clap and
-  response baseline for `72c96c0c6093`, and the signed-out exact-title duplicate
-  search, which never answered (recorded as unanswered, not clean).
-- The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same
-  LA day, and no other platform is executable — all account surfaces are signed out
-  (the radar re-confirmed Zhihu without `z_c0`, Juejin's generic login, DEV
-  `/magic_links/new`, LinkedIn without `li_at`, X without `auth_token`, Medium keeping
-  only `connect.sid`) and only `MEDIUM_API_KEY`/`DEV_TO_API_KEY` could carry a publish,
-  neither present locally, so the secret-backed `publish-posts` workflow stays the only
-  channel.
 - Two claims the radar raised today were refuted before they reached the ledger, and
   the evidence is worth keeping: DEV coverage is 88/128 with no publishable tutorial
   gap left (its 5 unmapped `docs/tutorials/*` paths are index/reference/sub-pages), not
@@ -107,6 +87,40 @@
   DOM) as self-canonical, so the DEV-self canonical streak holds; its live page renders
   1 H1 / 3 H2 / 5 H3 / 13 `pre` / 0 tables, the re-hosted merbridge PNG decodes
   (`naturalWidth` 800), and it has 0 reactions and 0 comments.
+- One monitoring-channel fact came from the radar and changes how a "no echo" reading is
+  taken: Lobsters' term search stopped matching (`?q=eunomia` and `?q=bpftime` now return
+  "0 results" while the controls `?q=linux`/`?q=container` return 23,305/133 and our own
+  post `/s/6himy4` is live), so future runs must confirm an echo channel with a control
+  query before reading a zero as absence. Same reasoning as the HN `tags=story,comment`
+  trap the skill already records.
+
+## Blockers
+
+- Medium's public HTML surface was gated, then not (resolved inside the window). Nine
+  loads showed the 258-character Cloudflare shell — profile 00:02Z and story page
+  00:11Z / 00:27Z / 00:46Z by the patrol, five more by the radar at 00:52Z–01:02Z —
+  while the API and the official feed answered normally from the same host, so it was a
+  per-path/per-session challenge, not a story outage (series: 12-26 gated, 12-27
+  readable, 12-28 gated, 12-29 self-cleared ~01:39Z, 12-30 self-cleared ~01:05Z, about
+  63 minutes after the first blocked load). The radar closed every carried check on the
+  load after it cleared: exact rendered title, exactly one `h1`,
+  `link[rel=canonical]` = `og:url` = the story's own URL (sixth December story with no
+  eunomia.dev canonical), 8 body headings = the source's 3 `##` + 5 `###`, 13 `pre`,
+  0 tables, and the re-hosted merbridge image decoding at `naturalWidth` 699 — Medium
+  serves it from `miro.medium.com`, a rewrite of the `cdn-images-1/max/1024` form, not a
+  defect. Clap/response baseline taken at ~1 h: 0 / 0 for this story and for
+  `29e6a9c6155e`, `800b4b1882f0`, `45aafc85f19f`, `4fcffcea43a9`, `16af5b79674d`, with
+  `ff9bdd9268f3` flat at 7 claps / 1 response since 2026-12-25. The signed-out
+  exact-title search, the one duplicate channel still unanswered at the end of the
+  patrol's own window, answered at 01:13Z with this story as the only match. Nothing is
+  carried from this run on Medium.
+- The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same
+  LA day, and no other platform is executable — all account surfaces are signed out
+  (the radar re-confirmed Zhihu without `z_c0`, Juejin's generic login, DEV
+  `/magic_links/new`, LinkedIn without `li_at`, X without `auth_token`, Medium keeping
+  only `connect.sid`) and only `MEDIUM_API_KEY`/`DEV_TO_API_KEY` could carry a publish,
+  neither present locally, so the secret-backed `publish-posts` workflow stays the only
+  channel.
 
 ## Ledger
 
@@ -136,6 +150,8 @@ so build `draft/media/2026-12-31/33-funclatency/medium-upload.md` from the sourc
 (191 lines, 10,306 bytes, sha256 `03ec8031d72594ff…`) plus the duplicated H1, and
 compare DEV's public `body_markdown` first in case it carries a repair the source does
 not. After publishing, run the feed QA with both mechanics (feed `<br>`→newline,
-strip-then-unescape on the feed side only) and take the visible-page checks and clap
-baseline as soon as the gate allows; the ~48 h clap re-read for `72c96c0c6093` falls in
-the same window.
+strip-then-unescape on the feed side only), then keep re-navigating the story page until
+the gate clears — on both 2026-12-29 and 2026-12-30 it lifted by itself inside the run,
+at ~1.6 h and ~1.05 h after the first blocked load — because the visible-page checks are
+the only way to close canonical, single-H1 and image-decode. The ~48 h clap re-read for
+`72c96c0c6093` lands at about `2027-01-01T00:1xZ`, i.e. the run after next.

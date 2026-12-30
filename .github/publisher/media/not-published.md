@@ -23,10 +23,13 @@ Body QA passed on the official feed (`lastBuildDate Wed, 30 Dec 2026 00:18:44 GM
 `pubDate` second-for-second with the API, 3 tags, 13 `pre` equal to the 13 artifact fences line-for-line (123 lines),
 8 `h4` = the source's 3 `##` + 5 `###`, 0 tables, 0 leftover fences, 9 content URLs identical to the artifact's 9 and all
 returning 200, 2,001 words, `&lt;bpf/bpf_helpers.h&gt;` intact, and the merbridge image re-hosted on `cdn-images-1.medium.com`.
-The public Medium HTML surface stayed gated the whole patrol window (profile 00:02Z, story page 00:11Z / 00:27Z / 00:46Z, each a
-258-character Cloudflare shell, Ray `a71d06469c707abb`) while the API and feed answered, so the rendered title, `h1`,
-`link[rel=canonical]`/`og:url`, image decode and the clap baseline carry to the radar's re-navigation in the same window;
-the signed-out `search/posts?q=` duplicate channel also stayed gated, so it is recorded as unanswered rather than clean.
+The public Medium HTML surface was gated for the patrol window (profile 00:02Z, story page 00:11Z / 00:27Z / 00:46Z, each a
+258-character Cloudflare shell) while the API and feed answered, and cleared by itself at ~01:05Z - ~63 minutes after the
+first blocked load, the same self-clearing pattern as 2026-12-29. The radar then closed every carried check: rendered title
+exact, exactly one `h1`, `link[rel=canonical]` = `og:url` = the story's own URL, 8 body headings = the source's 3 `##` +
+5 `###`, 13 `pre`, 0 tables, the re-hosted merbridge image decoding (`naturalWidth` 699, served from `miro.medium.com`),
+0 claps / 0 responses, and signed-out `search/posts?q=` at 01:13Z returned this story as the only match for the title.
+Nothing is carried from this run on Medium.
 Real execution exception: the first dispatch (run 52642296866) failed before any API call with `Error: Post file not found`
 because stale-tree commit `9c60ae1aba2` (2026-12-28 19:21 -0800, message about ebpf-qa wording) had deleted 8,716 lines from
 `main`, including this folder, the queue, every December `draft/media/**` record, three skill files, the public contact email

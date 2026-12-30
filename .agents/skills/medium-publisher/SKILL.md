@@ -145,10 +145,14 @@ and normalize only the feed's `<pre>`: `<br>` to newlines, strip tags, then unes
 
 The public story page can be gated while the API and feed answer: the Cloudflare interstitial held every load of
 `medium.com/@yunwei356/…` and `/p/<id>` on 2026-12-26, 2026-12-28 and 2026-12-29 (2026-12-27 readable), and a plain fetch
-returns 403. The gate is transient, not persistent — on 2026-12-29 it held from 00:13Z and lifted by itself at ~01:39Z with
-no sign-in, and the same checks then passed. So before recording the visible-page checks (rendered title,
-`link[rel=canonical]`/`og:url`, clap and response baseline) as carried, re-navigate once about forty minutes after the first
-block; carry them only if it is still holding at the end of the run.
+returns 403. The gate is transient, not persistent: it lifted by itself with no sign-in at ~01:39Z on 2026-12-29 (after 17
+story loads) and at ~01:05Z on 2026-12-30 (after nine), in both cases inside the same run, and the visible checks then passed
+on the first clear load. So keep re-navigating to the end of the run rather than settling for one retry about forty minutes
+after the first block — the visible page is the only place `link[rel=canonical]`, the single-H1 check and image decode can be
+closed — and carry them only if it is still holding at the end. Two reading notes: the challenge shell exposes no Ray to the
+DOM, so a Ray id can only be quoted from a document the client actually received, and the rendered page fetches story images
+from `miro.medium.com`, a rewrite of the `cdn-images-1/max/…` URL that `content:encoded` carries, so a shell check of the
+`cdn-images-1` URL is not the request the page makes.
 
 A duplicated leading H1 does not double up in the rendered body. Every `publish.py` Medium copy uploads
 Markdown whose first line repeats the `title`, and the visible page QA on 2026-12-27 found exactly one

@@ -62,11 +62,14 @@ cadence reaches at about `2026-12-30T00:0xZ`). Nothing is published from this re
   `###` in order and text, 0 H1 in `<content:encoded>`, 0 tables, 0 leftover fences, 9
   content links identical to the artifact's 9 and all returning 200, 2,001 words,
   `&lt;bpf/bpf_helpers.h&gt;` intact. The merbridge image is re-hosted as
-  `cdn-images-1.medium.com/max/1024/0*dB_dPRz0gviLPyU7.png`; whether it decodes is a
-  visible-page check, which the radar carries — the public Medium HTML surface stayed
-  behind the Cloudflare interstitial for every load of the patrol window (00:02Z profile,
-  00:11Z/00:27Z/00:46Z story, Ray `a71d06469c707abb`) while the API and feed answered
-  normally. Two mechanics confirmed again: the feed's `<pre>` needs `<br>`→newline and
+  `cdn-images-1.medium.com/max/1024/0*dB_dPRz0gviLPyU7.png`. The public page was gated
+  for nine loads (00:02Z profile, 00:11Z/00:27Z/00:46Z story, five more 00:52Z–01:02Z)
+  and cleared by itself at ~01:05Z; the radar's visible read then closed every carried
+  check — exact title, exactly one `h1`, `link[rel=canonical]` = `og:url` = the story's
+  own URL, 8 body headings = 3 `##` + 5 `###`, 13 `pre`, 0 tables, that image decoding at
+  `naturalWidth` 699 (Medium serves it from `miro.medium.com`, a rewrite, not a defect),
+  0 claps / 0 responses, and the signed-out exact-title search returning this story
+  alone. Two mechanics confirmed again: the feed's `<pre>` needs `<br>`→newline and
   strip-then-unescape, and that strip must NOT be run on the plain Markdown artifact side
   (it eats `#include <bpf/bpf_endian.h>` and `<<< ipv4 op = 4, port 18583 -->`). Ledger
   written to `published.md`, `not-published.md`, `platforms/medium.json` and the
