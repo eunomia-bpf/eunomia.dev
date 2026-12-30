@@ -1,125 +1,75 @@
 ---
 date: 2026-12-30
 slug: ebpfos-linux-as-composable-ebpf-components
-description: Linux serves every process on a host from one kernel image, forcing machine-wide tradeoffs whenever a subsystem changes. eBPFOS compiles unmodified Linux C functions into verifiable eBPF components so a running kernel can replace any function for one cgroup, process tree, object, or request and roll it back without rebooting.
+description: What happens when you compile every C function of Linux into an eBPF component so a running kernel can swap code per service? Measurements on Linux 7.1.8 show 66% to 70% verify, 91.8% replace live with no pre-wired hook, and baseline execution costs 1.014x to 1.142x native.
 ---
 
-# eBPFOS: Turning All of Linux into Dynamically Composable eBPF Components
+# Can You Compile All of Linux Into eBPF, and Replace Any Function Live?
 
-Every container, database, web server, and background job on a Linux host shares a single kernel image. That architecture keeps the operating system coherent, yet it forces an all-or-nothing choice whenever kernel behavior needs to change. When we replaced the running `ext4` implementation on a test guest with a newer upstream version, static HTTP throughput rose by 1.3%, while PostgreSQL dropped by 5.8% and Redis dropped by 3.4% to 4.0% on the exact same machine. A kernel change that helps one tenant often hurts its neighbor, and standard Linux only allows per-workload customization at extension points prepared in advance, such as `sched_ext`, `struct_ops`, or cgroup BPF hooks.
+Put a web server, PostgreSQL, and Redis on the same Linux machine, and they share one kernel image. When you upgrade a subsystem, every tenant takes the change together. In our test runs, swapping a newer upstream `ext4` implementation into a running guest raised static HTTP throughput by 1.3%, while PostgreSQL dropped by 5.8% and Redis dropped by 3.4% to 4.0% on the exact same machine. Today you either accept the regression everywhere or refuse the upgrade everywhere. Standard eBPF hooks such as `sched_ext`, `struct_ops`, and cgroup programs let you customize behavior per workload only where kernel maintainers wired an extension point in advance. Kernel livepatching can reach arbitrary functions, but it applies machine-wide and runs unverified C.
 
-[eBPFOS](https://github.com/eunomia-bpf/ebpfos) explores a different structure. Instead of attaching small eBPF programs to fixed hooks around a monolithic C kernel, eBPFOS compiles Linux's own C source into eBPF components, checks them with the in-kernel verifier, links the JIT-compiled code into the boot image, and lets the running kernel publish a new version of any component for a single machine, process tree, cgroup, object, or request while every other workload keeps its existing version.
+We built [eBPFOS](https://github.com/eunomia-bpf/ebpfos) to test what happens when you invert that model. Instead of attaching small eBPF programs around a monolithic C kernel, eBPFOS compiles Linux's own C source straight into eBPF components, runs the in-kernel verifier and JIT at build time, links the resulting machine code into the boot image, and lets the running kernel publish a new version of almost any function for a single machine, process tree, cgroup, object, or request while neighboring workloads keep the old version.
 
-Across four full Linux 7.1.8 configurations ranging from 22,217 to 31,692 C functions, every function compiles to an eBPF program, 66.2% to 70.0% pass the in-kernel verifier, and 91.5% to 91.8% can be replaced and restored live with no pre-wired hook. Running the full kernel as linked eBPF costs 1.014x (Redis GET) to 1.142x (nginx) of a native build, while targeted verified components can accelerate a single service by 2.5x to 14.0x beside an unchanged neighbor.
+Across four Linux 7.1.8 configurations covering 22,217 to 31,692 C functions, every function compiles to an eBPF program, 66.2% to 70.0% pass the in-kernel verifier, and 91.5% to 91.8% can be replaced and rolled back live with no prepared hook. The capability is not free. Running the unspecialized kernel as linked eBPF costs 1.014x (Redis GET) to 1.142x (nginx) of native Linux, and about a third of the kernel still falls back to an unverified trusted tier today. The rest of this post walks through what actually runs in the booted image, where the verifier stops, when scoped replacement earns back its baseline tax, and where the limits sit.
 
 <!-- more -->
 
-## Why hooks and livepatch leave a gap
+## What actually runs in the booted kernel
 
-Engineers already have two ways to change kernel behavior on a running Linux machine, and each solves only half of the problem.
+Hand-rewriting a Linux kernel in restricted eBPF C would freeze it on one release. eBPFOS instead starts from the upstream Clang LTO build of Linux 7.1.8, so struct layouts and kernel behavior match the original source. A component compiler turns each C function into an eBPF program and groups entry functions with their private helpers and storage into components keyed by BTF types. Figure 1 outlines the flow from build-time compilation to concurrent scoped versions inside one running kernel.
 
-The first is traditional eBPF extensibility. Hooks like `xdp`, `tc`, `cgroup`, `struct_ops`, and `sched_ext` provide strong static safety through the in-kernel verifier and can sometimes be scoped to an interface or cgroup. Their limit is coverage: a hook only exists where kernel maintainers explicitly designed, reviewed, and plumbed an interface. If the behavior you want to specialize sits inside `ext4`, `virtio-net`, `clone_mnt`, a syscall entry, or an internal ID allocator, no hook is waiting there.
+![Build-time compilation of Linux 7.1.8 into eBPF components and run-time version selection per scope](imgs/ebpfos-overview.svg)
 
-The second is kernel livepatching (`ftrace` or `klp`) and loadable kernel modules. They can reach arbitrary kernel functions, including functions nobody expected to customize. Their limit is both scope and safety: a livepatch changes code for the entire machine at once, and a module runs unverified C inside ring 0.
+Parts of a kernel cannot be expressed in standard eBPF instructions: hardware entry paths, privileged control registers, TLB flushes, and inline assembly. Rather than leaving whole subsystems in plain C, eBPFOS represents those individual machine instructions as KOperations. Each KOperation pairs one native instruction with an eBPF proof sequence that describes its effect so the verifier can check it before the JIT emits the machine instruction in its place.
 
-The missing capability sits at the intersection of the two: **arbitrary function coverage** combined with **in-kernel verification** and **per-scope version selection** on one shared kernel.
+Verification and JIT compilation happen ahead of time during the kernel build, and the emitted code is linked directly into the boot image. Ordinary execution paths therefore run native machine code with no bytecode interpreter and no dispatch check on unpatched calls. On the largest configuration (`04-isolation`), 31,691 of 31,692 C definitions run as linked eBPF from boot, leaving one native function; the resulting `bzImage` grows from 5.0 MB (`native`) to 6.5 MB (`aot`), and `vmlinux` grows from 153 MB to 177 MB.
 
-## How eBPFOS turns Linux into composable eBPF components
+After boot, `ebpfos publish` loads a newly built component beside the running code and binds it to a scope: the whole machine (`global`), a process or process tree (`pid`), a cgroup (`cgroup`), a kernel object (`object`), or selected requests inside one application. Calls inside a component remain direct BPF calls, and cross-component calls bind at publication time by symbol, BTF type, and type version. Detaching the publication with `ebpfos rollback` restores the earlier selection for new calls while applications stay up.
 
-eBPFOS splits the work into a build-time compilation pipeline and a runtime scoped publication mechanism. Figure 1 summarizes the end-to-end flow from unmodified Linux C source to concurrent scoped versions inside one running kernel.
+## Where the verifier actually stops
 
-![eBPFOS build-time compilation to eBPF components and run-time scoped version selection across one Linux kernel](imgs/ebpfos-overview.svg)
+Compiling unmodified kernel C to eBPF bytecode is the easy half; getting the in-kernel verifier to accept it is where the real boundary appears. eBPFOS tracks that boundary explicitly per function instead of hiding it. A function that passes the verifier under its load contracts enters the verified tier; one that does not is marked trusted, meaning verification was skipped and recorded as skipped in both the catalog and load logs.
 
-### 1. Compiling unmodified Linux C to eBPF components
-
-A kernel repository has tens of thousands of C functions written for GCC or Clang, not for the eBPF verifier. Hand-rewriting them would lock the project to a frozen fork. eBPFOS therefore compiles Linux 7.1.8 C source as written through a whole-program LTO pipeline. Each C function becomes an eBPF program, and the component compiler groups entry functions with their private helpers and storage into self-contained components keyed by BTF types.
-
-Hardware entry paths, inline assembly, and privileged instructions that have no direct eBPF equivalent are handled through **KOperations**: single machine instructions paired with an eBPF proof sequence that states their semantics. The verifier checks the proof sequence, and the JIT emits the corresponding native instruction in its place.
-
-### 2. Build-time verification, JIT linking, and explicit tiers
-
-Every compiled program goes through the in-kernel eBPF verifier and JIT compiler at build time, and the resulting native code is linked directly into the boot image. Because verification and code generation finish ahead of time, ordinary execution paths pay zero runtime interpreter or dispatch checks.
-
-Not every kernel function passes static verification today, and eBPFOS records that boundary explicitly instead of hiding it behind a single label. Every component entry carries one of three tiers:
-
-- **Verified**: the in-kernel verifier accepted the program under its load contracts.
-- **Trusted**: proof checking was skipped and recorded as skipped in the component catalog and load output.
-- **Native**: the original machine-code implementation remains in use.
-
-The table below shows build, verification, and live-replacement coverage across four Linux 7.1.8 configurations from the public [eBPFOS measurement records](https://github.com/eunomia-bpf/ebpfos/blob/main/docs/evaluation/paper-numbers.md).
-
-| Kernel configuration | C functions | Compiled to eBPF | Passed in-kernel verifier | Replaced and restored live |
+| Kernel configuration | C functions | Compiled to eBPF | Passed verifier | Replaced and restored live |
 |---|---:|---:|---:|---:|
 | `01-minimal` | 22,217 | 22,217 | 15,540 (69.9%) | 20,117 |
 | `02-network` | 26,867 | 26,867 | 18,794 (70.0%) | 24,327 |
 | `03-filesystems` | 30,738 | 30,738 | 20,539 (66.8%) | 28,132 (91.5%) |
 | `04-isolation` | 31,692 | 31,692 | 20,980 (66.2%) | 29,094 (91.8%) |
 
-In the largest configuration (`04-isolation`), 31,691 of 31,692 functions run as linked eBPF in the booted kernel, 20,980 pass the verifier, and 29,094 (91.8%) can be replaced and rolled back while the kernel is live.
+In `04-isolation`, the 29,094 live-replaceable definitions split cleanly into 19,094 verified functions and 10,000 trusted functions. Every one of them can be replaced and restored in a live transaction without a pre-existing hook.
 
-### 3. Scoped publication and rollback without rebooting
+The refusal histogram from the [04-isolation census](https://github.com/eunomia-bpf/ebpfos/blob/main/experiments/measure/rungs/04-isolation/2026-11-20/analysis.md) is more revealing than the headline percentage. Most engineers assume unbounded kernel loops are what break eBPF verification. In practice, loop bounds rejected only 17 definitions across all 31,692 functions. The failures pile up in three memory-tracking classes instead: pointer provenance lost across casts or nullable RCU pointers accounts for 3,684 refusals (`R1 invalid mem access 'rcu_ptr_or_null_'`), offset bounds on read-only memory account for 1,367, and tight memory-size bounds account for 1,358. Smaller buckets follow for sleepable versus non-sleepable context mismatches (342, such as calling `_copy_from_user`), genuine C recursion (208, such as `__nla_validate_parse`), stack spills (87), and reference ownership (75).
 
-Once the kernel is running, `ebpfos publish` loads a new version of a component alongside the existing one and attaches it to a selector rule. Calls inside a component remain direct BPF calls; calls across components bind at publication time by BTF type and version.
+That distribution explains why compiler lowering and verifier improvements matter far more than hand-annotating loops, and why we are currently porting the kernel integration to Linux 7.5 to sit on top of upstream's new dataflow fixpoint verifier rather than stacking workarounds onto 7.1.8.
 
-Supported scopes cover five granularities:
+## When scoped replacement pays back the cost
 
-- **Whole machine (`global`)**: every process uses the published version.
-- **Process or process tree (`pid`)**: one process or its descendants select the new code.
-- **Cgroup (`cgroup`)**: one container or service group adopts the change while sibling cgroups keep the original version.
-- **Kernel object (`object`)**: an object-aware component binds a version to a specific kernel object.
-- **Per request**: a single application can route selected requests through a specialized component version while serving ordinary traffic on the default path.
+Once any function can be swapped per scope, two very different kinds of changes become practical on a shared host. All measurements below come from 4-vCPU KVM guest runs linked from the [public records](https://github.com/eunomia-bpf/ebpfos/blob/main/docs/evaluation/paper-numbers.md).
 
-Detaching a publication with `ebpfos rollback` restores the previous selection immediately while applications continue serving requests.
+The first kind is a verified fast path scoped strictly to one network service while an unchanged nginx instance shares the same kernel under load. Because the component is scoped to the target service and verified at load time, the neighbor keeps its stock kernel path untouched.
 
-## Keeping concurrent kernel versions coherent
-
-Running two versions of a file system, network driver, or syscall side by side on one machine raises an obvious systems question: both versions still share the same kernel memory, inodes, sockets, and page tables. What prevents an operation that started under version A from jumping mid-flight into version B, or leaking uncoordinated private state across scopes?
-
-eBPFOS models scoped live replacement in a standalone Lean 4 development ([`formal/`](https://github.com/eunomia-bpf/ebpfos/tree/main/formal), 164 files, roughly 30,000 lines, 1,704 theorems and lemmas, zero `sorry`, and no external proof dependencies). In that model, a commit updates the controller bindings and selector rule in a single step while active and queued operations retain the configuration captured when they entered. From that mechanism, the Lean model proves four operational guarantees:
-
-1. **One configuration per logical operation**: once an operation enters, it completes under one consistent version instead of straddling an upgrade boundary.
-2. **Each scope behaves as its own system**: within a scope, calls observe a coherent set of component bindings.
-3. **Cross-scope interaction stays on declared shared data**: one scope only affects another through explicit shared kernel state, not accidental code coupling.
-4. **Clean rollback of selection**: detaching a publication restores the earlier binding for subsequent operations while in-flight work drains safely.
-
-The Lean proof establishes these guarantees for the formal model of the switch controller, selector, and shared TSO memory; its documentation explicitly lists the implementation assumptions that connect the running kernel to the model.
-
-## What becomes possible when any kernel function is replaceable
-
-All measurements below come from recorded 4-vCPU KVM guest runs linked from the [eBPFOS repository](https://github.com/eunomia-bpf/ebpfos#use-cases).
-
-### Verified per-service fast paths
-
-When a network server runs beside an unchanged nginx neighbor under load, publishing a verified kernel fast-path component strictly for that service's scope produces large throughput and tail-latency gains without touching the neighbor's kernel path:
-
-| Service (verified component, co-located with nginx) | Throughput vs. native Linux | Additional recorded metric |
+| Service (verified component, beside loaded nginx) | Throughput vs. native Linux | Notes from record |
 |---|---:|---|
-| BIND (DNS over TCP) | **14.0x** | Verified path scoped to BIND |
-| Unbound (DNS over TCP) | **11.6x** | 3x lower mean latency in single-guest example |
-| Apache (static HTTP) | **11.0x** | **13.45x** when running alone |
-| Memcached GET | **2.9x** | Verified path scoped to Memcached |
-| Redis GET | **2.5x** | p99 latency reduced from 2.6-2.9 ms to 0.58-0.85 ms |
+| BIND (DNS over TCP) | **14.0x** | Scoped to BIND only |
+| Unbound (DNS over TCP) | **11.6x** | 3x lower mean latency in single-guest run |
+| Apache (static HTTP) | **11.0x** | 13.45x when running alone |
+| Memcached GET | **2.9x** | Scoped to Memcached only |
+| Redis GET | **2.5x** | p99 dropped from 2.6-2.9 ms to 0.58-0.85 ms |
 
-Fine-grained selection works even inside one process. In a per-request HTTP experiment inside a single nginx instance, eBPFOS served 994,872 byte-checked responses while increasing throughput on selected requests by **296.6%**.
+Scoping also reaches inside a single process. In an nginx per-request experiment, selecting a specialized kernel path only for matching requests served 994,872 byte-checked responses and lifted throughput on selected requests by 296.6%.
 
-### Live subsystem upgrades, rolling fixes, and verified views
+The second kind is replacing internal kernel code where no upstream hook exists at all. Compiling an upstream `ext4` into 692 components replaced 800 entries and 36 operations tables of the running file system with zero errors, letting HTTP adopt the newer version (+1.3%) while PostgreSQL (-5.8%) and Redis (-3.4% to -4.0%) stay on the old one. Swapping in Linux v7.2-rc1's `virtio-net` (101 programs) over a running v7.1.8 driver improved HTTP throughput by 4.4% and trimmed p99 latency by 4.6%. Publishing 12 upstream fixes one after another under live PostgreSQL traffic completed 200,179 transactions with zero failures and an 87 ms median publication pause.
 
-Several capabilities depend on replacing arbitrary internal kernel functions rather than calling pre-existing hooks:
+Scoping is equally useful when a change helps one workload and hurts another. A PostgreSQL-only scheduler wakeup component moved throughput from 34,113.83 to 40,502.67 TPS, and a per-process `mmap_min_addr` component let the chosen process map page zero in 7 of 7 boots while its peer stayed blocked in 0 of 7. In a self-tuning experiment where a workload modified the BPF map ID allocator strictly inside its own scope, an LLVM build finished 40.9 s faster and a Linux kernel build finished 1.57 s faster, whereas an `npm test` run slowed down by 19.2 s. Scoped publication lets you keep the change where it wins and roll it back where it loses.
 
-- **Whole upstream file system swap**: An upstream-sourced `ext4` built as 692 components replaced 800 entries and 36 operations tables in the running `ext4` with zero errors. Because HTTP gained 1.3% while PostgreSQL lost 5.8% and Redis lost 3.4% to 4.0%, scoping lets each service choose its preferred `ext4` version on the same host.
-- **Whole upstream driver swap**: Loading `virtio-net` from Linux v7.2-rc1 (101 programs) over the running v7.1.8 driver improved HTTP throughput by 4.4% and reduced p99 latency by 4.6%.
-- **Continuous stream of upstream fixes**: Twelve upstream fixes were published sequentially under active PostgreSQL traffic across 200,179 transactions with zero failures and an **87 ms** median publication pause.
-- **Verified view for a container**: Restricting a container's view to verified paths verified 1,368 of 2,218 definitions along its execution paths. Inside the view, nginx reached 69.9% and PostgreSQL reached 93.3% of native throughput (compared with 7.3% for nginx on gVisor). Publishing a fixed `clone_mnt` inside the view made an upstream test pass 6/6 inside the container while remaining 1/6 outside.
-- **Per-process policy and scheduler tuning**: Scoping a `mmap_min_addr` change allowed page-zero mapping for the selected process in 7 of 7 boots and 0 of 7 for its peer. Scoping a PostgreSQL scheduler wakeup component raised throughput from 34,113.83 to 40,502.67 TPS.
-- **Self-tuning workload scope**: Giving an automated workload permission to modify the BPF map ID allocator inside its own scope cut an LLVM build by 40.9 s and a kernel build by 1.57 s, while slowing an `npm test` workload by 19.2 s, illustrating why per-scope rollout and fast rollback matter.
+Containers can also ask for a view restricted to verified code along their paths. In that experiment, 1,368 of 2,218 path definitions verified, nginx kept 69.9% and PostgreSQL kept 93.3% of native throughput (compared with 7.3% for nginx on gVisor), and publishing a fixed `clone_mnt` inside the view made an upstream test pass 6/6 inside the container while remaining 1/6 outside.
 
-## What it costs
+## The baseline bill
 
-Compiling an entire Linux kernel into linked eBPF components is not free, so it helps to look at the baseline overhead directly rather than only at specialized fast paths.
+You only know whether a mechanism is worth using once you see what it costs when you are not running a specialized fast path. Across ten alternating pairs of native Linux 7.1.8 and the linked-eBPF AOT image on 4-vCPU KVM guests, stock workloads paid between 1.4% and 14.2%:
 
-Over ten alternating native-vs-AOT pairs on 4-vCPU KVM guests, running the stock kernel as linked eBPF cost:
-
-| Workload | Linked eBPF (AOT) relative cost vs. native |
+| Workload | Linked eBPF (AOT) vs. native |
 |---|---:|
 | Redis GET | **1.014x** |
 | Kernel compilation | **1.030x** |
@@ -127,11 +77,31 @@ Over ten alternating native-vs-AOT pairs on 4-vCPU KVM guests, running the stock
 | Redis SET | **1.067x** |
 | nginx | **1.142x** |
 
-Switching overhead is similarly concrete. Under a high-frequency stress test of 4,000 live switches, the AOT kernel completed 656,769 operations compared to 816,749 on native; across 100 live `virtio-net` switches spaced two seconds apart, the median packet gap was 26.4 ms and the maximum gap was 51.9 ms. For an unspecialized workload that never needs live replacement, you pay a 1.4% to 14.2% baseline tax for the ability to replace almost any function on demand.
+Switching itself also has a measurable footprint. Under a stress run of 4,000 live switches, the AOT kernel completed 656,769 operations compared to 816,749 on native. Across 100 live `virtio-net` switches spaced two seconds apart, the median packet gap was 26.4 ms and the maximum gap was 51.9 ms; in the 12-patch PostgreSQL update stream, the median publication pause was 87 ms. If a machine runs one homogeneous workload and never needs per-service kernel changes, paying up to 14.2% on nginx makes no sense. The tradeoff only works when live replacement or per-tenant specialization is worth more than that baseline cost.
 
-## Try it in five minutes
+## Keeping two versions over shared memory from colliding
 
-You can boot a prebuilt eBPFOS image and test scoped publication and rollback on any x86-64 Linux host with Python 3.12+, LLVM 18, QEMU, and `/dev/kvm`, without compiling the kernel from source:
+Running two versions of `ext4` or a syscall side by side on one kernel raises an obvious hazard: both versions touch the same inodes, sockets, and page tables. If an operation entered under version A and jumped midway into version B, or if rollback freed old code while a callback still pointed to it, shared kernel state would corrupt quickly.
+
+eBPFOS ties version selection to operation boundaries. A commit updates the controller's bindings and selector rule in one step, while operations already in flight or queued retain the selection captured when they entered. Rollback detaches the publication for future entries and lets active operations drain on the old code before reclamation.
+
+To check that design independently of test runs, the repository includes a standalone Lean 4 model in [`formal/`](https://github.com/eunomia-bpf/ebpfos/tree/main/formal) (164 files, about 30,000 lines, 1,704 theorems and lemmas, zero `sorry`, and no external proof dependencies). Over the modeled switch controller, migrating logical threads, and shared TSO memory, the proofs establish four properties: each logical operation executes under one consistent configuration, each scope behaves as its own consistent system, scopes interact only through declared shared data, and detaching a publication restores the prior selection cleanly. Those theorems cover the model rather than the C and JIT binaries themselves; [`formal/mapping.md`](https://github.com/eunomia-bpf/ebpfos/blob/main/formal/mapping.md) lists the exact implementation assumptions that bridge the two.
+
+## Where this stops applying
+
+eBPFOS is a research prototype, and its limits are concrete.
+
+Roughly 30% to 34% of the kernel still runs in the trusted tier rather than passing the verifier. A container asking for a verified view benefits only along verified paths, so operators need to inspect actual load output and verifier logs instead of assuming every loaded component passed static checks.
+
+Scoped version selection shares kernel memory and objects across all processes on the host. Running different code versions per cgroup or process tree does not create a virtual machine or a hardware isolation boundary.
+
+Detaching a publication with `ebpfos rollback` restores code selection for subsequent calls, without rewinding file writes or other application state already committed. Old code remains in memory until in-flight operations and callbacks drain.
+
+The current prebuilt release targets x86-64 on a pinned Linux 7.1.8 kernel, and every component compiles against the BTF and catalog of a matching kernel build. Porting the kernel integration to Linux 7.5 is underway to reduce verifier refusals on unmodified C, while non-x86 architectures remain future work.
+
+## Try it and inspect the records
+
+On an x86-64 Linux machine with Python 3.12+, LLVM 18, QEMU, and `/dev/kvm`, you can boot the prebuilt release bundle and run the minimal cgroup example without compiling Linux from source:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
@@ -150,24 +120,6 @@ OUT=$(mktemp -d)
 ebpfos --bundle "$BUNDLE" vm --image aot --out "$OUT" --command 'python3 run.py'
 ```
 
-The `hello` example replaces `__x64_sys_getpgid` for a worker inside a fresh cgroup so `getpgid(0)` returns `63001`, then rolls the publication back. Across the run, the scoped worker observes `0 -> 63001 -> 0` while a peer process outside the cgroup observes `0` throughout on the exact same kernel.
+The `hello` example changes `__x64_sys_getpgid` for one worker inside a fresh cgroup so `getpgid(0)` returns `63001`, then rolls the publication back. The worker inside the cgroup sees `0 -> 63001 -> 0`, while a peer process outside the cgroup sees `0` throughout on the same kernel. Inside a running guest, the same lifecycle is `ebpfos publish` and `ebpfos rollback`, and `ebpfos mcp` exposes those commands as MCP tools.
 
-Inside a running eBPFOS guest, the day-to-day lifecycle is two commands:
-
-```sh
-ebpfos publish change.component --scope cgroup --cgroup /sys/fs/cgroup/demo
-ebpfos rollback PUBLICATION_ID
-```
-
-The same lifecycle (`fetch`, `component build`, `list`, `publish`, and `rollback`) is also exposed via `ebpfos mcp` for tool-driven automation workflows.
-
-## Honest limits and what comes next
-
-eBPFOS is an open-source research prototype, and knowing where its guarantees stop is just as important as knowing what it unlocks:
-
-- **Architecture and kernel base**: Current release bundles target x86-64 on Linux 7.1.8, and components must be built against the BTF and catalog of a matching kernel build. Work is underway to rebase the kernel integration onto Linux 7.5 to take advantage of its dataflow fixpoint verifier rewrite.
-- **Verified vs. trusted boundary**: Roughly 30% to 34% of functions in the full configuration still run in the trusted tier today because unmodified kernel C idioms (complex pointer arithmetic, custom loops, and lock patterns) still exceed what the 7.1.8 verifier can prove. Always check actual load logs rather than assuming every loaded component is verified.
-- **Shared state, not a virtual machine**: Scopes select code versions over shared kernel memory. Selecting a component is not an isolation boundary equivalent to a hypervisor or VM.
-- **Rollback semantics**: `ebpfos rollback` restores code selection for new calls. It does not rewind file writes or other application state already committed, and detached code remains in memory until in-flight operations complete.
-
-If you want to explore the code, boot the prebuilt release image, inspect the Lean proofs, or test a scoped component of your own, start at [github.com/eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos).
+All source code, prebuilt images, Lean proofs, and per-experiment records live at [github.com/eunomia-bpf/ebpfos](https://github.com/eunomia-bpf/ebpfos).
