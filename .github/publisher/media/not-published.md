@@ -1,10 +1,37 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-29
+Last checked: 2026-12-30
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
+
+2026-12-30: the `publish-posts` workflow (run 52643416306, head `db3fb4a07c0`, queue cleared by bot commit `eb9aff569ff`)
+published `docs/tutorials/29-sockops/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-72c96c0c6093>,
+`2026-12-30T00:11:25.106Z` = LA 2026-12-29 16:11 PST, story id `72c96c0c6093`, `publishStatus: public`), using the LA 12-29 normal slot.
+Prepared from `draft/media/2026-12-30/29-sockops/medium-upload.md` (263 lines, 15,218 bytes, sha256 `e36d247d…`) = the DEV
+artifact `draft/media/2026-11-29/29-sockops/devto.md` plus one duplicated H1 (`diff` = `2a3,4`); the source
+`docs/tutorials/29-sockops/README.md` (sha256 `44d71a27…`) is unchanged since that DEV copy, and the artifact's only content delta
+is DEV's `:21` rewrite of the relative `![merbridge](merbridge.png)` into `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`
+(200) - mechanically necessary on Medium too, so the URL stays absolute. Medium coverage is now 83 of 128 English sources; the
+checker lists 15 unmapped English tutorial paths, of which 10 are publish candidates (`33-funclatency` next, DEV copy
+already in the repository; then `35-user-ringbuf`, `37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`,
+`44-scx-simple`, `49-hid`, `bpftrace-tutorial`, `xpu/flamegraph`) and 5 are not (`18-further-reading` directory index,
+`38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages).
+The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same LA day and no other platform is executable.
+Body QA passed on the official feed (`lastBuildDate Wed, 30 Dec 2026 00:18:44 GMT`, ~7 min after publication): newest item,
+`pubDate` second-for-second with the API, 3 tags, 13 `pre` equal to the 13 artifact fences line-for-line (123 lines),
+8 `h4` = the source's 3 `##` + 5 `###`, 0 tables, 0 leftover fences, 9 content URLs identical to the artifact's 9 and all
+returning 200, 2,001 words, `&lt;bpf/bpf_helpers.h&gt;` intact, and the merbridge image re-hosted on `cdn-images-1.medium.com`.
+The public Medium HTML surface stayed gated the whole patrol window (profile 00:02Z, story page 00:11Z / 00:27Z / 00:46Z, each a
+258-character Cloudflare shell, Ray `a71d06469c707abb`) while the API and feed answered, so the rendered title, `h1`,
+`link[rel=canonical]`/`og:url`, image decode and the clap baseline carry to the radar's re-navigation in the same window;
+the signed-out `search/posts?q=` duplicate channel also stayed gated, so it is recorded as unanswered rather than clean.
+Real execution exception: the first dispatch (run 52642296866) failed before any API call with `Error: Post file not found`
+because stale-tree commit `9c60ae1aba2` (2026-12-28 19:21 -0800, message about ebpf-qa wording) had deleted 8,716 lines from
+`main`, including this folder, the queue, every December `draft/media/**` record, three skill files, the public contact email
+and three weekly report pages. The media workflow's files were restored forward in `db3fb4a07c0` (no revert, per the rule);
+the rest is filed as issue #239. Nothing was double-published: the failed run never reached the Medium API.
 
 2026-12-29: the `publish-posts` workflow (run 52414749659, head `da702cbac84`, queue cleared by bot commit `73581ae8ce0`)
 published `docs/tutorials/28-detach/README.md` to Medium (<https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e>,
@@ -134,8 +161,8 @@ is empty again because the workflow pops each entry after a successful publish; 
 the new copy after publication, while its per-article endpoint and public page served it, so the listing lag reproduced again.
 2026-11-29: the `publish-posts` workflow (run 46205657557) published `docs/tutorials/29-sockops/README.md` to DEV
 (<https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09>, `2026-11-29T00:17:40Z`, article id 5141742)
-from `draft/media/2026-11-29/29-sockops/devto.md`, so it is no longer a pending DEV source; Medium still has no copy of this source, and
-Medium stays unpublishable while `MEDIUM_API_KEY` is absent and `/me/stories` is signed out.
+from `draft/media/2026-11-29/29-sockops/devto.md`, so it is no longer a pending DEV source; Medium had no copy of this source until
+2026-12-30, when the `publish-posts` workflow published story `72c96c0c6093` from `draft/media/2026-12-30/29-sockops/medium-upload.md` (see the 2026-12-30 entry below).
 The artifact changes only the `merbridge.png` relative image link to `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`
 (200, `image/png`, the same asset the live page serves); the rest matches the English sync source, which unlike tutorials 4/8/11/13/14/15/17/19/22/24
 carries no fence or punctuation defect: 13 labelled fenced blocks (3 `c`, 5 `shell`, 3 `console`, 2 `sh`), 0 tables, 1 image,

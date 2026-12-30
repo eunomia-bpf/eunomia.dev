@@ -137,6 +137,11 @@ differences against the upload artifact, not body loss.
 A third: inside `content:encoded` a `<pre>` block's line breaks are `<br>` tags, with no newline characters at all, so
 convert `<br>` to newlines before normalising or every multi-line block collapses to one line and reads as a mismatch
 (observed on `29e6a9c6155e`, 2026-12-29, where a 32-line C block and two `bash` blocks falsely differed on the first pass).
+The strip-then-unescape treatment belongs to the feed side only. The upload artifact is plain Markdown, and
+running the same regex over it deletes real text: `#include <bpf/bpf_endian.h>` reads as `#include` and
+`<<< ipv4 op = 4, port 18583 -->` disappears, which reported two false block mismatches on `72c96c0c6093`
+(2026-12-30). Compare artifact lines verbatim — trim ends and drop a fence's first-line indent, nothing more —
+and normalize only the feed's `<pre>`: `<br>` to newlines, strip tags, then unescape.
 
 The public story page can be gated while the API and feed answer: the Cloudflare interstitial held every load of
 `medium.com/@yunwei356/…` and `/p/<id>` on 2026-12-26, 2026-12-28 and 2026-12-29 (2026-12-27 readable), and a plain fetch

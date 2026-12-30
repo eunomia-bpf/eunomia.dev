@@ -1,6 +1,6 @@
 # Media Publishing Notes
 
-Last checked: 2026-12-29
+Last checked: 2026-12-30
 
 This folder records cross-platform publishing state, public-page QA, and
 community feedback for eunomia.dev content.
@@ -46,6 +46,17 @@ yet the run has in fact been created (2026-12-28: run 52193059855 published the
 queued post, and the retry's run 52193128754 read `No posts in queue to publish` and
 published nothing). Confirm with `gh run list` before re-dispatching, so a loud
 failure never becomes a duplicate story.
+
+Stale-tree gotcha: an agent can commit from an old checkout and delete files it never
+opened. On 2026-12-30 the patrol found that `9c60ae1aba2` ("docs(ebpf-qa) … precedent
+wording") had removed 8,716 lines its message does not mention — every file in this
+folder, `draft/plan/publishing-queue.zh.md`, all December `draft/media/**` records, three
+skill files, the public contact email, and three weekly report pages — which made
+`publish-posts` fail with `Error: Post file not found` on an artifact that existed in the
+previous commit. Two checks catch it: `git log --name-status <last-good>..HEAD -- <your
+paths>` before publishing, and `check_media_ledger.py`, which exits 2 when a summary date
+lags the ledgers. Restore forward from the last good tree; do not revert. Tracked in
+issue #239.
 
 Browser concurrency limit: CDP 9222 exposes exactly one page target — `/json/list`
 returns one page however many tabs are opened — so tab names do not isolate agents,

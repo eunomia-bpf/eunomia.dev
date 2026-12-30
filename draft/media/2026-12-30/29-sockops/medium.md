@@ -47,9 +47,27 @@ cadence reaches at about `2026-12-30T00:0xZ`). Nothing is published from this re
   `publish-posts` with `platforms=medium`, `publish_count=1`, `draft_only=false`. If
   `gh workflow run` prints `Error: failed to parse: value expected`, check `gh run list`
   before re-dispatching — the run is usually already created.
-- QA state: not published yet. On publish, run the feed body QA and remember the
-  mechanics: compare `<pre>` blocks by stripping markup before unescaping entities, turn
-  `<br>` into newlines first (a feed `<pre>` has no newline characters), expect Medium to
-  trim blank lines at fence edges and the first line's indent, and expect the body to
-  carry seven headings as `h4`. Record the result here, in `platforms/medium.json`, and
-  in the queue section for that run's date.
+- QA state: **published and QA-passed, 2026-12-30**. `publish-posts` run `52643416306`
+  published it at `2026-12-30T00:11:25.106Z` (LA 2026-12-29 16:11 PST, the LA 12-29 normal
+  slot) as story `72c96c0c6093`
+  (<https://medium.com/@yunwei356/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-72c96c0c6093>),
+  `publishStatus: public`, tags `tutorial`/`ebpf`/`linux`, API `canonicalUrl` empty; the
+  queue was cleared by bot commit `eb9aff569ff`. The earlier dispatch, run `52642296866`,
+  failed before any API call with `Error: Post file not found` because stale-tree commit
+  `9c60ae1aba2` had deleted this artifact from `main`; the media files were restored
+  forward in `db3fb4a07c0`, so exactly one story exists (issue #239 records the rest).
+  Feed body QA passed at `lastBuildDate Wed, 30 Dec 2026 00:18:44 GMT`, ~7 min after
+  publication: newest item, `pubDate` second-for-second with the API, 3 tags, 13 `<pre>`
+  equal to the 13 fences line-for-line (123 lines), 8 `<h4>` = the source's 3 `##` + 5
+  `###` in order and text, 0 H1 in `<content:encoded>`, 0 tables, 0 leftover fences, 9
+  content links identical to the artifact's 9 and all returning 200, 2,001 words,
+  `&lt;bpf/bpf_helpers.h&gt;` intact. The merbridge image is re-hosted as
+  `cdn-images-1.medium.com/max/1024/0*dB_dPRz0gviLPyU7.png`; whether it decodes is a
+  visible-page check, which the radar carries — the public Medium HTML surface stayed
+  behind the Cloudflare interstitial for every load of the patrol window (00:02Z profile,
+  00:11Z/00:27Z/00:46Z story, Ray `a71d06469c707abb`) while the API and feed answered
+  normally. Two mechanics confirmed again: the feed's `<pre>` needs `<br>`→newline and
+  strip-then-unescape, and that strip must NOT be run on the plain Markdown artifact side
+  (it eats `#include <bpf/bpf_endian.h>` and `<<< ipv4 op = 4, port 18583 -->`). Ledger
+  written to `published.md`, `not-published.md`, `platforms/medium.json` and the
+  2026-12-30 queue section.
