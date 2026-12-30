@@ -1,8 +1,8 @@
 __turbopack_load_page_chunks__("/zh/search", [
   "static/chunks/0nzx6gx8veplq.js",
-  "static/chunks/0_ank-e3.hh24.js",
+  "static/chunks/07av6dh0~jpvl.js",
   "static/chunks/0zquj2nnvy_i4.js",
   "static/chunks/0sr-f5pi-o22l.js",
   "static/chunks/0qri2c6h3sfrn.js",
-  "static/chunks/turbopack-01jubu-0oti_9.js"
+  "static/chunks/turbopack-0pl5kt__4ls7a.js"
 ])
