@@ -5,9 +5,18 @@
   <link>https://eunomia.dev/blog/</link>
   <description>Latest writing from eunomia.dev on eBPF, bpftime, AI tracing, and systems research.</description>
   <language>en-US</language>
-  <lastBuildDate>Fri, 06 Nov 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://eunomia.dev/feed.xml" rel="self" type="application/rss+xml" />
   <item>
+  <title>eBPFOS: Turning All of Linux into Dynamically Composable eBPF Components</title>
+  <link>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
+  <guid>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
+  <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+  <description>Every container, database, web server, and background job on a Linux host shares a single kernel image.</description>
+  <author>i@littlefisher.me (littlefisher)</author>
+  <category>eBPF</category>
+</item>
+<item>
   <title>AI Now Writes Lean Proofs Faster Than Lean Can Check Them</title>
   <link>https://eunomia.dev/blog/2026/11/06/ai-lean-proof-checking-cost/</link>
   <guid>https://eunomia.dev/blog/2026/11/06/ai-lean-proof-checking-cost/</guid>
@@ -295,16 +304,6 @@
   <description>Modern computing increasingly relies on specialized accelerators – notably GPUs, DPUs, and APUs – to handle diverse workloads.</description>
   <author>yt.xyxx@gmail.com (officeyutong)</author>
   <category>eBPF</category>
-</item>
-<item>
-  <title>OS-Level Challenges in LLM Inference and Optimizations</title>
-  <link>https://eunomia.dev/blog/2025/02/18/os-level-challenges-in-llm-inference-and-optimizations/</link>
-  <guid>https://eunomia.dev/blog/2025/02/18/os-level-challenges-in-llm-inference-and-optimizations/</guid>
-  <pubDate>Tue, 18 Feb 2025 00:00:00 GMT</pubDate>
-  <description>Large Language Model (LLM) inference pushes computing systems to their limits, not only in raw compute but also in how the operating system (OS) manages resources.</description>
-  <author>yusen356@gmail.com (weekendfish)</author>
-  <author>1067852565@qq.com (云微)</author>
-  <category>AI agent observability</category>
 </item>
 </channel>
 </rss>

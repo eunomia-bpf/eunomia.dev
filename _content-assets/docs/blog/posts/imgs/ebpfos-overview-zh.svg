@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">eBPFOS：把整个 Linux 内核编译为可动态组合的 eBPF 组件</text>
+
+  <text x="24" y="72" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">构建期（BUILD TIME）</text>
+  <g font-size="12.5" fill="#52514e">
+    <rect x="24" y="84" width="200" height="86" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="40" y="110" font-size="14" font-weight="bold" fill="#0b0b0b">Linux 7.1.8 C 源码</text>
+    <text x="40" y="132">31,692 个函数，</text>
+    <text x="40" y="150">保持原样直接编译</text>
+
+    <rect x="262" y="84" width="200" height="86" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="278" y="110" font-size="14" font-weight="bold" fill="#0b0b0b">组件编译器</text>
+    <text x="278" y="132">每个函数一个 eBPF 程序，</text>
+    <text x="278" y="150">与私有状态打包为组件</text>
+
+    <rect x="500" y="84" width="200" height="86" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+    <text x="516" y="110" font-size="14" font-weight="bold" fill="#0b0b0b">内核验证器 + JIT</text>
+    <text x="516" y="132">66% 至 70% 通过验证，</text>
+    <text x="516" y="150">其余显式标为可信层</text>
+
+    <rect x="738" y="84" width="198" height="86" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="754" y="110" font-size="14" font-weight="bold" fill="#0b0b0b">可启动内核镜像</text>
+    <text x="754" y="132">除极个别入口外，</text>
+    <text x="754" y="150">全量函数作为 eBPF 运行</text>
+  </g>
+  <g stroke="#52514e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="226" y1="127" x2="258" y2="127"/>
+    <line x1="464" y1="127" x2="496" y2="127"/>
+    <line x1="702" y1="127" x2="734" y2="127"/>
+    <line x1="837" y1="172" x2="837" y2="238"/>
+    <line x1="600" y1="172" x2="600" y2="238"/>
+  </g>
+  <text x="846" y="210" font-size="12" fill="#52514e">启动</text>
+  <text x="610" y="204" font-size="12" fill="#52514e">任意组件的新版本，</text>
+  <text x="610" y="220" font-size="12" fill="#52514e">运行中直接热发布</text>
+
+  <text x="24" y="226" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">运行期（RUN TIME）</text>
+  <rect x="24" y="242" width="912" height="256" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="44" y="270" font-size="14.5" font-weight="bold" fill="#0b0b0b">单个运行中的内核：多版本并存，按作用域各自选择</text>
+  <g font-size="12.5" fill="#52514e">
+    <rect x="44" y="286" width="200" height="112" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="60" y="311" font-size="13.5" font-weight="bold" fill="#0b0b0b">整机默认</text>
+    <text x="60" y="333">其余所有进程保持</text>
+    <text x="60" y="351">原有 ext4 与原有</text>
+    <text x="60" y="369">内存和 ID 分配器</text>
+
+    <rect x="266" y="286" width="200" height="112" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="282" y="311" font-size="13.5" font-weight="bold" fill="#0b0b0b">cgroup：Web 服务</text>
+    <text x="282" y="333">上游新版 ext4 与</text>
+    <text x="282" y="351">经验证的 HTTP 快速路径</text>
+    <text x="282" y="380" font-size="13.5" font-weight="bold" fill="#2a78d6">Apache 原生 11.0×</text>
+
+    <rect x="488" y="286" width="200" height="112" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="504" y="311" font-size="13.5" font-weight="bold" fill="#0b0b0b">进程树：自动化负载</text>
+    <text x="504" y="333">在自身作用域替换</text>
+    <text x="504" y="351">BPF map ID 分配器</text>
+    <text x="504" y="380" font-size="13.5" font-weight="bold" fill="#2a78d6">LLVM 构建 −40.9 s</text>
+
+    <rect x="710" y="286" width="206" height="112" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="726" y="311" font-size="13.5" font-weight="bold" fill="#0b0b0b">容器</text>
+    <text x="726" y="333">只运行已验证代码</text>
+    <text x="726" y="351">组成的内核视图</text>
+    <text x="726" y="380" font-size="13.5" font-weight="bold" fill="#2a78d6">clone_mnt 修复：视图内 6/6</text>
+  </g>
+  <g font-size="12.5" fill="#0b0b0b">
+    <text x="44" y="428"><tspan font-weight="bold">91.8%</tspan> 的函数无需预设钩子即可在线替换并回滚</text>
+    <text x="44" y="450">发布中位停顿 <tspan font-weight="bold">87 ms</tspan>；卸载发布即可在服务不停机时恢复旧版本选择</text>
+    <text x="44" y="472"><tspan font-weight="bold">作用域：</tspan>整机、进程树、cgroup、单个对象；<tspan font-weight="bold">四项核心保证</tspan>在 Lean 4 模型中完成证明</text>
+  </g>
+</svg>
