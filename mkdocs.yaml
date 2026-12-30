@@ -953,7 +953,7 @@ extra:
         - key: support
           label: Enterprise support
           label_zh: 企业支持
-          href: mailto:yusheng@eunomia.dev
+          href: mailto:team@eunomia.dev
       title:
         en: bpftime
         zh: bpftime
@@ -974,7 +974,7 @@ extra:
         - key: contact
           label: Contact us
           label_zh: 邮件联系
-          href: mailto:yusheng@eunomia.dev
+          href: mailto:team@eunomia.dev
         - key: bpftime-github
           label: GitHub
           label_zh: GitHub
@@ -1008,7 +1008,7 @@ extra:
         - key: pilot
           label: Discuss a pilot
           label_zh: 讨论 pilot
-          href: mailto:yusheng@eunomia.dev
+          href: mailto:team@eunomia.dev
           variant: primary
         - key: agentsight-docs
           label: Docs
@@ -1057,7 +1057,7 @@ extra:
         - key: contact
           label: Discuss a need
           label_zh: 讨论需求
-          href: mailto:yusheng@eunomia.dev
+          href: mailto:team@eunomia.dev
           variant: primary
       title:
         en: Services / Enterprise Support
@@ -1158,7 +1158,7 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/eunomia-bpf
     - icon: fontawesome/solid/paper-plane
-      link: mailto:yunwei356@gmail.com
+      link: mailto:team@eunomia.dev
   generator: false
   analytics: 
     provider: google
