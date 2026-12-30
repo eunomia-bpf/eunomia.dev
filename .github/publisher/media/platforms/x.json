@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-11-16",
+  "last_checked": "2026-12-29",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -145,5 +145,98 @@
     "No full X archive export was done.",
     "Paginate advanced search before treating X history as complete.",
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
+  ],
+  "browser_observations": [
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Both tracked posts flat against 2026-12-28 at their canonical ledger URLs, no login wall: lean-proofs 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2,067 views (byte-identical, so the whole window moved nothing, and the thread is still the same two replies with nothing to answer), GPU-server 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1,106 views, byte-identical for the fifth run. Guest jar __cuid, g_state, gt, guest_id, guest_id_ads, guest_id_marketing, personalization_id - no auth_token and no ct0, so signed out and nothing can be authored. Not read again: profile counters, bookmark detail, and the akeep project post, so those stay scoped nulls, not zeros."
+    },
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Guest reads at both canonical ledger URLs, no login wall on either. Lean-proofs 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2067 views - views +2 vs 2026-12-27, every interaction counter flat, same two replies, nothing to answer. GPU-server 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1106 views, byte-identical for the fourth consecutive run. Session: /home redirects to https://x.com/ with the signup wall and the jar is __cuid, g_state, gt, guest_id, guest_id_ads, guest_id_marketing, personalization_id - no auth_token and no ct0, so the account is signed out, unchanged since 2026-12-27. A 'logged in, 2,004 posts, composer readable' reading circulated in this window from another agent driving the same single shared CDP page target; it does not describe this browser and is recorded as a conflict, not a change. Profile counters and the akeep project post were not read."
+    },
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Guest read at both canonical ledger URLs. Lean-proofs post 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2065 views - views +1 vs 2026-12-26 and every interaction counter flat, same two replies, nothing to answer. GPU-server post 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1106 views, byte-identical to 2026-12-25 and 2026-12-26, repost field absent at zero as before. /home keeps its URL but the cookie jar is guest-only (guest_id, gt; no auth_token/ct0), so nothing can be authored. Profile counters and the akeep project post were not read this run."
+    },
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Lean-proofs post 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2064 views — views +1 vs 12-25, every interaction counter flat, same two replies, nothing to answer. GPU-server post read at its canonical ledger URL 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1106 views, byte-identical to 12-25. Method note: the 2026-12-25 checkpoint prose carried the mistyped id 2122011756636635955, which answers a real 404 (\"Post Not Found\") while the lean post loads in the same session — re-reading the ledger URL reversed the finding, so the machine ledger stays the source of truth for X ids and a 404 is only real after a byte-exact URL check. The profile timeline still shows newer original posts (2132xx-2135xx range, e.g. a bpftime-in-Rust note at 2203 views) beyond the ledger's enumeration; the standing full-X-history gap is unchanged."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_guest_read",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Visible browser, guest-only (cookies `guest_id*`, no `auth_token`/`ct0`). The Lean-proofs post reads `\"2 replies, 4 reposts, 20 likes, 8 bookmarks, 2063 views\"` at `00:19Z`: **views +1 vs 2026-12-24 (2062) and every interaction counter flat**, the third consecutive day with no new interaction. The thread is unchanged and closed for us — `@difficultyang` (\"You could also just make your agents not write extremely expensive to check proofs lol\") and `@sk_196883` (\"怎么大家都在写证明\") are observations, not questions, so no reply is due. The GPU post `2122011756633665955` reads `1 reply, 32 likes, 9 bookmarks, 1106 views`, byte-identical to 2026-12-24, with the repost field absent at zero (known guest-DOM limit, never recorded as 0). Not inspected: profile-level counters and the `akeep` project post."
+    },
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "views_and_likes_up",
+      "notes": "Guest read, counters from aria-label at `00:12Z`. Lean-proofs post `2122736534206181608` = \"2 replies, 4 reposts, 20 likes, 8 bookmarks, 2062 views\": views +1 vs the 2,061 recorded on 2026-12-22 and every interaction counter flat; the same two reply threads, nothing new to answer. GPU post `2122011756633665955` = `1 reply, 32 likes, 9 bookmarks, 1106 views`: likes +1 and views +1, still one reply; the repost field is absent from the guest DOM at zero, which is a rendering limit rather than a zero. `/home` lands on the signed-out guest page (`guest_id`, `personalization_id`, `gt`; no `auth_token`/`ct0`), so X stays signed out and nothing could be authored. Profile counters at `x.com/yunwei37` and the `akeep` project post were NOT read this run, so no null in this note is global."
+    },
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "views_up",
+      "notes": "The Lean-proof post reads `2 replies, 4 reposts, 20 likes, 8 bookmarks, 2061 views` at 00:24:19Z - only views moved (2060 -> 2061), every interaction counter byte-identical to the 2026-12-21 reading. The thread is still the same two reply chains, both already answered, so no reply is due."
+    },
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122011756633665955",
+      "status": "unchanged",
+      "notes": "The GPU-server post reads `1 reply, 31 likes, 9 bookmarks, 1105 views` at 00:24:22Z - byte-identical to 2026-12-21."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "The Lean-proof post reads `2 replies, 4 reposts, 20 likes, 8 bookmarks, 2060 views` - byte-identical to the 2026-12-20 reading, so the whole window is flat - and the thread is still the same two replies (`@difficultyang` on the proof-quality question, `@sk_196883` on the benchmark caveat), both already answered. No reply due."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122011756633665955",
+      "status": "views_and_likes_up",
+      "notes": "Closes the gap the 2026-12-20 run left uncovered (its fetch of this post timed out). Guest `aria-label`: `1 reply, 31 likes, 9 bookmarks, 1105 views`. Against the most recent reading (2026-12-18: 1,104 views / 31 likes / 9 bookmarks / 1 reply) the window is +1 view and otherwise flat; against the 2026-12-03 ledger baseline (1,047 / 30 / 9 / 1) it is +58 views and +1 like. The lone reply is still `@sunilmehta_si`'s 2026-11-16 restatement of the post's own conclusion, which the ledger has recorded as no-answer-due since the 2026-11-16 reading. No answer due."
+    },
+    {
+      "checked_at": "2026-12-20",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged_except_views",
+      "notes": "Guest `aria-label` on the Lean-proof post: \"2 replies, 4 reposts, 20 likes, 8 bookmarks, 2060 views\", i.e. views +4 and everything else flat. This reading settles the 2026-12-19 ambiguity: the Nitter mirror `nitter.tiekoetter.com` had rendered `2 3 20 2,060`, whose second field suggested reposts had fallen 4 to 3, but the mirror's counters are unlabeled and cached, and the visible browser is authoritative - reposts are 4 and bookmarks 8, unchanged. Lesson kept: a mirror number is never a ledger delta. The GPU post `2122011756633665955` and the profile counters were not re-read this run. Thread unchanged (``@difficultyang``, own reply, ``@sk_196883``); nothing to answer."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37",
+      "status": "blocked",
+      "notes": "First structured X observation record; prior patrol runs left guest counters in community-feedback.md only and this file had no browser_observations key. Guest (signed-out, counters read from aria-label): lean-proofs post 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2,042 views (views +5 vs 2,037 on 2026-12-17; everything else flat); GPU post 2122011756633665955 = 1 reply / 31 likes / 9 bookmarks / 1,104 views, flat. Profile x.com/yunwei37 = 1,898 posts / 2,612 following / 1,974 followers, i.e. +1 / +1 / -1 vs the 2026-12-17 checkpoint (1,897 / 2,611 / 1,975). These are guest-view counters, not the logged-in observed_note above (a 2025 1,591-post read), so that field is left untouched. New profile item is first-party (a 云微 reply endorsing @ewind_dev's Smalltalk post citing github.com/eunomia-bpf/ebpfos) and needs no action. X stays signed out (no auth_token/ct0); no post can be authored. web_search was down this run, so third-party X echo discovery was not covered."
+    },
+    {
+      "checked_at": "2026-12-19",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "blocked",
+      "notes": "Guest read, counters from aria-label, five identical polls 00:57Z-01:22Z (the page is stable, not a sampling artifact): lean-proofs post 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2,056 views, i.e. views +14 vs the 2,042 recorded on 2026-12-18 and every interaction counter flat. The GPU post 2122011756633665955 and the profile counters at x.com/yunwei37 were NOT read this run, so 2026-12-18's figures stand for those. No login: no auth_token/ct0, so nothing can be authored."
+    }
   ]
 }

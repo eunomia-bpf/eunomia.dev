@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-13",
+  "last_checked": "2026-12-29",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,198 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-800b4b1882f0",
+      "status": "confirmed",
+      "date": "2026-12-28",
+      "title": "eBPF Practical Tutorial: Hiding Process or File Information",
+      "url": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/24-hide/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_official_rss_body_diff",
+      "notes": "Published 2026-12-28T00:11:54.745Z (LA 2026-12-27 16:11 PST, +08 12-28 08:11) by `publish-posts` run 52193059855 from head cf48c6cc745 with `platforms=medium`, `publish_count=1`, `draft_only=false`; story `800b4b1882f0`, `publishStatus: public`, API `canonicalUrl` empty i.e. self-referential; the queue was cleared by bot commit dc6252b6d18. Upload artifact `draft/media/2026-12-28/24-hide/medium-upload.md` (431 lines, 21,680 bytes) = DEV artifact `draft/media/2026-11-27/24-hide/devto.md` plus one duplicated H1, so the two English copies carry the same body and the same two repairs of the synced English source (`:368` orphan duplicate sentence, `:384` broken `https: [//github.com/...` URL). Duplicate check before publishing: 0 matches for this source or title anywhere in this ledger, empty `git log -S 24-hide` for this file, the readable snapshot carried only the Chinese Zhihu and Juejin copies plus DEV `2f6n`, and the account feed had no such title."
+    },
+    {
+      "id": "medium-45aafc85f19f",
+      "status": "confirmed",
+      "date": "2026-12-27",
+      "title": "eBPF Tutorial by Example: Using eBPF Programs on Android",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/22-android/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Tenth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp 12-26, 22-android now). `publish-posts` run 52029623275 (platforms=medium, publish_count=1, draft_only=false, head 448c487a58a) returned `publishStatus: public` with `publishedAt 1798330240150` = 2026-12-27T00:10:40.150Z = LA 2026-12-26 16:10 PST, which spent the LA 2026-12-26 normal slot; the queue was emptied by bot commit 6ebf2e13124. The upload `draft/media/2026-12-27/22-android/medium-upload.md` (155 lines, 12,716 bytes, sha256 caa0cc25d1f2b6055f3e8f55247db80ec538f90c22e5fff4e70acaa427ac0373) is the DEV artifact `draft/media/2026-11-26/22-android/devto.md` plus the duplicated H1 (diff = 2a3,4), so against the English source the only content change is DEV's repair of `README.md:44`, where two list rows are fused as `... /data/eadb/deb.tar.gz`+ `rm -r /data/local/tmp/assets` (`README.zh.md:42-43` keeps them separate); on the public page `rm -r /data/local/tmp/assets` is its own bullet. Five duplicate checks were clean before publishing: `medium.json` had zero `android` matches in its 20 `published` rows and 76 `confirmed_source_urls`, `git log -S 22-android -- platforms/medium.json` is empty, `published.md` carried only the Chinese Zhihu `p/633818828` and Juejin `7692860578532933642` copies plus the DEV `cj2` copy, the account feed's 10 items (back to 2026-12-14) had no such title, and Medium's signed-out `search/posts?q=\"Using eBPF Programs on Android\"` returned 0 story results. Evidence the absence was a gap, not a rejected source: the DEV copy of this source (`cj2`, article 5120170) has been public since 2026-11-26. QA after publishing: the official feed (`lastBuildDate Sun, 27 Dec 2026 00:12:47 GMT`) carried it as newest with `pubDate Sun, 27 Dec 2026 00:10:40 GMT` equal to the API `publishedAt` to the second, tags `ebpf`/`tutorial`/`linux`, 4 `<pre>` byte-equal to the artifact's 4 fences, 10 `<h4>` for the source's 7 `##` + 1 `###` + 2 `####`, 0 tables, 0 residual fences, only the `medium.com/_/stat` pixel, 1,449 words and 15 deduplicated external links, all HTTP 200. `not-published.md` line 133 claimed this source's \"Medium copy was confirmed earlier\"; none of the four record channels supports that, corrected here the way tutorials 13, 14, 19 and 20 were corrected on 12-20/12-21/12-24/12-25."
+    },
+    {
+      "id": "medium-4fcffcea43a9",
+      "status": "confirmed",
+      "date": "2026-12-26",
+      "title": "eBPF Tutorial by Example 21: Programmable Packet Processing with XDP",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/21-xdp/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Ninth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp now). `publish-posts` run 51869672318 (platforms=medium, publish_count=1, draft_only=false, head a0655af00cd) returned `publishStatus: public` with `publishedAt 1798244256718` = 2026-12-26T00:17:36.718Z = LA 2026-12-25 16:17 PST, which spent the LA 2026-12-25 normal slot; the queue was emptied by bot commit f849f63c332. The upload `draft/media/2026-12-26/21-xdp/medium-upload.md` (167 lines, 11,107 bytes, sha256 df23dfca4833b71a230b08a08cf92b4dc8901d93b4928c530a83469ed430ed87) is the source plus the duplicated H1 (diff = 2a3,4), and the source is byte-identical to upstream `bpf-developer-tutorial/src/21-xdp/README.md` (sha256 7324438eb21fdbfebc356251fdeabdaf99955857760672f69087f8f94d0eabee). The existing DEV copy 47f7 (article 2021029, public since 2024-09-30T20:51:06Z) differs from the H1-stripped source in exactly two places: it keeps its own H1 (2024 API path) and omits the source's `> The complete source code: <…/src/21-xdp>` blockquote, which this Medium copy carries. Pre-publish duplicate checks were clean on four channels: no 21-xdp/47f7 hit in this file, `git log -S 21-xdp` empty, `published.md` holds only the Zhihu/Juejin Chinese copies, and the account RSS listed no XDP title. Post-publish QA on two channels: (1) official RSS (feed at 00:23:44Z, story newest) — exact title, `pubDate Sat, 26 Dec 2026 00:17:36 GMT` matching the API to the second, 3 tags, 6 `<pre>` byte-equal to the artifact's 6 fences after `<br>`→newline plus whitespace collapse, 13 `<h4>` for the source's 7 `##` + 6 `###`, 0 tables, 0 residual `` ``` ``, the only `<img>` is the `/_/stat` pixel, 1,418 words, all 12 unique links 200. (2) visible public story page — `document.title` `eBPF Tutorial by Example 21: Programmable Packet Processing with XDP | by yunwei37 | Dec, 2026 | Medium`, exact h1, 13 body h3, 6 `pre`, 0 tables, 0 content images, and both `link[rel=canonical]` and `og:url` self-referential, confirming the API's empty `canonicalUrl`."
+    },
+    {
+      "id": "medium-16af5b79674d",
+      "status": "confirmed",
+      "date": "2026-12-25",
+      "title": "eBPF Tutorial by Example 20: tc Traffic Control",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/20-tc/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Eighth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc now). `publish-posts` run 51691708816 (platforms=medium, publish_count=1, draft_only=false, head 33786e99a11) returned `publishStatus: public` with `publishedAt 1798157423481` = 2026-12-25T00:10:23.481Z = LA 2026-12-24 16:10 PST, which spent the LA 2026-12-24 normal slot; the queue was emptied by bot commit d32cf2c3fbb. The upload `draft/media/2026-12-25/20-tc/medium-upload.md` (114 lines, 6,289 bytes, sha256 03592f17e3f8db5171859a77dd828a31cdc29de31c5068b4f89122f5d488a9d2) is the source plus the duplicated H1 (diff = 3a4,5), and the source is byte-identical to `draft/media/2026-11-25/20-tc/devto.md` (sha256 89412b38… both), so the Medium and DEV bodies are necessarily the same text. Gap evidence: `check_media_ledger.py --show-missing --platform medium` listed it first among publishable tutorials; the DEV copy 224e (article 5112060) has been public since 2026-11-25T00:24:40Z; this file had zero occurrences of 20-tc or traffic control in any form and `git log -S 20-tc` on this file is empty, so the `not-published.md` claim that its Medium copy was confirmed in 2023 was unsupported and is corrected (the same defect class as tutorials 13, 14 and 19). Public body QA against the official feed: exact title, `pubDate Fri, 25 Dec 2026 00:10:23 GMT` second-for-second with the API timestamp, tags tutorial/ebpf/linux, 6 `<pre>` byte-identical to the artifact's 6 fences after `<br>` folding (the 4 backticks inside the docker `console` block are the source's own), 5 `<h4>` for the source's 5 `##`, 0 tables, 0 residual fences, only the `medium.com/_/stat` pixel image, 840 words, 7 deduplicated external links all reachable (`https://eunomia.dev/tutorials/20-tc` is 308 to the trailing slash, then 200). The feed took ~10 minutes to carry the story (lastBuildDate 00:04:31Z at publish+10m, 00:20:21Z when it appeared)."
+    },
+    {
+      "id": "medium-7010592f5b40",
+      "status": "confirmed",
+      "date": "2026-12-24",
+      "title": "eBPF Tutorial by Example 19: Security Detection and Defense using LSM",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/19-lsm-connect/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_api_response_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Sixth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect now). `publish-posts` run 51470893082 (platforms=medium, publish_count=1, draft_only=false, head 205acf516f8) returned `publishStatus: public` with `publishedAt 1798071220527` = 2026-12-24T00:13:40.527Z = LA 2026-12-23 16:13 PST, which spent the LA 2026-12-23 normal slot; the queue was emptied by bot commit 944b0efccc3. The upload `draft/media/2026-12-24/19-lsm-connect/medium-upload.md` (174 lines, 8,147 bytes, sha256 7ebd7b7a47d7540a8da29b221a76c43c7677779397da8d666ec340ee87512b72) is the DEV artifact `draft/media/2026-11-24/19-lsm-connect/devto.md` plus the duplicated H1 (`diff` = `2a3,4`), so it carries DEV `321l`'s one real repair of `README.md:154` (the trace line ended `16843009\".` with an inline fence, which closed the `console` block early and pushed both `wget-7061` rows into prose; `README.zh.md:153-156` is clean) and the two platform copies now say the same thing. Against the source the diff is only that repair plus the H1: the English source has no fused sentences here (`[a-z][.!?][A-Z]` = 0), no images, no tables, no Mermaid and no relative links. Duplicate checks before publishing were clean: `medium.json` had no row or mapping (the string `lsm` appeared nowhere in it) and `published.md` held only the Chinese Zhihu `p/638849210`, Chinese Juejin `7694131662616428571` and DEV `321l` rows, while the account listing showed DEV `5104605` public since 2026-11-24 - already-on-DEV-not-on-Medium is the gap this sequence closes."
+    },
+    {
+      "id": "medium-11f3ad3dbda6",
+      "status": "confirmed",
+      "date": "2026-12-23",
+      "title": "eBPF Tutorial by Example 17: Count Random/Sequential Disk I/O",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-17-count-random-sequential-disk-i-o-11f3ad3dbda6",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/17-biopattern/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "publish_posts_workflow_run_51205479517_plus_official_rss_body_diff_plus_visible_public_page",
+      "notes": "Backward reconciliation by the 2026-12-24 patrol: the 2026-12-23 run published this story through `publish-posts` (run 51205479517, head e2bb99f52e3, queue cleared by bot commit 443e635a902) but wrote no ledger row, no `confirmed_source_urls` mapping, no queue entry, no `published.md` row and no social-radar checkpoint, so the source still showed as a Medium gap on 2026-12-24 (`check_media_ledger.py` listed `docs/tutorials/17-biopattern/README.md` first among the missing tutorials). Verified from three independent channels: official feed `medium.com/feed/@yunwei356` carries the exact title with `pubDate Wed, 23 Dec 2026 00:11:42 GMT` (second-for-second against the bot commit), categories `linux`/`ebpf`/`tutorial`, 0 tables, 0 residual fences, the only `<img>` the `medium.com/_/stat` pixel, and 11 `<pre>` blocks that are byte-identical to the 11 fences of `draft/media/2026-12-23/17-biopattern/medium-upload.md` after `<br>` to newline plus whitespace collapsing; 5 `<h4>` = the source's 4 `##` + 1 `###`; 5 distinct outbound links all reachable (the trailing-slash-less `https://eunomia.dev/tutorials/17-biopattern` answers 308 and 200 on follow). The artifact is the source plus the duplicated H1 and the eight English-sync-source repairs DEV `11e7` had already made (`:145` semicolon, `:206` duplicated sentence, `:202-204` sub-bullet nesting, seven inline-code spans closing after the parenthesis), so Medium and DEV now carry the same body. `canonicalUrl` is empty in the API response, i.e. self-referential."
+    },
+    {
+      "id": "medium-ff9bdd9268f3",
+      "status": "confirmed",
+      "date": "2026-12-22",
+      "title": "eBPF Tutorial by Example 16: Monitoring Memory Leaks",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-16-monitoring-memory-leaks-ff9bdd9268f3",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/16-memleak/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "medium_api_publish_then_visible_browser_dom_plus_official_rss_block_compare",
+      "notes": "Published by the `publish-posts` workflow (run 50932480778, PUBLISH_PLATFORMS=medium, publish_count=1, draft_only=false) at 2026-12-22T00:11:29.867Z (LA 2026-12-21 16:11 PST, which used the LA 12-21 normal slot) from `draft/media/2026-12-22/16-memleak/medium-upload.md`; API `publishStatus: public`, tags ebpf/linux/tutorial, `canonicalUrl` empty so the page self-canonicalizes (confirmed by `link[rel=canonical]` and `og:url` both = the story URL). Fifth item of the Medium tutorial gap: `check_media_ledger.py --show-missing --platform medium` lists this source first in tutorial order among 54 missing sources (24 of them tutorials), and it has been syndicated on DEV since 2024-01-20 (`1j3b`, article 1736317). The upload is the source plus three edits, `diff` = `2a3,4` (the duplicated H1, which is the heading the story body carries because `publish.py` moves the first H1 into the API `title`) and two paragraph splits at `README.md:45` (`...but not deallocated.For commonly used...`) and `:297` (`...statistics data for memory allocations.First, the...`). Both fusions are English-sync-source defects that still render glued on `https://eunomia.dev/tutorials/16-memleak/`; `README.zh.md` has both as separate paragraphs. DEV's 2024 copy carries the same two fusions and predates three newer source sections (the `> The complete source code` line, the blazesym v0.2.0 paragraph, and all of `## Testing memleak`), so unlike tutorials 13/14 there was no DEV repair set to copy - the Medium copy is the first English copy with these splits. QA ran on two channels. Visible browser (three loads, no interstitial): `document.title` `eBPF Tutorial by Example 16: Monitoring Memory Leaks | by yunwei37 | Dec, 2026 | Medium`, exact `h1`, 13 `pre` = the artifact's 13 fences, 10 headings (8 `##` + 2 `###`), 0 tables, the only `img` is the 32px author avatar, 4,390 words, 75 paragraphs, zero remaining `[a-z][.][A-Z]` fusions, and the two repaired boundaries render as `</p><p>`. Official RSS: newest item, exact title, `pubDate Tue, 22 Dec 2026 00:11:29 GMT` equal to the API timestamp to the second, categories ebpf/linux/tutorial, 13 `<pre>` bodies equal to the artifact's 13 fences after `<br>`-to-newline and whitespace normalization, 0 mismatches, 10 `<h4>`, 0 tables, 0 leaked ```` ``` ````, 6 distinct outbound links all HTTP 200. A signed-out reader still sees no clap/response number (the `responses` button carries no count), so there is no counter baseline."
+    },
+    {
+      "id": "medium-d9d3e3f9315f",
+      "status": "confirmed",
+      "date": "2026-12-21",
+      "title": "eBPF Tutorial by Example 14: Recording TCP Connection Status and TCP RTT",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-14-recording-tcp-connection-status-and-tcp-rtt-d9d3e3f9315f",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/14-tcpstates/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_block_compare",
+      "notes": "Published by the `publish-posts` workflow (run 50698692371, PUBLISH_PLATFORMS=medium, publish_count=1, draft_only=false) at 2026-12-21T00:11:05.888Z (LA 2026-12-20 16:11 PST, which used the LA 12-20 normal slot) from `draft/media/2026-12-21/14-tcpstates/medium-upload.md`; API `publishStatus: public`, tags ebpf/linux/tutorial, `canonicalUrl` empty so the page self-canonicalizes. Fourth item of the Medium tutorial gap: `check_media_ledger.py --show-missing --platform medium` lists this source first in tutorial order among 55 missing sources (25 of them tutorials), and it has been syndicated on DEV since 2026-11-21 (`4ggl`, article 5084990). The upload is `draft/media/2026-11-21/14-tcpstates/devto.md` plus one edit - `diff` is exactly `2a3,4`, the duplicated H1 Medium needs - so against the source it carries the same six repairs DEV 4ggl made (the fused `dports` inline fence at :49-50, the stray backtick at :176, the fused `Instructions:` at :252, the quoted output rows at :303-304, `framework\".` plus the fused `See https://…` line at :351-352, the fused `512 -> 1023` histogram row at :387); the Medium and DEV copies of tutorial 14 therefore say the same thing. Body QA ran on the official feed because the story page was challenged: newest item, exact title, `pubDate Mon, 21 Dec 2026 00:11:05 GMT` equal to the API timestamp to the second, three tags, 9 `<pre>` equal to the artifact's 9 fences after `<br>`-to-whitespace normalization (0 mismatches), 9 `<h4>` for the source's 5 `##` + 4 `###`, 0 tables, 0 leaked fences, 2,680 words, and all seven outbound links 200. No images, tables or Mermaid in this source, so no asset rewrite was needed."
+    },
+    {
+      "id": "medium-aac2a935ed41",
+      "status": "confirmed",
+      "date": "2026-12-20",
+      "title": "eBPF Tutorial by Example 13: Statistics of TCP Connection Delay with libbpf",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-13-statistics-of-tcp-connection-delay-with-libbpf-aac2a935ed41",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/13-tcpconnlat/README.md",
+      "tags": [
+        "ebpf",
+        "tutorial",
+        "linux"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_block_compare",
+      "notes": "Published by the `publish-posts` workflow (run 50557861924, PUBLISH_PLATFORMS=medium, publish_count=1, draft_only=false) at 2026-12-20T00:11:37.823Z (LA 2026-12-19 16:11 PST, which used the LA 12-19 normal slot) from `draft/media/2026-12-20/13-tcpconnlat/medium-upload.md`; API `publishStatus: public`, tags ebpf/tutorial/linux, `canonicalUrl` empty so the page self-canonicalizes. Third item of the Medium tutorial gap; `check_media_ledger.py --show-missing --platform medium` lists this source first in tutorial order and it has been syndicated on DEV since 2026-11-20 (`45kc`, article 5077727). The upload is the source copy plus five deltas: the duplicated H1 Medium needs, and the same four repairs DEV 45kc applied to this source - the relative image at line 34 rewritten to https://eunomia.dev/_content-assets/docs/tutorials/13-tcpconnlat/tcpconnlat1.png, the fused comment opener at 209 restored to `/**` (the Chinese source is clean), the fused make line at 544 split into `BPF ...` and `GEN-SKEL ...`, and the stale `/tutorials/13-tcpconnect` slug at 573 corrected to `13-tcpconnlat`. Body QA ran on the official RSS feed because the visible browser hit the Cloudflare challenge on the story page: feed 197,624 bytes / 10 items, this story newest with exact title, `pubDate Sun, 20 Dec 2026 00:11:37 GMT` matching the API timestamp, three tags, 8 <h4> for the source's 5 H2 + 3 H3, 0 tables, 0 leaked fences, 5 external links including the corrected slug, 3,049 words, and all 10 <pre> bodies compare byte-equal to the 10 source fences after <br> and whitespace normalisation, which also proves the two in-code repairs landed. The diagram was fetched and re-hosted by Medium at cdn-images-1.medium.com/max/1024/0*m7Hx6glyPO7Y6yGW.png (301 -> v2/resize:fit:1024, 200, image/png, 150,367 bytes); the only other image is the 1x1 stat pixel. The signed-out page exposes no clap or response count."
+    },
+    {
+      "id": "medium-97ea55cf7fed",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "title": "eBPF Tutorial by Example 12: Using eBPF Program Profile for Performance Analysis",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-97ea55cf7fed",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/12-profile/README.md",
+      "tags": [
+        "tutorial",
+        "ebpf",
+        "linux"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_and_visible_story_dom_check",
+      "notes": "Published by the `publish-posts` workflow (run 50416402422, PUBLISH_PLATFORMS=medium, publish_count=1, draft_only=false) at 2026-12-19T00:16:16Z (LA 2026-12-18 16:16 PST, which used the LA 12-18 normal slot) from `draft/media/2026-12-19/12-profile/medium-upload.md`; tags tutorial/ebpf/linux, canonicalUrl empty so the page self-canonicalizes. Second item of the Medium tutorial gap the 2026-12-18 run re-opened; `check_media_ledger.py --show-missing --platform medium` lists docs/tutorials/12-profile/README.md first in tutorial order and the source is already syndicated on DEV (`4im2`, 2026-11-19). Unlike tutorials 4, 8 and 11 this English source needs no repair: the upload is a byte-identical copy plus one duplicated H1, and the shape agrees with the DEV copy (2 body H2, 3 H3, 15 code blocks, 0 images, 0 tables, 1 external link). QA on both channels: official RSS (newest item, exact title, pubDate Sat, 19 Dec 2026 00:16:16 GMT, 3 tags, 15 <pre>, 5 headings, 0 tables, all external links) and the public story DOM, which was NOT Cloudflare-challenged (exact <title>/h1, canonical = self, 15 <pre>, #include angle-bracket lines intact, blazesym x4 / libbpf_rs x3 / fn main present, no leaked fences). The `not-published.md` note claiming this source's Medium copy was confirmed since 2023 had no ledger support and is corrected."
+    },
+    {
+      "id": "medium-24b869824e96",
+      "status": "confirmed",
+      "date": "2026-12-18",
+      "title": "eBPF Tutorial by Example 11: Develop User-Space Programs with libbpf and Trace exec() and exit()",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-11-develop-user-space-programs-with-libbpf-and-trace-exec-and-exit-24b869824e96",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/11-bootstrap/README.md",
+      "tags": [
+        "tutorial",
+        "linux",
+        "ebpf"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_and_visible_story_dom_check",
+      "notes": "Published by the `publish-posts` workflow (run 50197515019, PUBLISH_PLATFORMS=medium, publish_count=1, draft_only=false) at 2026-12-18T01:02:19Z (LA 2026-12-17 17:02 PST, which used the LA 12-17 normal slot) from `draft/media/2026-12-18/11-bootstrap/medium-upload.md`; tags tutorial/linux/ebpf, canonicalUrl empty so the page self-canonicalizes. This closes a real Medium tutorial gap that earlier patrol runs had declared exhausted by counting blog_posts_en only: `check_media_ledger.py --show-missing --platform medium` lists docs/tutorials/11-bootstrap/README.md first in tutorial order, and 22 of the 23 Medium-missing English tutorials are already syndicated on DEV. The upload is the source copy plus the same three mechanical fixes as DEV 2mci (2026-11-18) - split the fused `if (start_ts)` (125), drop the glued inline fence on the code line (269), drop the stray `\".` (617) - plus the duplicated H1 Medium needs. The earlier not-published.md claim that this source's 'Medium copy has been confirmed since 2023' was false (no ledger row, no published.md Medium row, absent from the account's full enumeration) and is removed. QA on two channels: official RSS @yunwei356 (newest item, exact title, pubDate Fri 18 Dec 2026 01:02:19 GMT, 3 tags, 19 <pre> = the source's 19 code blocks, 9 headings, 0 tables, external links present) and, this run the Medium page DOM was NOT Cloudflare-challenged, the public story with exact <title>/h1, link[rel=canonical]=self, article 19 <pre>, glued-fence defect absent, ~2,977 words."
+    },
+    {
+      "id": "medium-0f0a7e11dd73",
+      "status": "confirmed",
+      "date": "2026-12-14",
+      "title": "Can an AI Agent Tune the Linux Scheduler? Inside SchedCP and sched-agent",
+      "url": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
+      "canonical_url": null,
+      "source_path": "docs/blog/posts/schedcp-agentic-os.md",
+      "tags": [
+        "ai",
+        "linux",
+        "ebpf"
+      ],
+      "checked_via": "medium_api_publish_then_official_rss_feed_check",
+      "notes": "Published by the `publish-posts` workflow (run 49182794490) at 2026-12-14T00:09:04Z (LA 2026-12-13 16:09:04 PST) from `draft/media/2026-12-14/schedcp-agentic-os/medium-upload.md`, the English source body with two mechanical changes only: one duplicated H1, so a visible title survives the publisher's H1 strip, and the design figure rewritten to `https://eunomia.dev/_content-assets/docs/blog/posts/imgs/schedcp-design.png`, because a relative path cannot resolve from a Medium page. The API returned `success: true` and `publishStatus: public` with an empty `canonicalUrl`, so the page self-canonicalizes like every other API story here and setting `canonical_url` still needs an editor session. The publication closes the Medium gap for a source whose DEV copy `4cj0` has been live since 2026-11-06, and the duplicate check had already ruled out any earlier Medium copy (absent from this ledger, from `published.md`, and from the account feed). QA ran through the official `medium.com/feed/@yunwei356` item, which appeared about seven minutes after publication: exact title, `pubDate` equal to the API timestamp, tags `ai`/`linux`/`ebpf`, and a body of 1,821 words against the 1,830 sent, character similarity 0.9914 across 39 difference blocks, every one of them a known mechanical transform (both H1 copies consumed as the story title, `<!-- more -->` dropped, ASCII apostrophes and quotes set as typographic, spacing introduced after inline code). Six `<h4>` match the source's six `##` headings, there is no `<pre>` and no table because this source has none, no Mermaid residue survives, the figure re-hosted to `cdn-images-1.medium.com/max/788/0*R2vQRLHIRt7vJ7K3.png` (200, `image/png`, 788x600, 149,697 bytes from a 181,486-byte source of the same pixel size) with its alt text preserved, and all four external links (arXiv 2509.01245, the SchedCP repository, the kernel `sched_ext` documentation, Model Context Protocol) answer 200. DOM-level QA of the visible H1 stays open: every medium.com document load in the visible browser this run returned the Cloudflare `Just a moment...` interstitial with no Turnstile widget, the same intermittent block recorded on 2026-12-13."
+    },
     {
       "id": "medium-7c5f45691ebd",
       "status": "confirmed",
@@ -47,7 +239,7 @@
         "kernel"
       ],
       "checked_via": "medium_api_publish_then_public_page_check",
-      "notes": "Published by the scheduled publish-posts workflow on 2026-11-03 at 14:45Z with topics ebpf/gpu/kernel and no canonical_url, so Medium self-canonicalizes. Public-page check on 2026-11-03 (LA): body is complete (~1,976 words, 8 body H3 from the 8 source `##`, full ending, GitHub links intact) but three defects persist, all from the same API Markdown import that already produced medium-5001bb9afab6: no rendered story title (h1: 0, body starts at the Mermaid block), the Mermaid fence kept as raw flowchart code in one pre, and the results table flattened to '| ... | — -|' prose rows. Both paper links resolve to https://medium.com/papers/bpf-gpu-server.pdf (403) because the source's relative link was sent unchanged. Repairs need a logged-in visible Medium editor; /p/d8c070b5bd42/edit still redirects to /m/signin in this profile."
+      "notes": "Published by the scheduled publish-posts workflow on 2026-11-03 at 14:45Z with topics ebpf/gpu/kernel and no canonical_url, so Medium self-canonicalizes. Public-page check on 2026-11-03 (LA): body is complete (~1,976 words, 8 body H3 from the 8 source `##`, full ending, GitHub links intact) but three defects persist, all from the same API Markdown import that already produced medium-5001bb9afab6: no rendered story title (h1: 0, body starts at the Mermaid block), the Mermaid fence kept as raw flowchart code in one pre, and the results table flattened to '| ... | — -|' prose rows. Both paper links resolve to https://medium.com/papers/bpf-gpu-server.pdf (403) because the source's relative link was sent unchanged. Repairs need a logged-in visible Medium editor; /p/d8c070b5bd42/edit still redirects to /m/signin in this profile. Re-checked 2026-12-15 in the visible browser with no interstitial: the exact title renders (<title>, document.title and an h1), the paper link Medium stored is now https://eunomia.dev/_content-assets/docs/papers/bpf-gpu-server.pdf (200, application/pdf, 403337 bytes, byte-identical to the site's own href), and the results table renders as labelled prose with 0 <table> and 0 '|' characters, so the missing-title, 403-paper-link and flattened-table defects all closed without an editor write [INFERENCE: Medium-side rendering change]. Still open: the raw `flowchart LR` block in one pre, which Medium cannot render, and the self-canonicalizing page."
     },
     {
       "id": "medium-5001bb9afab6",
@@ -80,7 +272,7 @@
         "ai"
       ],
       "checked_via": "in_app_browser_medium_editor_semantic_html_publish_and_public_story_full_scroll",
-      "notes": "Pasted the prepared semantic-HTML artifact (draft/media/2026-10-31/gthulhu-vllm-cpu-pressure/medium-body.html) into the visible Medium editor because MEDIUM_API_KEY is absent from this environment. The one diverging code block was rebuilt in place with insertHTML so both commands stayed in a single pre; a full block-by-block diff against the artifact then matched 205 blocks in text and in heading level (source H1 to Medium title, H2 to H3, H3 to H4). Public full-scroll QA confirmed the exact title, 10 H2 plus 11 H3 body headings, 7 code blocks, 3 figures with captions and 5 loaded images, canonical URL, original-link footer, and the ebpf/linux/AI topics. A 2026-11-02 re-read found the live story still rendering the pre-restructure 10-H2 body (including `## What is Gthulhu?`), so the source drift to 9 H2 persists after the 2026-11-01 in-editor pass, which did republish the story: `article:published_time` moved from 2026-11-01T04:01:15Z to 2026-11-02T04:36:11Z."
+      "notes": "Pasted the prepared semantic-HTML artifact (draft/media/2026-10-31/gthulhu-vllm-cpu-pressure/medium-body.html) into the visible Medium editor because MEDIUM_API_KEY is absent from this environment. The one diverging code block was rebuilt in place with insertHTML so both commands stayed in a single pre; a full block-by-block diff against the artifact then matched 205 blocks in text and in heading level (source H1 to Medium title, H2 to H3, H3 to H4). Public full-scroll QA confirmed the exact title, 10 H2 plus 11 H3 body headings, 7 code blocks, 3 figures with captions and 5 loaded images, canonical URL, original-link footer, and the ebpf/linux/AI topics. A 2026-11-02 re-read found the live story still rendering the pre-restructure 10-H2 body (including `## What is Gthulhu?`), so the source drift to 9 H2 persists after the 2026-11-01 in-editor pass, which did republish the story: `article:published_time` moved from 2026-11-01T04:01:15Z to 2026-11-02T04:36:11Z. Re-checked 2026-12-15 with no interstitial: 0 <table> and 0 '|' characters in the article, so the raw-pipe table leakage is closed; the body still renders the pre-restructure 10 content H2 (including `What is Gthulhu?`) plus 11 H3 and 7 pre, so the 10-vs-9 source drift is still open and needs a signed-in editor pass. Canonical points at the eunomia.dev post."
     },
     {
       "id": "medium-423adab48a1b",
@@ -162,9 +354,26 @@
       ],
       "checked_via": "medium_api_markdown_publish_and_visible_public_page_full_scroll",
       "notes": "Published through the documented Medium API after authenticated-account, ledger, and visible-profile duplicate checks. The local upload preserved the visible H1 and complete source body while replacing the Requirements table with an equivalent five-item list. Public full-scroll QA confirmed the exact title, 15 source body headings, eight code blocks, one loaded Medium-hosted diagram, source and reference links, and three tags."
+    },
+    {
+      "id": "medium-29e6a9c6155e",
+      "status": "confirmed",
+      "date": "2026-12-29",
+      "title": "Running eBPF After Application Exits: The Lifecycle of eBPF Programs",
+      "url": "https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/28-detach/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_official_rss_body_diff",
+      "notes": "Twelfth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp 12-26, 22-android 12-27, 24-hide 12-28, 28-detach now). `publish-posts` run 52414749659 (`platforms=medium`, `publish_count=1`, `draft_only=false`, head da702cbac84) returned `publishStatus: public` with `publishedAt 1798503163804` = 2026-12-29T00:12:43.804Z = LA 2026-12-28 16:12 PST, which spent the LA 2026-12-28 normal slot; the queue was emptied by bot commit 73581ae8ce0. The upload `draft/media/2026-12-29/28-detach/medium-upload.md` (134 lines, 9,320 bytes, sha256 c52dbfecf82d7495f5f507ee676eafae0747a93db6c73ee85f34d0ffb198eac6) is the source plus one duplicated H1 (`diff` = `2a3,4`): DEV's artifact `draft/media/2026-11-28/28-detach/devto.md` is byte-identical to `docs/tutorials/28-detach/README.md` (sha256 983b0e623819a91ab095e1f403f4bdf3d11eef21531a0376fa8b7ba3e81fd949, `diff` empty), so no content repair was carried and the two English copies necessarily say the same thing. Gap evidence at window open: `check_media_ledger.py` reported Medium 81/128 mapped with this source first publishable in tutorial order (`18-further-reading` is an index page), DEV copy `fhk` public since 2026-11-28T00:31:40Z, and `not-published.md` stated in terms that Medium still had no copy. Duplicate check before publishing: 0 matches across the 22 `published` rows and 78 `confirmed_source_urls` of this file, `git log -S 28-detach -- platforms/medium.json` empty, `published.md` carries only the Chinese Juejin copy (7691345821565141019) and DEV `fhk`, and the account feed (10 items back to 2026-12-19) listed no such title; Medium's signed-out `search/posts?q=` stayed behind the Cloudflare interstitial, so that sixth channel is recorded as unanswered rather than clean. Body QA on the official feed (`lastBuildDate Tue, 29 Dec 2026 00:21:30 GMT`, ~9 min after publication): newest item, `pubDate Tue, 29 Dec 2026 00:12:43 GMT` second-for-second with the API, 3 tags, 6 `pre` equal line-for-line to the artifact's 6 fences (40 lines each), 7 `h4` = the artifact's 4 `##` + 1 `###` + 2 `####` with heading text identical apart from Medium's U+00A0 before the final word of two headings, 0 tables, 0 residual fences, only the `/_/stat` pixel, 1,287 words, and 8 content URLs = the artifact's 8 unique URLs. Public HTML surface: gated from 00:13Z, then cleared on its own at ~01:39Z inside this same window, and `eunomia-social-radar` closed both carried public-page checks then - all five December stories rendered, and each one's rendered `<title>`, `h1`, `link[rel=canonical]` and `og:url` is self-referential to its own medium.com URL, with no eunomia.dev canonical on any of them; claps/responses at that reading were 0/0 for `29e6a9c6155e` (~1.5 h), 0/0 for `800b4b1882f0` (~25.5 h, first mature reading), 0/0 for `45aafc85f19f`, 0/0 for `4fcffcea43a9`, and 7 claps with 1 response for `ff9bdd9268f3`, flat since 2026-12-25. Signed-out `search/posts?q=\"<exact title>\"` also answered at 01:45Z with exactly one post, our own, so the sixth duplicate channel retires as clean. All three `References` links are live: `https://facebookmicrosites.github.io/bpf/blog/2018/08/31/object-lifetime.html` returns 200 and `https://bpfman.io/main/blog/2023/09/07/bpfman-a-novel-way-to-manage-ebpf` returns 200 through a 301 to its trailing-slash form, and those slash-dated paths are what the source itself carries at `README.md:129-130` (checked byte-level with `/` escaped in the output). An interim claim earlier in this run, that two of them 404'd, is retracted: it came from probing hyphenated date paths transcribed out of collapsed display output, which renders `/2018/08/31/` as `2018-08-31` - the trap `community-feedback.md:59` records, and the reason to compare URL bytes rather than rendered text before calling a link dead. Two style oddities are likewise syndicated as-is rather than silently rewritten: `:45` \"the programs and links has similar API\" and `:89` \"The code of This example\"."
     }
   ],
   "confirmed_source_urls": {
+    "docs/blog/posts/schedcp-agentic-os.md": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
     "docs/blog/posts/ai-lean-proof-checking-cost.md": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
     "docs/blog/posts/bpfix.md": "https://medium.com/@yunwei356/why-ebpf-verifier-errors-are-hard-to-fix-the-diagnostic-gap-d7904b9432f0",
     "docs/blog/posts/actplane.md": "https://medium.com/@yunwei356/actplane-pushing-agent-harness-enforcement-down-to-kernel-ebpf-8077f9164a34",
@@ -230,9 +439,49 @@
     "docs/tutorials/1-helloworld/README.md": "https://medium.com/@yunwei356/ebpf-getting-started-tutorial-1-hello-world-basic-framework-and-development-process-33d4220022a4",
     "docs/tutorials/0-introduce/README.md": "https://medium.com/@yunwei356/ebpf-beginners-development-tutorial-0-introduction-to-the-basic-concepts-of-ebpf-and-common-119d45f5fd0f",
     "docs/blog/posts/wasm-bpf.md": "https://medium.com/@yunwei356/wasm-bpf-a-common-ebpf-kernel-programmability-for-cloud-native-webassembly-25eb8662b823",
-    "docs/blog/posts/bpf-gpu-server.md": "https://medium.com/@yunwei356/does-moving-a-gpu-servers-request-loop-into-the-kernel-save-cpu-d8c070b5bd42"
+    "docs/blog/posts/bpf-gpu-server.md": "https://medium.com/@yunwei356/does-moving-a-gpu-servers-request-loop-into-the-kernel-save-cpu-d8c070b5bd42",
+    "docs/tutorials/11-bootstrap/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-11-develop-user-space-programs-with-libbpf-and-trace-exec-and-exit-24b869824e96",
+    "docs/tutorials/12-profile/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-12-using-ebpf-program-profile-for-performance-analysis-97ea55cf7fed",
+    "docs/tutorials/13-tcpconnlat/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-13-statistics-of-tcp-connection-delay-with-libbpf-aac2a935ed41",
+    "docs/tutorials/14-tcpstates/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-14-recording-tcp-connection-status-and-tcp-rtt-d9d3e3f9315f",
+    "docs/tutorials/16-memleak/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-16-monitoring-memory-leaks-ff9bdd9268f3",
+    "docs/tutorials/17-biopattern/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-17-count-random-sequential-disk-i-o-11f3ad3dbda6",
+    "docs/tutorials/19-lsm-connect/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
+    "docs/tutorials/20-tc/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+    "docs/tutorials/21-xdp/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+    "docs/tutorials/22-android/README.md": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+    "docs/tutorials/24-hide/README.md": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
+    "docs/tutorials/28-detach/README.md": "https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e"
   },
   "browser_observations": [
+    {
+      "checked_at": "2026-12-28",
+      "checked_via": "official_rss_body_diff_only_visible_story_page_gated_by_cloudflare",
+      "url": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
+      "status": "published_confirmed_body_qa_rss_only",
+      "notes": "Story 800b4b1882f0 (tutorial 24-hide) confirmed public by the API response (`publishStatus: public`) and by the official feed, which carried it as the newest item at `lastBuildDate Mon, 28 Dec 2026 00:21:31 GMT` about ten minutes after publication, with `pubDate` second-for-second equal to the API `publishedAt`, the three tags `ebpf`/`tutorial`/`linux`, and a body whose 14 `pre` blocks equal the 14 artifact fences line-for-line after whitespace normalisation; the only differences are Medium trimming blank lines at the fence edges (blocks 1, 2, 3) and the leading indent of a fence's first line (blocks 4, 5, 6). 5 `h4` = the artifact's 4 `##` + 1 `###` (the story title is not carried in `content:encoded` on this account, as already recorded); 0 tables; 0 residual fences; the only `img` is the `/_/stat` pixel; all 4 content URLs answered 200; the `README.md:368` orphan sentence appears 0 times, so the artifact's repair is live; `#include <bpf/bpf_helpers.h>` survives as `&lt;...&gt;` inside `pre`, i.e. no angle-bracket tag-eating defect. The visible story page could NOT be read this window: 12 navigations over ~6 minutes stayed on the Cloudflare interstitial ('Verification successful. Waiting for medium.com to respond') and a plain fetch returned 403 'Attention Required!', the same alternating gate class as 2026-12-26. Carried over to the next run: read the rendered title and `link[rel=canonical]`/`og:url` on the public page, and the clap/response baseline for the December series, once the gate lifts."
+    },
+    {
+      "checked_at": "2026-12-22",
+      "checked_via": "visible_signed_out_editor_probe_plus_visible_story_dom_plus_official_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "signed_out",
+      "notes": "`/me/stories` answered the Cloudflare challenge (`Just a moment...`, redirect token `__cf_chl_rt_tk=CmDE8WBHtMZdClzXd4gM8MUbjq0O8c...`), and MEDIUM_API_KEY is still absent locally, so the secret-backed `publish-posts` workflow remained the only Medium channel. The story-document path inverted against 2026-12-21: three visible-browser loads of ff9bdd9268f3 rendered the full article with no challenge, while a plain HTTP fetch of the same URL returned 403 `Attention Required!` - on 12-20 the browser was challenged and the fetch served full SSR, on 12-21 both were blocked. So neither path is authoritative and a challenge on one path says nothing about the story. Both December readings are still open for 0f0a7e11dd73/7c5f45691ebd editor-side items; ff9bdd9268f3, d9d3e3f9315f, aac2a935ed41 and 97ea55cf7fed have no clap/response baseline, and the reason is now identified rather than assumed: on an unchallenged signed-out story page `[data-testid=clapButton]` is absent, the `aria-label=\"responses\"` link renders empty, and no numeric element exists - so the gap needs a signed-in path, not another client path."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "checked_via": "visible_signed_out_editor_probe_plus_official_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "signed_out",
+      "notes": "`/me/stories` again answered the Cloudflare challenge (`Just a moment...`), and the new story page d9d3e3f9315f was challenged on all three visible-browser loads (Rays a6d2b4baf9ae4809, a6d2b53adee24809, a6d2b5be0db64809). Unlike 2026-12-20, a plain HTTP fetch of the same story URL was challenged too this run (403 `Attention Required!`), so no channel gave a rendered DOM and d9d3e3f9315f has no clap/response baseline yet - the same is still true of aac2a935ed41 and 97ea55cf7fed. Body QA therefore ran on the official RSS feed. MEDIUM_API_KEY is absent locally, so the secret-backed `publish-posts` workflow remained the only Medium channel. The official feed was also read twice: `lastBuildDate Mon, 21 Dec 2026 00:05:26 GMT` before the publish (newest `aac2a935ed41`) and `00:43:17 GMT` after it (newest `d9d3e3f9315f`). New limit recorded: the 10-item window now evicts - `01f2a8c5fb49` (2026-08-24) left it when tutorial 14 entered - so the feed is no longer evidence that an older story is still public."
+    },
+    {
+      "checked_at": "2026-12-20",
+      "checked_via": "visible_signed_out_editor_probe_plus_official_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "signed_out",
+      "notes": "`/me/stories` answered the Cloudflare challenge (`Just a moment...`) as on 12-13/12-14/12-17/12-18, and for the first time the published story page itself was challenged in the visible browser too (Ray a6ca802778ab6e82, three reloads with 6-8 s waits), so the body QA for aac2a935ed41 ran on the official RSS feed instead of the DOM. The challenge follows the client path, not the URL: a plain fetch of the same story URL returned full SSR 200 in the same window, and `/me/stories` was a signed-out shell on 12-16/12-19. Editor-side follow-ups therefore stay gated on an operator login, and MEDIUM_API_KEY is still absent locally, so the secret-backed `publish-posts` workflow remained the only Medium channel."
+    },
     {
       "checked_at": "2026-07-20",
       "checked_via": "in_app_browser_normal_profile_scroll",
@@ -281,21 +530,135 @@
       "url": "https://medium.com/@yunwei356/can-a-language-model-run-in-linux-ebpf-5001bb9afab6",
       "status": "confirmed",
       "notes": "No Cloudflare interstitial this run, so the story was finally readable: it renders a visible H1 (42px, JSON-LD `article:published_time` 2026-11-06T02:45Z), which closes the missing-visible-title defect open since 2026-11-01. Two defects stay open and both need a signed-in editor session: the `flowchart TD` block is still raw Mermaid inside the single `pre`, and the page still self-canonicalizes while <https://eunomia.dev/blog/2026/09/24/qwen3-ebpf-in-kernel-inference/> answers 200. `/me/stories` renders the signed-out `No stories in draft.` shell (a logged-out state, not a challenge), and `MEDIUM_API_KEY` is absent, so no repair was attempted. Coverage `last_checked` is deliberately not bumped — no source-coverage audit and no publication this run."
-    }
-,
+    },
     {
       "checked_at": "2026-12-13",
       "checked_via": "official_rss_feed_and_visible_chrome_public_page",
       "url": "https://medium.com/@yunwei356/ai-now-writes-lean-proofs-faster-than-lean-can-check-them-7c5f45691ebd",
       "status": "confirmed",
       "notes": "The publication is confirmed and its body verified complete through `medium.com/feed/@yunwei356` (200, no challenge), but every medium.com document load in the visible Chrome profile went back to the Cloudflare `Just a moment...` interstitial this run, including `medium.com/` itself held 35s and a story page held 30s across six loads (Rays a6912ebf9e77e34e through a69157f1fc25e34e); no Turnstile checkbox or iframe ever rendered, so there was nothing to click. That is the opposite of 2026-12-11, when this same profile loaded story pages without a challenge, so the block is intermittent, not a repair gate. DOM-level QA of the visible H1 therefore stays open and the feed plus the API creation record is the QA basis recorded here. `/feed/@yunwei356` is the reliable challenge-free read channel for this account and should be preferred over `/format=json` (403) and the story HTML (403 or interstitial) when checking a published body."
+    },
+    {
+      "checked_at": "2026-12-14",
+      "checked_via": "official_rss_feed_and_visible_chrome_public_page",
+      "url": "https://medium.com/@yunwei356/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-0f0a7e11dd73",
+      "status": "confirmed",
+      "notes": "The new story and the two older defect stories (`5001bb9afab6`, `59aff1cc69a5`) all returned the Cloudflare `Just a moment...` interstitial in the visible Chrome profile across seven loads (Rays a698fef4fa7d6803, a698ff413bda6803, a698ffa01f7c6803, a698ffff2aba6803, a69906ed9fb66803, a6990746ec656803); no checkbox or iframe ever rendered, so there was nothing to click, and the block stayed intermittent rather than becoming a repair gate. `medium.com/feed/@yunwei356` is not behind the wall and carried the item within about seven minutes (200, no challenge), so the feed item plus the API creation record is the QA basis recorded here, and the DOM-level H1 check is left open, never recorded as passed. The feed still lists 10 items and the new one shows no title inside `content:encoded`, which is how every post on this account behaves, so that is not a defect either. Coverage moved from 69/128 to 70/128; the only remaining unmapped English blog sources are `docs/blog/posts/agent-work-unit.md`, a daily-analysis research post that the patrol never publishes, and `docs/blog/posts/agentpprof-semantic-flamegraph.md`, whose AgentPProf work is paused, so the ledger no longer names an eligible Medium gap for the patrol to fill. The two editor-side repairs (raw Mermaid and `canonical_url`) stay gated on the operator signing in to Medium in the visible profile."
+    },
+    {
+      "checked_at": "2026-12-15",
+      "checked_via": "visible_chrome_public_page_dom_signed_out",
+      "url": "https://medium.com/@yunwei356/when-does-cpu-scheduling-help-ai-inference-59aff1cc69a5",
+      "status": "changed",
+      "notes": "Medium story documents rendered in the visible profile for the first time since 2026-12-12 (no interstitial, no Turnstile; medium.com/feed/@yunwei356 stayed 200 throughout with 10 items, newest the SchedCP story at Mon, 14 Dec 2026 00:09:04 GMT). Three recorded defects closed on the DOM with no editor write [INFERENCE: Medium-side rendering]. d8c070b5bd42 renders its exact title in <title>, document.title and an h1 (2026-11-03 recorded h1: 0 with the body opening at the Mermaid block), and the paper link it stores is now https://eunomia.dev/_content-assets/docs/papers/bpf-gpu-server.pdf - 200, application/pdf, 403337 bytes, byte-identical to the href the site's own post uses - replacing the medium.com/papers/... 403 of 2026-11-03. Both table stories now render 0 <table> and 0 '|' characters (59aff1cc69a5 has 44 table rows in its source), the figures surviving as clean labelled prose, so the raw-pipe leakage is gone. Not closed: 59aff1cc69a5 still renders the pre-restructure structure - 10 content H2 including 'What is Gthulhu?' plus 11 H3 and 7 pre, against the current source's 9 H2 + 11 H3 - so the drift recorded 2026-11-02 persists; those same counts are what the 2026-10-31 publish QA recorded, i.e. the pre-restructure body. Raw Mermaid stays in one pre on d8c070b5bd42 (flowchart LR) and on 5001bb9afab6 (flowchart TD, 1442 words) because Medium cannot render Mermaid. 0f0a7e11dd73 rendered its exact title for the first time (it was never readable before) and 5001bb9afab6 still renders the title whose defect closed 2026-12-11. /me/stories is still behind the Cloudflare challenge, so the only remaining editor-side item, canonical_url for 0f0a7e11dd73 and 7c5f45691ebd, stays gated on the operator signing in."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_public_story_dom_read_plus_public_rss_read_plus_visible_account_page_dom",
+      "url": "https://medium.com/@yunwei356",
+      "status": "unchanged",
+      "notes": "Signed-out read of both stories published on 2026-12-13/12-14 plus the three defect stories; zero interstitials. `0f0a7e11dd73` renders the exact title and 6 H3 content headings mapping the source's 6 H2 (the only in-article H2 is the subscription block), 0 pre, 0 tables, 0 pipes, 1 figure 699x532 alt `SchedCP control-plane design`, and links to arXiv 2509.01245 x2, github.com/eunomia-bpf/schedcp x2, docs.kernel.org/scheduler/sched-ext.html and modelcontextprotocol.io; `7c5f45691ebd` renders its exact title, 7 H3 = source 7 H2, 1 pre, figure 699x440, and links to the Cerebras blog, SemiAnalysis, github.com/yunwei37/proofserve + releases/tag/v0.1.0 and eunomia.dev/_content-assets/docs/papers/proofserve.pdf. Both carry `link[rel=canonical]` = their own Medium URL, so the canonical question raised on 2026-12-15 is closed on the DOM and needs no Medium Pro. The 2026-12-15 RSS QA described those headings as H4; the DOM says H3 and stands. Feed read: 200, 10 items, newest still the SchedCP story at Mon, 14 Dec 2026 00:09:04 GMT."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_signed_out_editor_shell_read",
+      "url": "https://medium.com/me/stories",
+      "status": "blocked",
+      "notes": "Reverses the 2026-12-13/12-14 reading: `/me/stories` is not behind a Cloudflare challenge - it renders the signed-out shell (`No stories in draft.`) and medium.com's homepage loads clean. What is missing is an operator login, so the editor-side items (the 59aff1cc69a5 pre-restructure body, the raw `flowchart TD`/`flowchart LR` Mermaid blocks, and filling `canonical_url` for the two new stories) stay blocked on login, not on the wall."
+    },
+    {
+      "checked_at": "2026-12-16",
+      "checked_via": "visible_account_page_dom_read_after_full_scroll",
+      "url": "https://medium.com/@yunwei356",
+      "status": "attention",
+      "notes": "Reconciliation gap: scrolling the account page to its end enumerates 30 distinct story ids, while this ledger carries 11 `published` rows and coverage counts 70/128 - and 23 of Medium's 28 unmapped EN tutorials are already published on DEV. Stories visible on the account with no row and no `confirmed_source_urls` mapping include `eBPF Tutorial by Example 32: Wall Clock Profiling with Combined On-CPU and Off-CPU Analysis`, `A Taxonomy of GPU Bugs: 19 Defect Classes for CUDA Verification`, `An Empirical Study: AI Agent Rules Need Context and Layered Enforcement` and `ActPlane: Pushing Agent Harness Enforcement Down to Kernel eBPF`. Ledger coverage is therefore a lower bound over recorded URLs, not a count of the account; reconcile by rebuilding Medium rows from the account listing rather than row by row. Same root cause as the earlier profile note about 62 story links, which counted link elements; the 30 here is deduplicated by story id, so the two numbers are different bases over the same unmapped-account-content problem."
+    },
+    {
+      "checked_at": "2026-12-17",
+      "checked_via": "visible_signed_out_editor_probe_plus_visible_story_dom_and_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "blocked",
+      "notes": "Second reversal on this surface: `/me/stories` answered the Cloudflare challenge `Just a moment...` (Rays a6b1b148daffc52e, a6b1b29a8f8ac52e), superseding 2026-12-16's reading that it is a plain signed-out shell. The state is intermittent, not either-or, and story pages behave differently from the editor in the same window: `0f0a7e11dd73` rendered in the browser with zero interstitials while direct `curl` on the same story URL returned `403 Attention Required!`. Editor-side work therefore stays gated on the operator signing in. Content read: RSS `medium.com/feed/@yunwei356` 200, 185,961 bytes, 10 items, newest still `Mon, 14 Dec 2026 00:09:04 GMT` (0f0a7e11dd73), item order unchanged from 2026-12-16; story 0f0a7e11dd73 at 120.9 h shows the exact title, `article h3` 6 / `article h2` 1 (the subscription block), 0 `pre`, 1 figure, `link[rel=canonical]` = self - agreeing with the 12-15/12-16 DOM readings. No Medium publication was attempted: no executable task, 0 attempts, so the LA 2026-12-16 normal slot went unused for want of an eligible task."
+    },
+    {
+      "checked_at": "2026-12-18",
+      "checked_via": "visible_signed_out_editor_probe_plus_published_story_dom_and_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "blocked",
+      "notes": "`/me/stories` again answered the Cloudflare challenge `Just a moment...` (Ray a6b9e84858ce67ca) and MEDIUM_API_KEY is absent locally, so the secret-backed `publish-posts` workflow remained the only Medium channel; the editor-side follow-ups stay gated on an operator login. Story pages themselves rendered with no interstitial this run (unlike the 12-14 all-challenged pass): the published tutorial 24b869824e96 and the two December stories both read fine in the browser. Deeper account scroll enumerated 66-70 story ids (vs 12-16's 30, a scroll-depth artifact, not an account change); the ledger carries 68 distinct story ids and only 4 enumerated ids (398c10146a, 1e7d4ea10a, 3abcf8e91f, 87a03b13a6) have no ledger reference and none matches a repo source title, i.e. pre-universe content, not a coverage defect."
+    },
+    {
+      "checked_at": "2026-12-19",
+      "checked_via": "visible_signed_out_editor_probe_plus_published_story_dom_and_rss_read",
+      "url": "https://medium.com/me/stories",
+      "status": "signed_out",
+      "notes": "`/me/stories` rendered the signed-out shell (`No stories in draft.`) with no Cloudflare interstitial this run, which is the third distinct state for this surface (12-13/12-14/12-17/12-18 challenged, 12-16 and this run signed-out shell). Either way the editor-side follow-ups stay gated on an operator login and MEDIUM_API_KEY is still absent locally, so the secret-backed `publish-posts` workflow remained the only Medium channel. The published story 97ea55cf7fed and the 12-18 story 24b869824e96 both rendered with no challenge."
+    },
+    {
+      "checked_at": "2026-12-24",
+      "checked_via": "visible_signed_out_story_dom_plus_official_rss_body_diff",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-19-security-detection-and-defense-using-lsm-7010592f5b40",
+      "status": "public_story_rendered_signed_out",
+      "notes": "Both December stories verified in the visible Chrome. From 00:14Z to 00:17Z the story path sat behind the Cloudflare interstitial (`Just a moment...`, Ray a6eb5c62adf3c541) for three consecutive loads, and by 00:41Z both rendered completely on the first load with no challenge: 11f3ad3dbda6 gave the exact `document.title` (`... | by yunwei37 | Dec, 2026 | Medium`), exact `h1`, 11 `pre`, 5 body headings in the DOM (`h3`; Medium shifts the source's 4 `##` + 1 `###` down one level), 0 tables, 0 backtick characters in the body text (so the seven inline-code repairs render as real code spans), 2,127 words / 40 paragraphs, and the only image the 64px author avatar; 7010592f5b40 gave the exact title and `h1`, 9 `pre`, 7 body `h3` = the source's 7 `##`, 0 tables, 0 fused sentences, 1,068 words / 29 paragraphs, the repaired trace block with both `wget-7061` rows inside the code block and no `16843009\".` remnant. For the first time in this sequence the story documents themselves were readable, so `link[rel=canonical]` and `og:url` were both captured and both self-referential for the two new posts, which matches the empty API `canonicalUrl`. Claps/responses are still not on the signed-out story DOM (`clapText: none`), so the clap baseline stays gated on an operator login. Method note for anyone driving CDP 9222 while another agent is also driving it: a page read can return a different tab's document (one probe returned a Zhihu title on a Medium URL), so assert on `location.href` containing the expected story id before trusting any reading."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_story_dom_plus_official_rss_body_diff",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-20-tc-traffic-control-16af5b79674d",
+      "status": "public_story_rendered_signed_out",
+      "notes": "First load of `medium.com/p/16af5b79674d` sat behind the Cloudflare interstitial (`Just a moment...`), the second load rendered completely with no challenge: `document.title` = `eBPF Tutorial by Example 20: tc Traffic Control | by yunwei37 | Dec, 2026 | Medium`, exact `h1`, 6 `pre`, the source's 5 `##` rendered as 5 `h3` plus Medium's own `Get yunwei37’s stories in your inbox` block, 0 tables, the only `img` the 32px author avatar, 4 backtick characters which are the source's own inside the docker console block, and `link[rel=canonical]` + `og:url` both self-referential. Method note repeated from 2026-12-24: with two agents on one CDP browser a read can return another tab's document, so the read was gated on `location.href` matching 16af5b79674d; the ungated first attempt returned eunomia.dev's tutorial-19 page instead."
+    },
+    {
+      "checked_at": "2026-12-25",
+      "checked_via": "visible_signed_out_story_action_bar_and_profile_list",
+      "url": "https://medium.com/@yunwei356",
+      "status": "clap_and_response_baseline_readable_signed_out",
+      "notes": "The baseline blocked for seven runs is available without a login: the story action bar and the profile list both expose the clap and response counts. Tutorial 16 `ff9bdd9268f3` = 7 claps / 1 response (a praise reply from Asiagijoseph, no question); SchedCP `0f0a7e11dd73` = 1 clap / 0 responses. Tutorials 11/12/13/14/17/19, the Lean and GPU posts and today's 20 render no counter, which means zero: SchedCP shows the clap counter but omits the response one, so a zero is omitted rather than hidden. Story pages rendered unchallenged in the visible browser today; only the plain-fetch channel still 403s. Same read also fixed the duplicate question: the public profile list holds 80 posts, newest today's 20-tc and oldest Wasm-bpf (2023-02-17), and no other tc or Traffic Control story exists, so `16af5b79674d` is the only Medium copy of tutorial 20."
+    },
+    {
+      "checked_at": "2026-12-26",
+      "checked_via": "official_rss_body_diff_plus_visible_public_story_dom",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-21-programmable-packet-processing-with-xdp-4fcffcea43a9",
+      "status": "published_confirmed",
+      "notes": "Story 4fcffcea43a9 (tutorial 21) confirmed on both channels ~6 minutes after publication: the feed carried it as newest with the API-exact pubDate and 6 byte-equal `pre`, and the visible story page rendered unchallenged on the first load (exact h1, 13 h3, 6 pre, 0 tables, self-canonical og:url) while the clap/response action bar shows no counters, i.e. 0/0 as usual minutes after publish. The same run's guest story/profile reads for the older stories (16af5b79674d, 7010592f5b40, ff9bdd9268f3, and the profile list) hit the Cloudflare interstitial on every load and never cleared, so the December clap baseline for tutorials 19/20 could not be re-read today — the feed served 200 throughout, so it is a client-path challenge, not a story outage (the 12-25 condition inverted again)."
+    },
+    {
+      "checked_at": "2026-12-27",
+      "checked_via": "official_rss_body_diff_plus_visible_public_story_dom",
+      "url": "https://medium.com/@yunwei356/ebpf-tutorial-by-example-using-ebpf-programs-on-android-45aafc85f19f",
+      "status": "published_confirmed",
+      "notes": "Story 45aafc85f19f (tutorial 22-android) confirmed on both channels inside 15 minutes of publication: the feed served it as newest with the API-exact pubDate, 3 tags and 4 byte-equal `pre`, and the visible story page rendered on the second load after the first hit the Cloudflare interstitial (exact h1, 4 `pre` with line counts 7/8/20/5 equal to the artifact, 0 tables, `link[rel=canonical]` and `og:url` self-referential, tags `Ebpf`/`Linux`/`Tutorial`). The repaired list row is visible as three separate bullets. The three `[^...]` footnote markers render literally, as they do on DEV and the canonical page, because the source carries no footnote definitions. No clap/response counters were read this run, so the reader baseline for the December tutorials is the radar's channel, not this one."
+    },
+    {
+      "checked_at": "2026-12-29",
+      "checked_via": "official_rss_body_diff_then_visible_story_dom_after_cloudflare_cleared",
+      "url": "https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e",
+      "status": "published_confirmed_body_qa_then_visible_page_after_gate_cleared",
+      "notes": "Story 29e6a9c6155e (tutorial 28-detach) confirmed public by the API response and by the official feed, which carried it as the newest item at `lastBuildDate Tue, 29 Dec 2026 00:21:30 GMT` ~9 minutes after the 00:12:43.804Z publish, with `pubDate` second-for-second equal to the API, 3 tags, and a body whose 6 `pre` blocks equal the 6 artifact fences line-for-line (40 lines). Method fact found today, added to `medium-publisher`: inside the feed's `content:encoded` a `<pre>` block's line breaks are `<br>` tags with no newlines, so a comparison must turn `<br>` into newlines before normalising, otherwise every multi-line block reads as a single line (the first pass here falsely mismatched the 32-line C block and two `bash` blocks). 7 `h4` = the artifact's 4 `##` + 1 `###` + 2 `####`, 0 tables, 0 residual fences, only the `/_/stat` pixel, 1,287 words, 8 content URLs identical to the artifact's 8. The visible HTML surface never cleared: 17 loads of the story URL and one load each of `/p/29e6a9c6155e`, `/@yunwei356` and signed-out `search/posts?q=\"<exact title>\"` all stayed on the interstitial (title `Just a moment...`, body 258 characters, \"Performing security verification\") while the feed answered 200 from the same host, so this is a per-path/per-session challenge again, not a story outage. The gate lifted on its own at ~01:39Z and the radar closed both carried checks inside this window: all five December stories rendered, each with a self-referential rendered `<title>`, `h1`, `link[rel=canonical]` and `og:url` (no eunomia.dev canonical anywhere), and claps/responses 0/0 for `29e6a9c6155e` (~1.5 h), 0/0 for `800b4b1882f0` (~25.5 h, first mature reading), 0/0 for `45aafc85f19f`, 0/0 for `4fcffcea43a9`, 7 claps / 1 response for `ff9bdd9268f3` (flat since 2026-12-25). Signed-out `search/posts?q=\"<exact title>\"` answered at 01:45Z with exactly one post - this one - and the feed at 01:45:52Z still carried it newest with `pubDate` second-equal to the API. Gate pattern in this series: 12-26 gated, 12-27 readable, 12-28 gated, 12-29 gated from 00:13Z then readable from ~01:39Z."
     }
   ],
   "references": [],
-  "third_party_mentions": [],
+  "third_party_mentions": [
+    {
+      "status": "third_party",
+      "url": "https://daily.dev/posts/can-an-ai-agent-tune-the-linux-scheduler-inside-schedcp-and-sched-agent-vav3wjt36",
+      "date": "2026-12-17",
+      "source_path": "docs/blog/posts/schedcp-agentic-linux-scheduler.md",
+      "platform": "daily.dev",
+      "notes": "Inbound daily.dev card for the SchedCP article (site route /blog/2026/07/10/schedcp-agentic-linux-scheduler/, the Medium story medium-0f0a7e11dd73, DEV 55ne / devto-55ne). daily.dev serves it under source page https://daily.dev/sources/eunomia labelled 'eunomia eBPF Blog', reuses our own description as the summary, and its `Read post` link https://api.daily.dev/r/Vav3WJT36 302-redirects to the now-404 HYPHEN site URL https://eunomia.dev/blog/2026-07-10/schedcp-agentic-linux-scheduler?via=dailydev, so that card currently dead-links (live route is slash-separated). `link[rel=canonical]` is daily.dev's own URL, `0 Upvotes`, no comment thread, so no reply is due. PROVENANCE CORRECTION 2026-12-18: the card's stored `published:` is 2026-08-11T08:54:35Z and its `source_url` is the July site article, so this is an ingest of the JULY SITE ARTICLE, not of the 2026-12-14 Medium story (which post-dates the card by four months); 2026-12-17 mislabelled it the first third-party echo of the Medium story. Re-checked 2026-12-18: still no HN, Lobsters or forum discussion of the article."
+    },
+    {
+      "status": "third_party",
+      "url": "https://daily.dev/posts/why-re-checking-some-ai-written-lean-proofs-costs-almost-as-much-as-compiling-them-21ykpxocc",
+      "date": "2026-12-20",
+      "source_path": "docs/blog/posts/ai-lean-proof-checking-cost.md",
+      "platform": "daily.dev",
+      "notes": "Inbound daily.dev card for the Lean-proof post, first ledgered 2026-12-20 after being flagged as a gap on 2026-12-19. Read from the page's own JSON-LD: headline \"Why re-checking some AI-written Lean proofs costs almost as much as compiling them\", `datePublished 2026-11-07T03:31:57.747Z` (so the card predates the Medium story `7c5f45691ebd` of 2026-12-13), breadcrumb source \"eunomia eBPF Blog\" (`daily.dev/sources/eunomia`), `domain: eunomia.dev`, `commentCount 0`, 2 impressions, `Read post` redirect `https://api.daily.dev/r/21YkpXocc`. The page contains no `medium.com` reference, so this card tracks the site article and is not a copy of the Medium story; canonical is daily.dev's own URL. No reply is due, and it is not first-party publishing. 2026-12-21: first counter reading - 2 Impressions; the SchedCP card (…-vav3wjt36) is flat at 3. Neither card exposes a comment count without login, and both resolve the source as `daily.dev/sources/eunomia`."
+    }
+  ],
   "pending_verification": [
     "The visible profile stabilized at 62 story links; sources without a reliable repository match remain intentionally unmapped.",
     ".github/publisher/ledger.md is currently a scaffold/backfill worklist, not a confirmed history.",
-    "Medium `/me/stories/public` was behind a Cloudflare 'Just a moment...' interstitial through 2026-11-07; on 2026-12-11 the public story pages and `/me/stories` loaded without a challenge (the profile is simply signed out), so the remaining editor-side repairs (raw Mermaid, missing `canonical_url`, the 59aff1cc69a5 pre-restructure body) are gated on the operator signing in to Medium in the visible Chrome profile, not on the interstitial. The 5001bb9afab6 missing-visible-title defect closed on 2026-12-11."
+    "Canonical URL is a Medium Pro field, so the site-side `link[rel=canonical]` still cannot be read from the settings page. The editor surface itself is intermittent: 2026-12-13/12-14 read it behind the Cloudflare challenge, 2026-12-16 read it as a signed-out shell, and 2026-12-17 found `Just a moment...` again (Rays a6b1b148daffc52e, a6b1b29a8f8ac52e), 2026-12-18 found the challenge once more (Ray a6b9e84858ce67ca) while the story pages themselves rendered without a challenge, and 2026-12-19 found the signed-out shell (`No stories in draft.`) with story pages unchallenged. Either way it is gated on the operator signing in, so this stays unresolved. On the story documents themselves both new posts - 0f0a7e11dd73 and 7c5f45691ebd - carry `link[rel=canonical]` pointing at their own Medium URL (confirmed on the DOM 2026-12-16 and again 2026-12-17), so no redirect risk exists; only this ledger's `canonical_url` field is still empty for them, and filling it needs the operator's Medium login or the Pro setting. The remaining editorial items are all login-gated too: the 59aff1cc69a5 pre-restructure body, and the raw `flowchart TD` block in 5001bb9afab6. 2026-12-20: the editor surface was challenged again and this time the story page itself was challenged in the visible browser (Ray a6ca802778ab6e82), while a plain fetch of the same URL returned full SSR 200 - the challenge follows the client path rather than the URL - so body QA for aac2a935ed41 ran on the official RSS feed. 2026-12-21: the editor surface was challenged again and the new story page d9d3e3f9315f was challenged on three browser loads (Rays a6d2b4baf9ae4809, a6d2b53adee24809, a6d2b5be0db64809) *and* on a plain fetch (403), so this run's body QA used the official RSS feed only; the 2026-12-20 plain-fetch-returned-SSR observation did not repeat, which means the challenge currently covers both client paths from this host. Today's pattern is the inverse again: the visible browser rendered ff9bdd9268f3 unchallenged on three loads while a plain fetch of the same URL returned 403, so the challenge is per-path and per-session, not a property of the story. On 2026-12-24 the two newest story documents (11f3ad3dbda6, 7010592f5b40) were both readable signed-out in the visible browser and their `link[rel=canonical]` plus `og:url` were captured as self-referential; the editor-side canonical fields for 0f0a7e11dd73 and 7c5f45691ebd remain unread for lack of a login, so this item stays open. On 2026-12-29 the interstitial again covered the whole visible HTML path from this host — the story page (17 loads), `/p/29e6a9c6155e`, the signed-out profile and signed-out `search/posts?q=` — while `medium.com/feed/@yunwei356` answered 200, so the two carried public-page checks for `29e6a9c6155e`/`800b4b1882f0` and the December clap/response baseline stay open, gated on the same condition: the challenge lifting or the operator signing in. Closed the same day at ~01:39Z, without a sign-in: the interstitial lifted, the radar read all five December stories as self-referential on rendered title, h1, link[rel=canonical] and og:url (no eunomia.dev canonical on any), and took the clap/response baseline - 0/0 for 29e6a9c6155e, 800b4b1882f0, 45aafc85f19f and 4fcffcea43a9, 7 claps with 1 response for ff9bdd9268f3 (flat since 2026-12-25). Signed-out search for the exact title answered with one post at 01:45Z, which also retires the sixth duplicate-check channel as clean. Nothing is carried from this run on Medium."
   ]
 }
