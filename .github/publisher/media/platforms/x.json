@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,13 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "unchanged",
+      "notes": "Guest read at 01:18Z: the post's aria label reads '2 replies, 4 reposts, 20 likes, 8 bookmarks, 2072 views' - every engagement counter identical to 2026-12-29, views 2,067 -> 2,072 (+5). The only two replies are still difficultyang's and sem1's of Nov 18, neither a question we owe an answer, and nothing on the thread is from us. /home is the sign-up wall and the guest jar holds __cuid, g_state, gt, guest_id, guest_id_ads, guest_id_marketing, personalization_id, __cf_bm with no auth_token and no ct0, so X stays signed out and nothing can be authored. Not re-read today and therefore scoped null, not zero: the GPU-server post 2122011756633665955, the profile follower counters and the bookmark detail."
+    },
     {
       "checked_at": "2026-12-29",
       "checked_via": "visible_signed_out_guest_read_aria_labels",

@@ -3,7 +3,7 @@
   "platform_id": "juejin",
   "label": "Juejin",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -331,6 +331,15 @@
       "visible_views": 84,
       "visible_comments": 0,
       "notes": "84 阅读, +1 against 83 on 2026-12-28. Comments 0 with the empty state, body 14 pre / 0 tables. No reply opportunity; the Medium counterpart 800b4b1882f0 is still 0 claps / 0 responses at ~25.5 hours, so neither surface has drawn interaction."
+    },
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "visible_signed_out_post_page_read",
+      "article_url": "https://juejin.cn/post/7691585964054003758",
+      "status": "views_moved",
+      "visible_views": 137,
+      "visible_comments": 0,
+      "notes": "The Chinese copy of docs/tutorials/29-sockops/README.zh.md gets its first dated reading since October: 135 阅读 on the first load and 137 on the second at 01:13Z-01:14Z, with this run's own two visits inside that number, against 75 阅读 / 1 点赞 / 1 收藏 at 2026-10-12 - roughly +60 in eleven and a half weeks, slow but not stalled, and not evidence either way for a retirement review. 暂无评论数据 = 0 comments. Body intact: 3 H2 / 5 H3 / 13 pre / 0 tables, 1 content image (merbridge served from raw.githubusercontent.com at a pinned tutorial commit, naturalWidth 1328), link[rel=canonical] = the post's own /post/ URL, no 审核中/下架 marker. 点赞 and 收藏 were not readable in the guest render and are recorded as unavailable, not zero. Signed out: /creator falls back to the ordinary homepage behind a 登录/注册 prompt and the jar holds only s_v_web_id plus the __tea_* analytics pair - no sessionid - so nothing can be authored."
     }
   ],
   "published": [

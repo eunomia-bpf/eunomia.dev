@@ -3,7 +3,7 @@
   "platform_id": "hackernews",
   "label": "Hacker News",
   "kind": "community",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -48,6 +48,12 @@
     "The 2026-11-05 AgentSight project-page submission (50385391) has 2 points and no comments; the project page is not in the blog-post source universe, so it stays a mention rather than a coverage row."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "public_algolia_api_read_facetfilters",
+      "status": "unchanged",
+      "notes": "Window cutoff created_at_i>1798509120 (2026-12-29T01:52Z) with facetFilters=[[\"story\",\"comment\"]] - never tags=story,comment, which ANDs. Returned: \"eunomia.dev\" 0 and ebpfos 0 with exhaustiveNbHits true; agentsight 0 and yunwei37 0 with it false, each corroborated per tag (tags=story 0 AND tags=comment 0 for both); eunomia 5, bpftime 4, actplane 9, gthulhu 2 with text. The literal-word test over every returned title, comment_text, url and author found no occurrence of the tracked term in any of the 21 hits, while the quoted \"ebpf\" control returned 1 hit that does contain the word - the recorded typo-tolerance class again, so 21 returned and 0 real: tenth consecutive clean day, and the control is what licenses calling that silence."
+    },
     {
       "checked_at": "2026-12-29",
       "checked_via": "public_algolia_api_read_facetfilters",

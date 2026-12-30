@@ -3,7 +3,7 @@
   "platform_id": "reddit",
   "label": "Reddit",
   "kind": "community",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -117,6 +117,13 @@
       "url": "https://www.reddit.com/r/eBPF/",
       "status": "unchanged",
       "notes": "r/eBPF readable signed out: 28 post cards, none mentioning Eunomia, AgentSight, bpftime, eBPFOS, ActPlane or Gthulhu, so nothing in-window here is ours to answer. Two of yesterday's cards ticked and neither is about us: 'scry is my experimental bpftrace clone that can run over SSH' (2026-12-25) 13 -> 14 score and 1 -> 2 comments - the same project today's HN quoted-\"ebpf\" control returned - and 'Project CASSANDRA' 0 -> 1 comment. Adjacent rather than an echo: a front-page card 'No cgo: libbpf ported to pure Go (gobpfgo)' is about the loader our own xcover#269 thread benchmarks under bpftime. Quoted searches answered as documents: \"eunomia.dev\" returns four results and \"eunomia-bpf\" eleven, all token-matched third-party threads plus our own old 17hugts card - no new mention of the project, the domain, or today's story. Access note: the subreddit read worked after the page auto-solved a JS challenge (the URL gains solution= / js_challenge= / jsc_token= parameters), which is a challenge, not a wall."
+    },
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "visible_signed_out_front_page_read",
+      "url": "https://www.reddit.com/r/eBPF/",
+      "status": "unchanged",
+      "notes": "r/eBPF loaded signed out at 01:16Z with no solution=/js_challenge=/jsc_token= parameters this run, so no challenge had to be solved, and 28 shreddit post cards rendered - none mentioning Eunomia, AgentSight, bpftime, eBPFOS, ActPlane or Gthulhu, so nothing in-window here is ours to answer. Two non-ours cards ticked and neither is about us: 'scry is my experimental bpftrace clone that can run over SSH' 14 -> 15 score with comments held at 2, and 'Project CASSANDRA' at 6 score / 1 comment. The quoted search re-reads were not repeated today, so the 2026-12-29 counts ('eunomia.dev' four results, 'eunomia-bpf' eleven, all token-matched third-party) remain the last reading rather than today's; no action either way."
     }
   ]
 }

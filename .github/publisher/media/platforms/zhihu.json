@@ -3,7 +3,7 @@
   "platform_id": "zhihu",
   "label": "Zhihu",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -118,6 +118,15 @@
       "visible_upvotes": 7,
       "visible_comments": 1,
       "notes": "Buttons read ' 赞同 7' and ' 1 条评论' - flat for the eighth run back to 2026-12-20. Title still carries the source's 'Andorid' typo, body 4 pre / 0 tables, no competing copy. The comment thread stays login-gated, so its single comment remains unread. Still signed out: jar has d_c0 but no z_c0, and /creator redirects to https://www.zhihu.com/signin?next=%2Fcreator, so creator-center impressions are unread and no reply is possible."
+    },
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "visible_signed_out_article_read_plus_cookie_audit",
+      "article_url": "https://zhuanlan.zhihu.com/p/633818828",
+      "status": "unchanged",
+      "visible_upvotes": 7,
+      "visible_comments": 1,
+      "notes": "Flat for a ninth run: buttons read ' 赞同 7' and ' 1 条评论' at 01:13Z-01:14Z (收藏 4), title still '在 Andorid 上运行 eBPF 程序' with the source's Andorid typo, body 4 pre / 0 tables, no competing copy, and the comment thread stays login-gated so its one comment remains unread. Still signed out: the jar carries d_c0, _xsrf, BEC, __zse_ck and no z_c0, so creator impressions stay unread and no reply is possible. Recorded so the next run does not go looking: this ledger maps no sockops row and no Zhihu URL for docs/tutorials/29-sockops/README.zh.md, so today's tutorial has no Zhihu copy - the Chinese copy exists only on Juejin (7691585964054003758)."
     }
   ],
   "published": [

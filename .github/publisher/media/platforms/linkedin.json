@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-29",
+  "last_checked": "2026-12-30",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,15 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-30",
+      "checked_via": "visible_signed_out_post_page",
+      "post_url": "https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28",
+      "visible_reactions": 23,
+      "visible_comments": 5,
+      "previous_reactions": 23,
+      "notes": "Signed out: /feed/ redirects to /login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Ffeed%2F and the jar holds JSESSIONID, bcookie, bscookie, lidc, lang, g_state with no li_at, so nothing can be authored. The post page rendered to a guest at 01:15Z (19,544 characters) and again at 01:22Z, and the reaction count is guest-readable again: scoping the query to the block that contains the post text yields exactly one aria label '23 Reactions' next to the guest '5 Comments' label, flat against 2026-12-29's label pair and against the 23 read on every run since 2026-12-18 (feed chrome for other posts also shows '22 Reactions'/'145 Reactions' and was excluded by that scoping). Zhicheng Zhao's question is still the only comment inside that block, still followed by 'To view or add a comment, sign in', so it remains unanswered by us; the standing reply candidate holds and still needs explicit operator authorization, and today's patrol routed no engagement."
+    },
     {
       "checked_at": "2026-12-29",
       "checked_via": "visible_signed_out_post_page",
