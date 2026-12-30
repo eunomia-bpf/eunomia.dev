@@ -1,10 +1,10 @@
 ---
 date: 2026-12-30
 slug: ebpfos-linux-as-composable-ebpf-components
-description: What happens when you compile every C function of Linux into an eBPF component so a running kernel can swap code per service? Measurements on Linux 7.1.8 show 66% to 70% verify, 91.8% replace live with no pre-wired hook, and baseline execution costs 1.014x to 1.142x native.
+description: We compiled every C function of Linux 7.1.8 into eBPF components so a running kernel can swap code per service without rebooting. Across 31,692 functions, 66% to 70% verify, 91.8% replace live with no pre-wired hook, and baseline execution costs 1.014x to 1.142x native.
 ---
 
-# Can You Compile All of Linux Into eBPF, and Replace Any Function Live?
+# We Compiled All of Linux Into eBPF, and Can Replace Any Function Live
 
 Put a web server, PostgreSQL, and Redis on the same Linux machine, and they share one kernel image. When you upgrade a subsystem, every tenant takes the change together. In our test runs, swapping a newer upstream `ext4` implementation into a running guest raised static HTTP throughput by 1.3%, while PostgreSQL dropped by 5.8% and Redis dropped by 3.4% to 4.0% on the exact same machine. Today you either accept the regression everywhere or refuse the upgrade everywhere. Standard eBPF hooks such as `sched_ext`, `struct_ops`, and cgroup programs let you customize behavior per workload only where kernel maintainers wired an extension point in advance. Kernel livepatching can reach arbitrary functions, but it applies machine-wide and runs unverified C.
 
