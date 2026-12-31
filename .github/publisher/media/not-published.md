@@ -6,6 +6,8 @@ This file tracks source posts that still need platform work. The latest checked 
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
 
+2026-12-31 (ModelOS): added the bilingual ModelOS technical blog (`docs/blog/posts/modelos.md` and `docs/blog/posts/modelos.zh.md`, linking to <https://arxiv.org/abs/2612.35986> and <https://github.com/yunwei37/modelos>) and queued six platform tasks at the top of `draft/plan/publishing-queue.zh.md` (DEV, Medium, Juejin, Zhihu, X, LinkedIn). `.github/publisher/posts_queue.txt` stays empty so the scheduled publisher does not send unrewritten relative `imgs/modelos-*.png` links or raw Mermaid fences; prepare per-platform artifacts under `draft/media/` before dispatching.
+
 2026-12-31: the `publish-posts` workflow (run 52867569171, head `85d588aad3a`, queue cleared by bot commit `21cc93dca4b`)
 published `docs/tutorials/33-funclatency/README.md` to Medium (<https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6>,
 `2026-12-31T00:06:54.591Z` = LA 2026-12-30 16:06 PST, story id `e5e5dd4c41b6`, `publishStatus: public`), using the LA 12-30 normal slot.
@@ -460,9 +462,11 @@ The machine ledger currently reports 41 unmatched Chinese sources on Zhihu and
 31 on Juejin (78/109 mapped). These raw counts include paused material,
 non-standalone index or reference pages, and duplicate source representations.
 The ordered platform actions that remain suitable candidates are maintained
-one-by-one in `draft/plan/publishing-queue.zh.md`; 23 Zhihu and 0 Juejin tasks
-remain. The latest checked `.github/publisher/posts_queue.txt` is empty; the DEV backfill
-continues with one tutorial per day. Each checkbox is one platform task. The normal target is one
+one-by-one in `draft/plan/publishing-queue.zh.md`; 29 tasks remain (6 newly
+queued ModelOS tasks at the top for DEV, Medium, Juejin, Zhihu, X, and LinkedIn,
+plus 23 platform-blocked Zhihu backlog tasks). The latest checked
+`.github/publisher/posts_queue.txt` is empty; the backfill
+continues with one item per day after queued flagship posts. Each checkbox is one platform task. The normal target is one
 publication per day; documented catch-up slots may add another platform, never
 a second post on the same platform that day unless it redeems a catch-up gap.
 
