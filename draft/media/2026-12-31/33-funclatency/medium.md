@@ -34,8 +34,8 @@ reaches at about `2026-12-31T00:0xZ`. Nothing is published from this record unti
   with `# ` (`# ./funclatency …`, `# sudo ./funclatency -u vfs_read`); they are shell
   prompts, not headings.
 - Known-defect check: Medium's table-to-image defect does not apply (0 tables). The stuck
-  sentence here is a **source** defect, not a Medium conversion defect — `:7` of the
-  Conclusion reads `This` on its own line, a blank line, then ` blog post covered …`, so
+  sentence here is a **source** defect, not a Medium conversion defect — the Conclusion reads
+  `This` on its own line, a blank line, then ` blog post covered …`, so
   the upload carries `:187` and `:189` as two paragraphs. Faithful syndication preserves
   it; verify on the public page that Medium renders the same split and record it against
   the source, not against the API. The two `References`-style links on `:191` are complete
@@ -55,8 +55,27 @@ reaches at about `2026-12-31T00:0xZ`. Nothing is published from this record unti
   `publish-posts` with `platforms=medium`, `publish_count=1`, `draft_only=false`. If
   `gh workflow run` prints `Error: failed to parse: value expected`, check `gh run list`
   before re-dispatching — the run is usually already created.
-- QA state: pending. Feed body QA runs against `medium.com/feed/@yunwei356` (strip tags
-  then unescape, `<br>` → newline on the feed side only; never run the stripper over this
-  plain-Markdown artifact). Public-page QA (exact title, one `h1`,
-  `link[rel=canonical]`/`og:url`, heading and `pre` counts, the `This` split, claps and
-  responses, signed-out exact-title search) belongs to this run's `eunomia-social-radar`.
+- QA state: **published and QA-passed, 2026-12-31**. `publish-posts` run `52867569171`
+  (`platforms=medium`, `publish_count=1`, `draft_only=false`, head `85d588aad3a`) published it at
+  `2026-12-31T00:06:54.591Z` (LA 2026-12-30 16:06 PST, the LA 12-30 normal slot) as story
+  `e5e5dd4c41b6` <https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6>,
+  `publishStatus: public`, tags requested `ebpf`/`linux`/`tutorial` and returned by the API in the order
+  `linux`/`tutorial`/`ebpf`, `canonicalUrl` empty; the queue was cleared by bot commit `21cc93dca4b`.
+  Feed body QA (`lastBuildDate Thu, 31 Dec 2026 00:10:00 GMT`, ~3 min after publication; a second poll
+  at 00:27:29Z agreed): newest item, `pubDate` second-for-second with the API, 3 categories, 3 `pre`
+  equal to the 3 artifact fences line-for-line (112 lines), 8 `h4` = the artifact's 5 `##` + 3 `###` in
+  order and text, 0 H1 in `content:encoded`, 0 tables, 0 leftover fences, the only `img` the
+  `medium.com/_/stat` pixel, and the 6 content links identical to the artifact's 6 unique URLs, all
+  returning 200 on 2026-12-31. Residual token differences are all mechanical: `**…**` and backticks
+  dropped, `-`/`1.` list markers supplied by CSS (so ordered numbers vanish from the text), tag
+  boundaries inserting a space before trailing punctuation, and Medium's U+200A hair spaces around
+  em dashes. The `This` split rendered as two paragraphs on Medium (`<p>This</p><p>blog post covered
+  …</p>`) and identically on the canonical site page, which reads 1 H1 / 5 H2 / 3 H3 / 3 `pre` /
+  0 tables with a self-referential canonical — so the defect is confirmed as the source's. Visible
+  public-page QA by this run's `eunomia-social-radar`: the Cloudflare shell held at 00:13Z–00:20:53Z
+  and cleared at 00:28:26Z, after which the rendered title was exact, the document held exactly one
+  `h1`, `link[rel=canonical]` = `og:url` = the story's own URL, the body carried the source's eight
+  headings in order (both levels flatten to `h3` in the DOM, unlike the feed's `h4`), 3 `pre`, 0 tables,
+  0 content images, 0 claps / 0 responses at ~22 min, and the signed-out exact-title search returned
+  this story alone. Nothing is carried; the ledger rows are in `platforms/medium.json`,
+  `published.md`, `not-published.md` and the 2026-12-31 queue section.

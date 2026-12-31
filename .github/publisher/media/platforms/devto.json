@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -1074,6 +1074,13 @@
       "url": "https://dev.to/yunwei37/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-3o09",
       "status": "unchanged",
       "notes": "Visible page at 00:56Z-00:57Z: article H1 is the exact title, body 3 H2 / 5 H3 / 13 pre / 0 tables (the page's other h2 elements are DEV chrome - an AWS Marketplace block and the 'Top comments (0)' heading), tags ebpf/linux/tutorial/kernel, 'Top comments (0)' and a signed-out reaction strip of 0 0 0. link[rel=canonical] = og:url = the dev.to URL, so 3o09 stays inside DEV's self-canonical streak: an earlier note in this run claiming it pointed at eunomia.dev was mine rather than a reading and is corrected here, and a curl -L of the same URL returns the identical canonical and og:url. The merbridge diagram is re-hosted as dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/gmp6g7bwldwd7vogebuc.png and decodes at naturalWidth 800, so the known format=auto SVG-proxy defect does not apply to this asset. /dashboard -> /magic_links/new, so DEV is signed out. No DEV API was called today, so no account-wide listing figure belongs to this row; the checker's DEV line is 88/128 with all 86 ledger URLs live and its five unmapped docs/tutorials/* paths being index/reference/sub-pages, i.e. DEV's tutorial series is complete and the ten open gaps are Medium-only."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_profile_page_scroll_plus_visible_article_and_search_read",
+      "url": "https://dev.to/yunwei37/measuring-function-latency-with-ebpf-2ogk",
+      "status": "unchanged",
+      "notes": "No DEV publishing restart, and the account-wide figure now has a visible source: the profile page, scrolled, exposes DEV's own header count '95 posts' and 95 unique article links at 00:32:13Z, newest row still 55ne (2026-12-12), so 95 is unchanged and DEV is idle 19 days while Medium published 33-funclatency at 00:06:54Z. Today's Medium source does have a DEV twin, 2ogk, read at 00:18:01Z-00:18:57Z: article H1 = the exact title, body 5 content H2 / 3 H3 / 3 pre / 0 tables (the two extra in-article H2 are a promo block and the 'Top comments (0)' heading), link[rel=canonical] = og:url = the dev.to URL so it stays inside DEV's self-canonical streak, crayons-reaction__count = 2 on the Like button and 'Top comments (0)' - flat against the ledger and the first visible read of that 2. Its time datetime is 2024-09-30T17:47:47Z, which confirms the patrol's correction in draft/media/2026-12-31/33-funclatency/medium.md (not 2026-12-05), and the source's 'The complete source code: ...' blockquote is absent from the DEV body, corroborating the recorded DEV-side omission. DEV's visible search for 'Measuring Function Latency' ranks our copy first with no third-party re-host of the title; q=funclatency returns nothing. /dashboard -> /magic_links/new, so DEV stays signed out; the 21-engaged-rows figure was not re-read because profile rows expose no reaction counts, and it stays the 2026-12-29 API reading."
     }
   ],
   "references": [],

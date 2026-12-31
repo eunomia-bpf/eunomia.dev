@@ -3,7 +3,7 @@
   "platform_id": "x",
   "label": "X / Twitter",
   "kind": "social",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -147,6 +147,13 @@
     "The 2026-11-16 profile pass read only the first screen plus one status page; posts between 2026-08-02 and 2026-11-14 were not enumerated, so the ledger's 2026-08-01 through 2026-11-14 gap stays open."
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_guest_read_aria_labels",
+      "url": "https://x.com/yunwei37/status/2122736534206181608",
+      "status": "views_moved",
+      "notes": "Guest reads at both canonical ledger URLs, counters from aria-label. lean-proofs 2122736534206181608 = 2 replies / 4 reposts / 20 likes / 8 bookmarks / 2,075 views at 00:23:56Z: every interaction counter flat against 2026-12-30 and views +3 (2,072 -> 2,075), and the two visible replies are still not ours to answer. GPU-server 2122011756633665955 = 1 reply / 32 likes / 9 bookmarks / 1,112 views at 00:24:01Z, the first reading since 2026-12-29 (1,106): interactions flat, views +6. Signed out - guest jar __cuid, g_state, gt, guest_id*, personalization_id, no auth_token and no ct0, and /home -> https://x.com/ behind the sign-up wall at 00:27:55Z - so nothing can be authored and the profile counters and bookmark detail stay scoped nulls, not zeros."
+    },
     {
       "checked_at": "2026-12-30",
       "checked_via": "visible_signed_out_guest_read_aria_labels",

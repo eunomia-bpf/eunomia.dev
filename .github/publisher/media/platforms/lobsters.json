@@ -3,7 +3,7 @@
   "platform_id": "lobsters",
   "label": "Lobsters",
   "kind": "community",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -40,6 +40,13 @@
       "url": "https://lobste.rs/s/6himy4",
       "status": "search_behavior_changed",
       "notes": "Control-first re-read at 01:16Z-01:18Z: q=linux renders '23305 results' and q=GPU server '133 results', so the search and the extractor both work, yet q=eunomia, q=bpftime and q=agentsight each render '0 results' where 2026-12-29 recorded 2 and 2 with the same queries. Our submission is unaffected - lobste.rs/s/6himy4 renders live at -5 points, tags hardware/linux, 'eunomia.dev via rohanadwankar', 2 months ago - so the zero is Lobsters' term matching over title/body text, which does not index the eunomia.dev tag, and the 12-29 pair belongs to that earlier behaviour rather than to a deletion. Nothing to answer; the guest render showed only the story header, so the comment count was not re-read and stays the 2026-12-29 value (2: adrien, valpackett) rather than today's reading. Carry: re-test the term search once with a control before this ledger's Lobsters baseline is trusted again."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_browser_html_search_with_control_query",
+      "url": "https://lobste.rs/s/6himy4",
+      "status": "search_behavior_restored",
+      "notes": "Control-first re-read at 00:24:35Z-00:24:44Z: q=linux renders '20692 results' and q=GPU server '1043 results', and this time q=eunomia returned 2 and q=bpftime returned 2 - where 2026-12-30 recorded '0 results' for those two with the same controls working. Our submission appears in both result sets ('eunomia.dev via rohanadwankar'), so yesterday's zeros were Lobsters' search behaving oddly and the method item carried since 12-30 closes; q=agentsight is the only genuine 0. The control totals themselves moved (linux 23305 -> 20692, GPU server 133 -> 1043), so Lobsters' result counts are not a stable baseline for anything. lobste.rs/s/6himy4 renders live at -5 points, tags hardware/linux, with 2 comments - its first dated comment-count read: both comments are two months old, adrien calling the article 'vibewritten' and valpackett arguing the premise, so the only sustained public discussion of a Eunomia item is criticism that asks nothing of us."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "platform_id": "juejin",
   "label": "Juejin",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -340,6 +340,24 @@
       "visible_views": 137,
       "visible_comments": 0,
       "notes": "The Chinese copy of docs/tutorials/29-sockops/README.zh.md gets its first dated reading since October: 135 阅读 on the first load and 137 on the second at 01:13Z-01:14Z, with this run's own two visits inside that number, against 75 阅读 / 1 点赞 / 1 收藏 at 2026-10-12 - roughly +60 in eleven and a half weeks, slow but not stalled, and not evidence either way for a retirement review. 暂无评论数据 = 0 comments. Body intact: 3 H2 / 5 H3 / 13 pre / 0 tables, 1 content image (merbridge served from raw.githubusercontent.com at a pinned tutorial commit, naturalWidth 1328), link[rel=canonical] = the post's own /post/ URL, no 审核中/下架 marker. 点赞 and 收藏 were not readable in the guest render and are recorded as unavailable, not zero. Signed out: /creator falls back to the ordinary homepage behind a 登录/注册 prompt and the jar holds only s_v_web_id plus the __tea_* analytics pair - no sessionid - so nothing can be authored."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_post_page_read",
+      "article_url": "https://juejin.cn/post/7690830871915216922",
+      "status": "first_dated_reading",
+      "visible_views": 38,
+      "visible_comments": 0,
+      "notes": "The Chinese copy of docs/tutorials/33-funclatency/README.zh.md, published 2026-09-29 (LA) and read for the first time at 00:20:25Z: 38 阅读 / 评论 0, H1 '使用 eBPF 测量函数延迟', body intact at 5 H2 / 3 H3 / 3 pre / 0 tables / 0 images, link[rel=canonical] = the post's own /post/ URL, no 审核中/下架 marker, header date 2026-09-30 - 13 weeks for 38 views, slow but not stalled. One caution for later runs: the like control rendered '1点赞' here and '0点赞' on 7691585964054003758 in the same pass, where 2026-10-12 recorded 1 点赞 for that post, so the guest 点赞 digit is not a stable series and 阅读 stays the only trustworthy counter on this platform."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_post_page_read",
+      "article_url": "https://juejin.cn/post/7691585964054003758",
+      "status": "views_moved",
+      "visible_views": 139,
+      "visible_comments": 0,
+      "notes": "The Chinese 29-sockops copy reads 139 阅读 / 评论 0 at 00:20:50Z against 137 at 2026-12-30 01:14Z: +2, with this run's own visit inside the delta, and roughly +64 since the 2026-10-12 checkpoint's 75 阅读. Body intact at 3 H2 / 5 H3 / 13 pre / 0 tables with its one content image, self-canonical, no 审核中/下架 marker. /creator still falls back to the homepage behind a 登录/注册 prompt and the jar holds only s_v_web_id and the __tea_* analytics pair - no sessionid - so Juejin stays signed out and no reply is possible."
     }
   ],
   "published": [

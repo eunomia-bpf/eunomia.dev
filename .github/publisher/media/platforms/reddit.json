@@ -3,7 +3,7 @@
   "platform_id": "reddit",
   "label": "Reddit",
   "kind": "community",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -124,6 +124,13 @@
       "url": "https://www.reddit.com/r/eBPF/",
       "status": "unchanged",
       "notes": "r/eBPF loaded signed out at 01:16Z with no solution=/js_challenge=/jsc_token= parameters this run, so no challenge had to be solved, and 28 shreddit post cards rendered - none mentioning Eunomia, AgentSight, bpftime, eBPFOS, ActPlane or Gthulhu, so nothing in-window here is ours to answer. Two non-ours cards ticked and neither is about us: 'scry is my experimental bpftrace clone that can run over SSH' 14 -> 15 score with comments held at 2, and 'Project CASSANDRA' at 6 score / 1 comment. The quoted search re-reads were not repeated today, so the 2026-12-29 counts ('eunomia.dev' four results, 'eunomia-bpf' eleven, all token-matched third-party) remain the last reading rather than today's; no action either way."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_front_page_read",
+      "url": "https://www.reddit.com/r/eBPF/",
+      "status": "unchanged",
+      "notes": "r/eBPF loaded signed out at 00:24:19Z; the URL carried solution=/js_challenge=/jsc_token=, i.e. an auto-solved challenge rather than a block, and 28 shreddit post cards rendered. Nothing in-window is ours - no card mentions Eunomia, AgentSight, bpftime, eBPFOS, ActPlane, Gthulhu or yunwei - and the newest card is dated 2026-12-25, so there was no in-window discussion to answer. Every tracked card is flat against 2026-12-30 ('scry' 15 score / 2 comments, 'Project CASSANDRA' 6 / 1). The quoted-search re-reads were not repeated today, so the 2026-12-29 quoted counts stand."
     }
   ]
 }

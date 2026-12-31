@@ -3,7 +3,7 @@
   "platform_id": "zhihu",
   "label": "Zhihu",
   "kind": "longform_chinese",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_zh",
     "tutorials_zh"
@@ -127,6 +127,24 @@
       "visible_upvotes": 7,
       "visible_comments": 1,
       "notes": "Flat for a ninth run: buttons read ' 赞同 7' and ' 1 条评论' at 01:13Z-01:14Z (收藏 4), title still '在 Andorid 上运行 eBPF 程序' with the source's Andorid typo, body 4 pre / 0 tables, no competing copy, and the comment thread stays login-gated so its one comment remains unread. Still signed out: the jar carries d_c0, _xsrf, BEC, __zse_ck and no z_c0, so creator impressions stay unread and no reply is possible. Recorded so the next run does not go looking: this ledger maps no sockops row and no Zhihu URL for docs/tutorials/29-sockops/README.zh.md, so today's tutorial has no Zhihu copy - the Chinese copy exists only on Juejin (7691585964054003758)."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_article_read_plus_cookie_audit",
+      "article_url": "https://zhuanlan.zhihu.com/p/633818828",
+      "status": "unchanged",
+      "visible_upvotes": 7,
+      "visible_comments": 1,
+      "notes": "Flat for a tenth run: the buttons read ' 赞同 7' and ' 1 条评论' at 00:21:48Z, with 收藏 4 and 喜欢 3 readable at 00:22:30Z; title still '在 Andorid 上运行 eBPF 程序' with the source's Andorid typo, body 4 pre / 0 tables, and the comment thread stays login-gated, so that one comment's author and text remain unavailable, not a non-question. Still signed out: the jar carries d_c0, _xsrf, BEC, __zse_ck and no z_c0, so creator impressions stay unread, no reply is possible, and the queued Zhihu tasks stay platform-level blocked."
+    },
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_article_read",
+      "article_url": "https://zhuanlan.zhihu.com/p/844517627",
+      "status": "first_dated_reading",
+      "visible_upvotes": 2,
+      "visible_comments": 0,
+      "notes": "The Zhihu copy of docs/tutorials/33-funclatency/README.zh.md - today's Medium source - gets its first dated reading at 00:21:58Z and 00:22:35Z: 赞同 2 / 收藏 5, button reads '添加评论' = 0 comments, H1 exact '使用 eBPF 测量函数延迟', body 3 pre / 0 tables, no competing copy. It is the only Chinese copy of this tutorial carrying any engagement at all, and nothing in it asks a question, so it is a watch row rather than an action. Signed out, so no reply is possible even if one were due."
     }
   ],
   "published": [

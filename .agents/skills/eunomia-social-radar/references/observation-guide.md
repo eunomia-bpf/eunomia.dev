@@ -37,6 +37,13 @@ can produce the most valuable feedback. Do not collapse them into one score.
   time, link treatment, and platform format can change reach independently of
   article quality.
 - Never infer reader sentiment from reaction counts alone.
+- A platform's rendered heading level is not the source's. Medium renders both
+  `##` and `###` as `h3`, so compare the count and the text of headings, in
+  source order, and never call a faithful copy a structural defect because the
+  level differs.
+- Prefer a visible surface that already publishes the account-wide figure over
+  a hidden API: DEV's own profile header carries an `N posts` count, so the
+  article-count baseline needs no API read once the profile page is scrolled.
 
 ## Conversation Value
 

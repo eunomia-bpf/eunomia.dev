@@ -3,7 +3,7 @@
   "platform_id": "linkedin",
   "label": "LinkedIn",
   "kind": "professional_social",
-  "last_checked": "2026-12-30",
+  "last_checked": "2026-12-31",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,13 @@
     }
   ],
   "browser_observations": [
+    {
+      "checked_at": "2026-12-31",
+      "checked_via": "visible_signed_out_feed_probe_and_public_post_read",
+      "url": "https://www.linkedin.com/posts/yunwei37_ai-now-writes-lean-proofs-faster-than-lean-activity-7528503602819149824-eh28",
+      "status": "unchanged",
+      "notes": "The lean-proofs post rendered to a guest twice, at 00:23:09Z and 00:23:25Z (19,544 characters, no selectLanguage interstitial): main block aria '23 Reactions' with the '5 Comments' label, the same pair as 2026-12-29 and 2026-12-30, and Zhicheng Zhao's question is verbatim unchanged and still the only guest-visible comment, followed by 'To view or add a comment, sign in' - unanswered by us since ~2026-11-28, so it stays the standing reply candidate and still needs explicit operator authorization before a publisher acts. /feed/ -> /login/?session_redirect=... and the jar carries JSESSIONID, bcookie, lidc, g_state, lang, sdui_ver, timezone, aam_uuid with no li_at: signed out, nothing can be authored, and the post-level follower card stays unavailable rather than zero."
+    },
     {
       "checked_at": "2026-12-30",
       "checked_via": "visible_signed_out_post_page",

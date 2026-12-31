@@ -143,10 +143,18 @@ running the same regex over it deletes real text: `#include <bpf/bpf_endian.h>` 
 (2026-12-30). Compare artifact lines verbatim — trim ends and drop a fence's first-line indent, nothing more —
 and normalize only the feed's `<pre>`: `<br>` to newlines, strip tags, then unescape.
 
+Three more differences are expected output, not body loss, and each is channel-specific: the feed carries
+every source heading, `##` and `###` alike, as `<h4>` while the rendered DOM flattens both levels to `h3`, so
+predict heading counts per channel and never read either count as lost text (`e5e5dd4c41b6`, 2026-12-31, where
+5 `##` + 3 `###` appeared as 8 `h4` in the feed and 8 `h3` on the page); list markers are supplied by CSS, so a
+`- ` bullet's dash and an ordered list's `1.` simply vanish from any text extraction; and Medium sets hair
+spaces (U+200A) around em dashes, which reads as two extra tokens per dash against the artifact.
+
 The public story page can be gated while the API and feed answer: the Cloudflare interstitial held every load of
 `medium.com/@yunwei356/…` and `/p/<id>` on 2026-12-26, 2026-12-28 and 2026-12-29 (2026-12-27 readable), and a plain fetch
 returns 403. The gate is transient, not persistent: it lifted by itself with no sign-in at ~01:39Z on 2026-12-29 (after 17
-story loads) and at ~01:05Z on 2026-12-30 (after nine), in both cases inside the same run, and the visible checks then passed
+story loads), at ~01:05Z on 2026-12-30 (after nine) and at 00:28:26Z on 2026-12-31 (after five, ~15 min), in every case
+inside the same run, and the visible checks then passed
 on the first clear load. So keep re-navigating to the end of the run rather than settling for one retry about forty minutes
 after the first block — the visible page is the only place `link[rel=canonical]`, the single-H1 check and image decode can be
 closed — and carry them only if it is still holding at the end. Two reading notes: the challenge shell exposes no Ray to the

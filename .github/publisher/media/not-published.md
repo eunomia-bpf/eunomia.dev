@@ -1,10 +1,39 @@
 # Not Published / Pending Media Ledger
 
-Last checked: 2026-12-30
+Last checked: 2026-12-31
 
 This file tracks source posts that still need platform work. The latest checked `.github/publisher/posts_queue.txt` is empty; historical rows below are retained as candidate-source tracking, not proof that Medium/Dev.to are still queued.
 
 For full per-platform counts across all configured source files, run `python .github/publisher/media/check_media_ledger.py --show-missing`. The canonical machine-readable ledger uses one JSON file per platform under [`platforms/`](platforms/).
+
+2026-12-31: the `publish-posts` workflow (run 52867569171, head `85d588aad3a`, queue cleared by bot commit `21cc93dca4b`)
+published `docs/tutorials/33-funclatency/README.md` to Medium (<https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6>,
+`2026-12-31T00:06:54.591Z` = LA 2026-12-30 16:06 PST, story id `e5e5dd4c41b6`, `publishStatus: public`), using the LA 12-30 normal slot.
+Prepared from `draft/media/2026-12-31/33-funclatency/medium-upload.md` (193 lines, 10,346 bytes, sha256 `735dd05f…`) = the source
+(191 lines, 10,306 bytes, sha256 `03ec8031…`, unchanged since `34eb7423d73`) plus one duplicated H1 (`diff` = `2a3,4`). Unlike
+2026-12-28/29/30 there was no DEV artifact in the repository to build on - `draft/media/2026-09-29/33-funclatency/` holds only the
+Juejin Chinese artifact - and DEV's public `body_markdown` (article `2020904`, published `2024-09-30T17:47:47Z`, a date the visible
+DEV page's `<time datetime>` confirms) is a subset of the source: it drops the `> The complete source code: …/tree/main/src/33-funclatency`
+blockquote the source carries at `:7`. A DEV-side omission is not a repair, so the Medium copy came from the English source and carries
+no DEV delta; apart from that line the two English copies say the same thing. Medium coverage is now 84 of 129 English sources - the
+denominator rose from 128 today because `docs/blog/posts/ebpfos.md` landed on `main`, a new unmapped English blog source that is not
+queued - and the checker lists 14 unmapped English tutorial paths, of which 9 are publish candidates (`35-user-ringbuf` next, then
+`37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`, `44-scx-simple`, `49-hid`, `bpftrace-tutorial`,
+`xpu/flamegraph`) and 5 are not (`18-further-reading` directory index, `38-btf-uprobe/test-verify` and
+`42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages). The LA 12-01 catch-up slot stays
+unredeemed: Medium cannot publish twice on the same LA day and no other platform is executable (Zhihu still has no `z_c0`; Juejin, DEV,
+LinkedIn and X are signed out, and neither Juejin nor DEV has a candidate left in the queue). Body QA passed on the official feed
+(`lastBuildDate Thu, 31 Dec 2026 00:10:00 GMT`, ~3 min after publication): newest item, `pubDate` second-for-second with the API,
+3 `pre` equal to the 3 artifact fences line-for-line (112 lines), 8 `h4` = the source's 5 `##` + 3 `###`, 0 H1, 0 tables, 0 leftover
+fences, the only `img` the `/_/stat` counter pixel because this source has no image, and the 6 content URLs identical to the artifact's
+6 and all returning 200. The public page sat behind the Cloudflare interstitial at 00:13Z, 00:14:37Z, 00:14:52Z, 00:17:44Z and
+00:20:53Z and cleared by itself at 00:28:26Z - the fastest December pass - after which `eunomia-social-radar` closed every visible check
+on the first clear load: exact rendered title, exactly one `h1`, `link[rel=canonical]` = `og:url` = the story's own URL, the source's
+5 `##` + 3 `###` as eight headings in order (Medium flattens both levels to `h3` in the DOM, unlike the feed's `h4`), 3 `pre`, 0 tables,
+0 content images, 0 claps / 0 responses, and a signed-out exact-title search returning this story alone, so nothing is carried from this
+run on Medium. One defect stays open and it belongs to the source, not the platform: `README.md:185-187` splits a sentence into `This` /
+blank line / ` blog post covered …`, and both the Medium story and <https://eunomia.dev/tutorials/33-funclatency/> render it as two
+paragraphs, so the repair belongs in `docs/tutorials/33-funclatency/README.md`, which the patrol does not edit.
 
 2026-12-30: the `publish-posts` workflow (run 52643416306, head `db3fb4a07c0`, queue cleared by bot commit `eb9aff569ff`)
 published `docs/tutorials/29-sockops/README.md` to Medium (<https://medium.com/@yunwei356/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-72c96c0c6093>,
@@ -14,8 +43,9 @@ artifact `draft/media/2026-11-29/29-sockops/devto.md` plus one duplicated H1 (`d
 `docs/tutorials/29-sockops/README.md` (sha256 `44d71a27…`) is unchanged since that DEV copy, and the artifact's only content delta
 is DEV's `:21` rewrite of the relative `![merbridge](merbridge.png)` into `https://eunomia.dev/_content-assets/docs/tutorials/29-sockops/merbridge.png`
 (200) - mechanically necessary on Medium too, so the URL stays absolute. Medium coverage is now 83 of 128 English sources; the
-checker lists 15 unmapped English tutorial paths, of which 10 are publish candidates (`33-funclatency` next, DEV copy
-already in the repository; then `35-user-ringbuf`, `37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`,
+checker lists 15 unmapped English tutorial paths, of which 10 are publish candidates (`33-funclatency` next; corrected by the 2026-12-31 entry above - that DEV copy exists
+(article `2020904`, `2ogk`, published `2024-09-30T17:47:47Z`) but its artifact is not in this repository, and the article id
+`5141742` named here is `3o09`; then `35-user-ringbuf`, `37-uprobe-rust`, `39-nginx`, `40-mysql`, `42-xdp-loadbalancer/README.md`,
 `44-scx-simple`, `49-hid`, `bpftrace-tutorial`, `xpu/flamegraph`) and 5 are not (`18-further-reading` directory index,
 `38-btf-uprobe/test-verify` and `42-xdp-loadbalancer/connect.md` sub-pages, `compatibility.md` and `index.md` reference pages).
 The LA 12-01 catch-up slot stays unredeemed: Medium cannot publish twice on the same LA day and no other platform is executable.
