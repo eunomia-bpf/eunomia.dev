@@ -46,13 +46,13 @@ Compiling unmodified kernel C into eBPF bytecode works across the whole kernel. 
 | `01-minimal` | 22,217 | 22,217 | 15,540 (69.9%) | 20,117 |
 | `02-network` | 26,867 | 26,867 | 18,794 (70.0%) | 24,327 |
 | `03-filesystems` | 30,738 | 30,738 | 20,539 (66.8%) | 28,132 (91.5%) |
-| `04-isolation` | 31,692 | 31,692 | 20,980 (66.2%) | 29,094 (91.8%) |
+| `04-isolation` | 31,692 | 31,692 | 24,362 (76.9%) | 29,094 (91.8%) |
 
-In the largest build (`04-isolation`), the 29,094 functions that replace and restore live consist of 19,094 verified functions and 10,000 trusted functions. Most of the remaining 8.2% are not failures of live replacement: 1,967 of them are boot-only setup functions (`__init`) that Linux frees from memory as soon as startup finishes, so there is nothing left in RAM to replace.
+In the largest build (`04-isolation`), static verification reaches 24,362 of 31,692 functions (76.9%, or 80.6% of the 30,226 functions completing within verifier budgets), up from the frozen `v0.1.0` baseline of 20,980 (66.2%). Most of the remaining 8.2% that are not live-replaceable are not replacement failures: 1,988 of them are boot-only setup functions (`.init.text`) that Linux frees from memory as soon as startup finishes, so there is nothing left in RAM to replace.
 
-Looking at why the remaining functions fail the verifier turns up a surprise. Most people assume unbounded loops in kernel C are what break eBPF verification. Across the 8,165 functions with a recorded verifier refusal in [`04-isolation`](https://github.com/eunomia-bpf/ebpfos/blob/main/experiments/measure/rungs/04-isolation/2026-11-20/analysis.md), loop bounds rejected only 17.
+Looking at why the remaining functions fail the verifier turns up a surprise. Most people assume unbounded loops in kernel C are what break eBPF verification. Across the 3,588 functions with a classified verifier refusal in [`04-isolation`](https://github.com/eunomia-bpf/ebpfos/blob/main/experiments/measure/rungs/04-isolation/2026-12-26/analysis.md), loop bounds rejected only 22.
 
-Nearly four fifths of the failures come from pointer and bounds tracking instead. Kernel C regularly casts pointers across types, follows nullable links, and computes offsets in ways the Linux 7.1.8 verifier loses track of, leaving it unable to tell which memory block a pointer belongs to or how many bytes remain safe to read. Lost pointer origin accounts for 3,684 refusals, offset bounds for 1,367, and memory-size bounds for 1,358. That is why we are currently porting eBPFOS to Linux 7.5, which replaced the old verifier with a much stronger dataflow analyzer.
+Most of the failures come from pointer provenance and bounds tracking instead. Kernel C regularly casts pointers across types, follows nullable links, and computes offsets in ways the Linux 7.1.8 verifier loses track of, leaving it unable to tell which memory block a pointer belongs to or how many bytes remain safe to read. Lost pointer origin leads with 1,756 refusals, followed by unmodeled helpers and assembly (582), offset bounds (548), and program context accesses (228), while past-end accesses are down to 47. That is why we are porting eBPFOS to Linux 7.5, which replaced the old verifier with a stronger dataflow analyzer.
 
 ## What becomes possible when one service can swap its own kernel code
 
@@ -98,11 +98,11 @@ Running two versions of a file system on one machine means both versions read an
 
 eBPFOS avoids that split by locking a version to each operation when it starts. Publishing a change updates the selection rule in one step for new calls, while calls already in flight finish on the version they started with. Rolling back works the same way: new calls return to the old version right away, and old code is freed only after active calls drain.
 
-To check this switching logic carefully, we wrote a standalone Lean 4 model in [`formal/`](https://github.com/eunomia-bpf/ebpfos/tree/main/formal) (164 files, 1,704 proved theorems, zero `sorry`) proving that each operation runs under one consistent version, each container sees a coherent view, and rollback restores the earlier choice cleanly. Those proofs check the switching model rather than the compiled C and machine code itself; [`formal/mapping.md`](https://github.com/eunomia-bpf/ebpfos/blob/main/formal/mapping.md) spells out the assumptions between the two.
+To check this switching logic carefully, we wrote a standalone Lean 4 model in [`formal/`](https://github.com/eunomia-bpf/ebpfos/tree/main/formal) (174 files, 42K lines, 2,182 proved theorems and lemmas, zero `sorry` or custom axioms) proving that each operation runs under one consistent version, each container sees a coherent view, and rollback restores the earlier choice cleanly. Those proofs check the switching model rather than the compiled C and machine code itself; [`formal/mapping.md`](https://github.com/eunomia-bpf/ebpfos/blob/main/formal/mapping.md) spells out the assumptions between the two.
 
 Four clear limits still apply:
 
-- Roughly a third of the kernel remains in the unverified trusted tier today, so you must check real load logs rather than assuming every loaded component passed the verifier.
+- Roughly a quarter of the kernel (23.1% in `04-isolation`) remains in the unverified trusted tier today, so you must check real load logs rather than assuming every loaded component passed the verifier.
 - Swapping code per container isolates code versions, not kernel memory, so it does not replace virtual machines for security isolation.
 - Rolling back restores old code for future calls without undoing file writes that already happened.
 - The prebuilt images today only support x86-64 on Linux 7.1.8, while the move to Linux 7.5 is still in progress.
