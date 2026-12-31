@@ -12,7 +12,7 @@
   <link>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
   <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-  <description>Every web server, database, and cache on a Linux machine runs on the same kernel. When you upgrade a part of that kernel, every service takes the change together. On a test machine running three workloads side by side,</description>
+  <description>TL;DR: eBPFOS compiles every C function of unmodified Linux 7.1.8 into eBPF components.</description>
   <author>i@littlefisher.me (littlefisher)</author>
   <category>eBPF</category>
 </item>

@@ -12,7 +12,7 @@
   <link>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
   <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-  <description>一台 Linux 服务器上跑着网站、数据库和缓存，它们共用同一个内核。只要升级内核里的某个模块，整台机器上的所有服务都得一起受影响。我们在测试机上把 ext4 文件系统升级到更新的上游版本后，静态 HTTP 变快了 1.3%，但同一台机器上的 PostgreSQL 变慢了 5.8%，Redis 变慢了 3.4% 到 4.0%。因为只有一份内核，运维只能二选一：要么忍受数据库变慢，要么全机都不升级。</description>
+  <description>TL;DR： 我们做了 eBPFOS，把原版 Linux 7.1.8 的全部 C 函数自动编译成 eBPF 组件。在四档完整配置上，66% 到 70% 的函数通过了内核安全检查器，最高 91.8% 可以不重启、只对单个容器或进程在线替换并随时回滚；代价是未定制路径慢 1.4% 到 14.2%，且仍有约三分之一的内核代码暂未过检。</description>
   <author>i@littlefisher.me (littlefisher)</author>
   <category>eBPF</category>
 </item>
