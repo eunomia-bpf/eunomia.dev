@@ -67,11 +67,11 @@ The obvious question is how a hobby-sized OS drives a modern NVIDIA GPU without 
 
 The rest of the host runs from one owner core in a lock-free polling loop. That loop serves the NIC rings with an in-kernel TCP stack, HTTP and server-sent events, and the tokenizer. It also streams weights from polled NVMe queues straight into physical memory, watches GPU completion words and fault buffers, and hands CPU MoE expert work to dedicated worker cores. Step submission never blocks, so the owner keeps parsing requests and issuing I/O while the GPU computes. When every queue is quiet, cores sleep on memory words with `UMWAIT` and `MWAIT`, and the system delivered zero hardware interrupts during active serving windows.
 
-The implementation in the paper is 67,328 lines of Rust that compile to a 4.27 MiB text image. About three quarters is the kernel substrate and drivers, a quarter is bindings for three model families (dense Qwen3 models, the hybrid recurrent and attention Qwen3.5-27B in NVFP4, and the 512-expert Qwen3.8-Flash-Next MoE), and the policies are the 907 lines mentioned above.
+The implementation in the paper is 67,328 lines of Rust that compile to a 4.27 MiB text image. About three quarters is the kernel substrate and drivers, a quarter is bindings for three model families (dense Qwen3 models, the hybrid recurrent and attention Qwen3.8-27B in NVFP4 using the `qwen3_5` architecture, checkpoint `RadixArk/Qwen3.8-27B-NVFP4`, referred to by its architecture family name Qwen3.5-27B in the paper, and the 512-expert Qwen3.8-Flash-Next MoE), and the policies are the 907 lines mentioned above.
 
 ## What the measurements show
 
-All experiments ran on a 32 GiB RTX 5090 passed through with KVM VFIO into an identical 32 GiB virtual machine with four dedicated cores, so ModelOS and the Linux baselines saw the same hardware.
+All experiments ran on a 32 GiB RTX 5090 passed through with KVM VFIO into a matched 32 GiB virtual machine with pinned host cores, so ModelOS and the Linux baselines saw the same hardware.
 
 Switching models is the clearest win. With 19.6 GiB of 27B weights mirrored in host RAM, ModelOS parks the model by tearing down page tables in 54 to 63 ms and wakes it in 627 ms, with the first token at 0.92 s. A full park and wake round trip took 0.98 s, compared with 12.27 s for vLLM Sleep Level 1, which keeps weights in the same host-RAM tier, so the round trip is 12.5 times faster at equal footing. The 512-expert MoE parks in 29 ms and wakes in 88 ms because only the dense part of the model and the program state are restored eagerly, while cold experts stream in on demand.
 
@@ -103,4 +103,4 @@ Finally, the numbers come from one GPU type in one VM configuration. Some headli
 
 The idea worth keeping is simple. When a host exists only to serve models, the model is a better unit of OS management than the process. Once the kernel knows which memory is weights, which is KV, and which program a model runs, switching models reduces to page-table updates and DMA, and memory can be shared across models with policies that understand what they are moving.
 
-Read the full design and evaluation in the [arXiv paper](https://arxiv.org/abs/2612.35986), and find the source at [github.com/yunwei37/modelos](https://github.com/yunwei37/modelos).
+Read the full design and evaluation in the [arXiv paper](https://arxiv.org/abs/2612.35986), and find the source, [artifact guide](https://github.com/yunwei37/modelos/blob/main/ARTIFACT.md), and [structured benchmark provenance ledger](https://github.com/yunwei37/modelos/blob/main/results/arxiv-2612.35986-summary.json) at [github.com/yunwei37/modelos](https://github.com/yunwei37/modelos) (where `main` also adds Qwen4-35B-A3B serving and online reversible tuning).

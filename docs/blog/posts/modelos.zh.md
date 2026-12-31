@@ -67,11 +67,11 @@ flowchart LR
 
 主机的其余部分由一个主控核在一个无锁轮询循环里运行。这个循环处理网卡收发环，上面跑着内核内的 TCP 协议栈、HTTP 与 SSE 服务以及分词器；它还从轮询式 NVMe 队列把权重直接读进物理内存，监视 GPU 完成字和故障缓冲区，并把 CPU 上的 MoE 专家计算派给专用工作核。Step 提交从不阻塞，所以 GPU 计算时主控核可以继续解析请求、发起 I/O。所有队列都空闲时，处理器核用 `UMWAIT` 和 `MWAIT` 在内存字上休眠，活跃服务期间硬件中断数为零。
 
-论文中的实现共 67,328 行 Rust，编译后代码段为 4.27 MiB。大约四分之三是内核基座和驱动，四分之一是三类模型家族的绑定（稠密的 Qwen3 系列、NVFP4 量化的循环与注意力混合模型 Qwen3.5-27B，以及 512 专家的 MoE 模型 Qwen3.8-Flash-Next），策略层就是前面提到的 907 行。
+论文中的实现共 67,328 行 Rust，编译后代码段为 4.27 MiB。大约四分之三是内核基座和驱动，四分之一是三类模型家族的绑定（稠密的 Qwen3 系列、NVFP4 量化的循环与注意力混合模型 Qwen3.8-27B，采用 `qwen3_5` 架构、权重为 `RadixArk/Qwen3.8-27B-NVFP4`，论文沿用其架构家族名写作 Qwen3.5-27B，以及 512 专家的 MoE 模型 Qwen3.8-Flash-Next），策略层就是前面提到的 907 行。
 
 ## 测量结果说明了什么
 
-所有实验都在一张 32 GiB RTX 5090 上进行，显卡通过 KVM VFIO 直通给一台相同配置的 32 GiB 虚拟机，并分配四个专用 CPU 核，因此 ModelOS 和 Linux 对照组看到的是同样的硬件。
+所有实验都在一张 32 GiB RTX 5090 上进行，显卡通过 KVM VFIO 直通给一台相同配置的 32 GiB 虚拟机并绑定专用主机核，因此 ModelOS 和 Linux 对照组看到的是同样的硬件。
 
 模型切换的收益最明显。27B 模型在主机内存里保留一份 19.6 GiB 的权重镜像后，ModelOS 通过拆除页表在 54 到 63 ms 内完成停放，627 ms 唤醒就绪，0.92 s 出首个 token。一次完整的停放加唤醒耗时 0.98 s；同样把权重留在主机内存的 vLLM Sleep Level 1 需要 12.27 s，在同等条件下快了 12.5 倍。512 专家的 MoE 模型停放只要 29 ms、唤醒 88 ms，因为唤醒时只需立即恢复模型的稠密部分和程序状态，冷门专家按需流式加载。
 
@@ -103,4 +103,4 @@ GPU 引导记录需要按板卡和固件版本分别录制。换一款新显卡�
 
 值得记住的想法其实很简单：当一台主机只为模型服务而存在时，“模型”比“进程”更适合作为操作系统的管理单位。一旦内核知道哪些内存是权重、哪些是 KV、模型运行的是哪段程序，切换模型就只剩页表更新和 DMA，显存也可以由真正理解搬运对象的策略在多个模型之间共享。
 
-完整的设计与评估见 [arXiv 论文](https://arxiv.org/abs/2612.35986)，源码见 [github.com/yunwei37/modelos](https://github.com/yunwei37/modelos)。
+完整的设计与评估见 [arXiv 论文](https://arxiv.org/abs/2612.35986)，源码、[Artifact 复现指南](https://github.com/yunwei37/modelos/blob/main/ARTIFACT.md)和[结构化基准溯源台账](https://github.com/yunwei37/modelos/blob/main/results/arxiv-2612.35986-summary.json)见 [github.com/yunwei37/modelos](https://github.com/yunwei37/modelos)（`main` 分支还进一步加入了 Qwen4-35B-A3B 推理支持和在线可逆调优）。
