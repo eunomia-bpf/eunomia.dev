@@ -17,6 +17,15 @@
   <category>eBPF</category>
 </item>
 <item>
+  <title>ModelOS: what if the operating system managed models instead of processes?</title>
+  <link>https://eunomia.dev/blog/2026/12/30/modelos/</link>
+  <guid>https://eunomia.dev/blog/2026/12/30/modelos/</guid>
+  <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+  <description>TL;DR: ModelOS (arXiv:2612.35986) is a standalone Rust operating system that drives an NVIDIA GPU directly from ring 0 and makes the model itself the kernel&#39;s unit of management.</description>
+  <author>i@littlefisher.me (Littlefisher619)</author>
+  <category>eBPF</category>
+</item>
+<item>
   <title>AI Now Writes Lean Proofs Faster Than Lean Can Check Them</title>
   <link>https://eunomia.dev/blog/2026/11/06/ai-lean-proof-checking-cost/</link>
   <guid>https://eunomia.dev/blog/2026/11/06/ai-lean-proof-checking-cost/</guid>
@@ -293,15 +302,6 @@
   <pubDate>Mon, 21 Apr 2025 00:00:00 GMT</pubDate>
   <description>Profiling and tracing heterogeneous accelerators (GPUs, DPUs, and APUs) is crucial for optimizing performance in modern systems.</description>
   <author>yunwei356@gmail.com (yunwei37)</author>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>The Accelerator Toolkit: A Review of Profiling and Tracing for GPUs and other co-processor</title>
-  <link>https://eunomia.dev/blog/2025/04/11/the-accelerator-toolkit-a-review-of-profiling-and-tracing-for-gpus-and-other-co-processor/</link>
-  <guid>https://eunomia.dev/blog/2025/04/11/the-accelerator-toolkit-a-review-of-profiling-and-tracing-for-gpus-and-other-co-processor/</guid>
-  <pubDate>Fri, 11 Apr 2025 00:00:00 GMT</pubDate>
-  <description>Modern computing increasingly relies on specialized accelerators – notably GPUs, DPUs, and APUs – to handle diverse workloads.</description>
   <author>yt.xyxx@gmail.com (officeyutong)</author>
   <category>eBPF</category>
 </item>

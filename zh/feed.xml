@@ -17,6 +17,15 @@
   <category>eBPF</category>
 </item>
 <item>
+  <title>ModelOS：如果操作系统管理的是模型，而不是进程？</title>
+  <link>https://eunomia.dev/zh/blog/2026/12/30/modelos/</link>
+  <guid>https://eunomia.dev/zh/blog/2026/12/30/modelos/</guid>
+  <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+  <description>TL;DR： ModelOS（arXiv:2612.35986）是一个独立的 Rust 操作系统，它在 ring 0 直接驱动 NVIDIA GPU，并把模型本身作为内核的管理单位。在一张 32 GiB RTX 5090 上，27B 模型从主机内存停放再唤醒的完整往返降至 0.98 s（比同等条件的 vLLM Sleep Level 1 快 12.5 倍），六个超显存模型在突发流量下达到 83.7% 的 SLO</description>
+  <author>i@littlefisher.me (Littlefisher619)</author>
+  <category>eBPF</category>
+</item>
+<item>
   <title>AI 写 Lean 证明的速度，已经超过 Lean 检查它们的速度</title>
   <link>https://eunomia.dev/zh/blog/2026/11/06/ai-lean-proof-checking-cost/</link>
   <guid>https://eunomia.dev/zh/blog/2026/11/06/ai-lean-proof-checking-cost/</guid>
@@ -293,15 +302,6 @@
   <pubDate>Mon, 21 Apr 2025 00:00:00 GMT</pubDate>
   <description>对异构加速器（GPU、DPU和APU）进行性能分析和追踪对于优化现代系统的性能至关重要。本调研提供了一个深入的实现导向的综述，介绍了当前最先进的工具如何捕获低级执行细节。我们面向两类受众：(1) 工具开发者，他们希望了解现有性能分析工具的构建方式——包括它们钩住的接口以及如何追踪CPU和加速器；(2)</description>
   <author>yunwei356@gmail.com (yunwei37)</author>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>加速器工具箱：GPU和其他协处理器的性能分析和追踪详解</title>
-  <link>https://eunomia.dev/zh/blog/2025/04/11/the-accelerator-toolkit-a-review-of-profiling-and-tracing-for-gpus-and-other-co-processor/</link>
-  <guid>https://eunomia.dev/zh/blog/2025/04/11/the-accelerator-toolkit-a-review-of-profiling-and-tracing-for-gpus-and-other-co-processor/</guid>
-  <pubDate>Fri, 11 Apr 2025 00:00:00 GMT</pubDate>
-  <description>现代计算越来越依赖专用加速器——尤其是GPU、DPU和APU——来处理各种工作负载。图形处理单元(GPU)是一种大规模并行处理器，最初用于图形处理，现在在通用计算(HPC)和AI中必不可少。数据处理单元(DPU)是一种较新类型的可编程处理器，结合了CPU核心和高性能网络/存储引擎。DPU从CPU卸载网络、安全和存储任务，被认为是继CPU和GPU之后计算的&quot;第三支柱&quot;。同时，加速处理单元(APU)在一个芯片上集成了CPU和GPU组件——这</description>
   <author>yt.xyxx@gmail.com (officeyutong)</author>
   <category>eBPF</category>
 </item>
