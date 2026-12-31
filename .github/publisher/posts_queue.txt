@@ -1,1 +1,0 @@
-{"path": "draft/media/2026-12-31/33-funclatency/medium-upload.md", "tags": ["ebpf", "linux", "tutorial"]}
