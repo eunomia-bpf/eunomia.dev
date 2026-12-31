@@ -20,9 +20,10 @@ identify failure patterns, not banned words or sentence-shape quotas.
   introducing a taxonomy, formal model, or coined abstraction.
 - Make the title and description understandable without prior knowledge of a
   paper, project, or invented term.
-- Keep the opening paragraph short and easy to enter (typically two or three
-  sentences that set the concrete scene or question) before bringing in
-  detailed numbers, comparisons, or background.
+- Keep the entire opening section (everything before `<!-- more -->` or the
+  first `##` heading) short and easy to enter, and include an explicit `TL;DR`
+  summary up front so a busy reader gets the core claim, key result, and
+  tradeoff immediately.
 - Within the opening screen, tell the reader what problem exists, why it matters,
   and what the article argues.
 - A report may be deep without sounding like a paper abstract. Academic quality

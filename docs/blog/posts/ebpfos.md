@@ -1,18 +1,16 @@
 ---
 date: 2026-12-30
 slug: ebpfos-linux-as-composable-ebpf-components
-description: Every service on a Linux machine shares one kernel, so a change that helps one workload can slow down another. We compiled all of Linux 7.1.8 into eBPF components so a running kernel can swap almost any function for a single container or process without rebooting, and measured both the gains and the baseline cost.
+description: Compiling Linux 7.1.8 into eBPF components that can be swapped live per container or process, with measured gains and baseline costs.
 ---
 
 # We Compile All of Linux Into eBPF, and Replace Any Function Live
 
+> **TL;DR:** [eBPFOS](https://github.com/eunomia-bpf/ebpfos) compiles every C function of unmodified Linux 7.1.8 into eBPF components. Across full builds, 66% to 70% pass the verifier and up to 91.8% can be replaced and rolled back live for a single container or process. The tradeoff is 1.4% to 14.2% baseline overhead on unmodified workloads, with about a third of the kernel still unverified.
+
 A Linux server often runs a web server, a database, and a cache side by side, all sharing one kernel. Upgrade one subsystem, and every service on the box takes the change together.
 
-On a test machine running those three workloads together, upgrading `ext4` to a newer upstream version made static HTTP 1.3% faster, while PostgreSQL slowed down by 5.8% and Redis slowed down by 3.4% to 4.0%. With one kernel image, you either live with the slowdown on your databases or give up the upgrade for the web server.
-
-Linux's built-in eBPF can load safety-checked programs inside the kernel, and some hooks apply to a single container or network interface, but only where kernel maintainers built a hook in advance. If the code you want to change lives inside a file system, a network driver, or a syscall handler, no hook is waiting there. Kernel livepatching can replace arbitrary functions, but it switches the whole machine at once and does not check the new code for safety.
-
-We built [eBPFOS](https://github.com/eunomia-bpf/ebpfos) to flip that model around. Instead of plugging small scripts into fixed hooks, it compiles all of Linux 7.1.8's own C functions into eBPF components so a running kernel can replace almost any function for one container, one process, or selected requests. Across four complete builds (22,217 to 31,692 functions), 66% to 70% pass the kernel's safety checker and up to 91.8% can be replaced and rolled back without rebooting. The tradeoff is equally concrete: unmodified workloads run 1.4% to 14.2% slower on this kernel, and about a third of the kernel still cannot pass the checker yet.
+On a test machine running those three workloads together, upgrading `ext4` made static HTTP 1.3% faster while slowing PostgreSQL by 5.8% and Redis by 3.4% to 4.0%. Standard eBPF only runs where kernel maintainers placed a hook in advance, and kernel livepatching switches the whole machine at once without verification, so we flipped the model and compiled Linux itself into scoped, replaceable eBPF components.
 
 <!-- more -->
 
