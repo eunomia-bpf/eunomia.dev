@@ -20,6 +20,9 @@ identify failure patterns, not banned words or sentence-shape quotas.
   introducing a taxonomy, formal model, or coined abstraction.
 - Make the title and description understandable without prior knowledge of a
   paper, project, or invented term.
+- Keep the opening paragraph short and easy to enter (typically two or three
+  sentences that set the concrete scene or question) before bringing in
+  detailed numbers, comparisons, or background.
 - Within the opening screen, tell the reader what problem exists, why it matters,
   and what the article argues.
 - A report may be deep without sounding like a paper abstract. Academic quality
@@ -82,7 +85,8 @@ notation does not reduce precision, remove it.
 ## Paragraphs And Sentences
 
 - Develop one coherent thought in a paragraph. Do not place unrelated fact cards
-  next to each other.
+  next to each other, and split long walls of text that pack multiple
+  experiments, mechanisms, or caveats into a single block.
 - Let paragraph and sentence length follow the thought. A page of equally sized
   paragraphs or uniformly short sentences feels mechanical.
 - Keep a condition, contrast, cause, and consequence connected when they form
