@@ -8,11 +8,11 @@
   <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://eunomia.dev/feed.xml" rel="self" type="application/rss+xml" />
   <item>
-  <title>eBPFOS: Turning All of Linux into Dynamically Composable eBPF Components</title>
+  <title>We Compile All of Linux Into eBPF, and Replace Any Function Live</title>
   <link>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
   <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-  <description>Every container, database, web server, and background job on a Linux host shares a single kernel image.</description>
+  <description>Put nginx, PostgreSQL, and Redis on the same Linux machine, and they share one kernel image.</description>
   <author>i@littlefisher.me (littlefisher)</author>
   <category>eBPF</category>
 </item>

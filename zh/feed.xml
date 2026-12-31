@@ -8,11 +8,11 @@
   <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://eunomia.dev/zh/feed.xml" rel="self" type="application/rss+xml" />
   <item>
-  <title>eBPFOS：把整个 Linux 内核变成可动态组合的 eBPF 组件</title>
+  <title>我们把整个 Linux 编译成 eBPF，并在线替换任意函数</title>
   <link>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
   <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-  <description>在一台 Linux 宿主机上，容器、数据库、Web 服务和后台任务通常共享同一份内核镜像。这种设计让系统维护保持统一，却在需要修改内核行为时把所有业务绑在一起。在我们的实测中，把运行中的 ext4 替换为更新的上游版本后，静态 HTTP 吞吐提升了 1.3%，但同一台机器上的 PostgreSQL 吞吐下降了 5.8%，Redis 下降了 3.4% 到 4.0%。对某个业务有利的内核改动，很可能会拖慢旁边的邻居。传统 Linux</description>
+  <description>把 nginx、PostgreSQL 和 Redis 放在同一台 Linux 机器上，它们共用同一份内核镜像。只要升级子系统，整台机器上的服务就得一起承担结果。在我们的测试虚拟机上，把运行中的 ext4 换成更新的上游版本后，静态 HTTP 吞吐涨了 1.3%，但同一台机器上的 PostgreSQL 掉了 5.8%，Redis 掉了 3.4% 到</description>
   <author>i@littlefisher.me (littlefisher)</author>
   <category>eBPF</category>
 </item>
