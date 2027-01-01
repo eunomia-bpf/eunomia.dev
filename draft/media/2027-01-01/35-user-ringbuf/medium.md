@@ -1,4 +1,4 @@
-# Medium publication record — tutorial 35-user-ringbuf (2027-01-01)
+# Medium publication record — tutorial 35-user-ringbuf (prepared 2027-01-01, dispatched 2027-01-02)
 
 - Source: `docs/tutorials/35-user-ringbuf/README.md` — 225 lines, 12,278 bytes,
   sha256 `56cde46786a5c8d3975a4cb87e62b682c9aadda894ecc1c79e15552c5a6e404b`, unchanged
@@ -43,5 +43,5 @@
   self-canonical like the twelve before it.
 - Channel: `.github/publisher/posts_queue.txt` → `publish-posts` workflow
   (`platforms=medium`, `publish_count=1`, `draft_only=false`).
-- Slot: the LA 2026-12-31 normal slot, reached at about `2027-01-01T00:0xZ`.
-- QA state: prepared; publication pending.
+- Slot: LA 2027-01-01 normal slot (dispatched 2027-01-02 local +08 / 2027-01-01T19:5xZ = LA 11:5x PST, before the usual 16:00 PST dispatch; LA 2026-12-31 slot was already spent by ModelOS DEV/Medium on 2027-01-01T00:1xZ). The 2027-01-02 radar found Juejin, Zhihu, X and LinkedIn all signed out in the visible profile, so the four queued ModelOS browser items were not executable and this no-login Medium gap-fill was the first eligible action.
+- QA state: prepared; publication pending (dispatching 2027-01-02).
