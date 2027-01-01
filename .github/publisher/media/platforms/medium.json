@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2027-01-01",
+  "last_checked": "2027-01-02",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,22 @@
     }
   ],
   "published": [
+    {
+      "id": "medium-5945577563cb",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "title": "eBPF Development Practices: Asynchronously Send to Kernel with User Ring Buffer",
+      "url": "https://medium.com/@yunwei356/ebpf-development-practices-asynchronously-send-to-kernel-with-user-ring-buffer-5945577563cb",
+      "canonical_url": null,
+      "source_path": "docs/tutorials/35-user-ringbuf/README.md",
+      "tags": [
+        "ebpf",
+        "linux",
+        "tutorial"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_visible_public_page_qa",
+      "notes": "Fifth Medium tutorial-gap item after 33-funclatency (2026-12-31), filling the LA 2027-01-01 normal slot on 2027-01-02 local +08 (2027-01-01T19:50:31.736Z = LA 11:50 PST, dispatched before the usual 16:00 PST window; LA 2026-12-31 slot was spent by ModelOS DEV/Medium). Not a queue row: the 2027-01-02 radar found Juejin, Zhihu, X and LinkedIn all signed out in the visible profile, so the four queued ModelOS browser items (queue lines 597-600) were not executable and this no-login Medium gap-fill was the first eligible action. `publish-posts` run 53190536519 (dry run 53190476669 first), platforms=medium, publish_count=1, draft_only=false, head da513d43729; story 5945577563cb, publishedAt 1798833031736 = 2027-01-01T19:50:31.736Z, publishStatus public, queue cleared by bot commit b4bb50a. Upload draft/media/2027-01-01/35-user-ringbuf/medium-upload.md = English source plus one duplicated H1 only (diff 2a3,4); DEV copy 4fef (2024-01-20) is a stale subset missing the source-code blockquote, so the upload was built from the English source. Visible public-page QA (CDP 9222, 2027-01-01T19:5xZ): exact H1, 8 h3 (4 source ## + 4 ###), 6 pre, link[rel=canonical] and og:url self-referential, tags Ebpf/Linux/Tutorial. Official RSS still served its 19:48:10 GMT cache at re-fetch, so feed QA is pending cache refresh, not a defect."
+    },
     {
       "id": "medium-800b4b1882f0",
       "status": "confirmed",
@@ -502,7 +518,8 @@
     "docs/tutorials/28-detach/README.md": "https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e",
     "docs/tutorials/29-sockops/README.md": "https://medium.com/@yunwei356/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-72c96c0c6093",
     "docs/tutorials/33-funclatency/README.md": "https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6",
-    "docs/blog/posts/modelos.md": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd"
+    "docs/blog/posts/modelos.md": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd",
+    "docs/tutorials/35-user-ringbuf/README.md": "https://medium.com/@yunwei356/ebpf-development-practices-asynchronously-send-to-kernel-with-user-ring-buffer-5945577563cb"
   },
   "browser_observations": [
     {
@@ -707,6 +724,13 @@
       "url": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd",
       "status": "published_confirmed_body_page_qa_pending",
       "notes": "Story 0d7acaf8babd (ModelOS) confirmed public by the API response and by the official feed, which carried it as the newest item at lastBuildDate Fri, 01 Jan 2027 00:23:27 GMT about six minutes after the 00:17:05.695Z publish, with pubDate second-for-second equal to the API and categories gpu/ai/rust. Body integrity from the feed is complete: 7 h4 for the artifact's 7 `##` in order, 0 h1/h2/h3, 1 blockquote, 0 pre, 0 tables, no mermaid residue, 3 re-hosted figures plus the stat pixel, 4 content links identical to the artifact's 4 URLs and all 200, and every one of the 39 body paragraphs present verbatim under strict canonicalisation. The account feed now reads 10 items with this story at the head and 33-funclatency second. The HTML surface was gated in the pre-publish pass (Ray a72d436378a1c52e at ~00:05Z); the visible checks are carried by the 2027-01-01 radar, which keeps re-navigating until the gate clears."
+    },
+    {
+      "checked_at": "2027-01-02",
+      "checked_via": "visible_public_page_dom_after_secret_backed_api_publish",
+      "url": "https://medium.com/@yunwei356/ebpf-development-practices-asynchronously-send-to-kernel-with-user-ring-buffer-5945577563cb",
+      "status": "published_confirmed_page_qa_passed_rss_cache_pending",
+      "notes": "Story 5945577563cb confirmed public by API response and visible page: exact H1, 8 h3, 6 pre, self-canonical/og, Ebpf/Linux/Tutorial tags, complete ending. RSS feed still returned lastBuildDate Fri, 01 Jan 2027 19:48:10 GMT (pre-publish cache) on re-fetch after 45s, so feed body diff remains to be re-read when the cache refreshes; page DOM QA already covers headings/pre/canonical."
     }
   ],
   "references": [],

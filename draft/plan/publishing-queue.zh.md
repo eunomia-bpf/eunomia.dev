@@ -1,8 +1,13 @@
 # 内容发布滚动队列
 
-> 状态：内部执行草案，不发布。更新时间：2027-01-01。
+> 状态：内部执行草案，不发布。更新时间：2027-01-02。
 > 节奏：从上到下处理，每个 checkbox 是一个平台发布任务；正常每天一条，漏发日期按下方补发缺口补齐。
 > 授权：`排队` 表示定时巡检可以完成该任务的准备、浏览器预览、真实发布和公开页检查；`待确认` 与 `阻塞` 不授权发布。
+
+### 2027-01-02 排期（LA 时区）
+
+- [x] Medium：`docs/tutorials/35-user-ringbuf/README.md`（台账缺口补入，非 `排队` 行；准备稿 2027-01-01 已备好）。由 `publish-posts` workflow（run `53190536519`，`platforms=medium`，`publish_count=1`，`draft_only=false`，head `da513d43729`；先 dry run `53190476669` 只校验不发布）在 `2027-01-01T19:50:31.736Z`（2027-01-02 本地 +08；LA 2027-01-01 11:50 PST，早于惯常 16:00 PST 窗口）公开：<https://medium.com/@yunwei356/ebpf-development-practices-asynchronously-send-to-kernel-with-user-ring-buffer-5945577563cb>（story `5945577563cb`，`publishStatus: public`，topics `ebpf`/`linux`/`tutorial`，`canonicalUrl` 为空即自指）；队列由 bot 提交 `b4bb50a` 清空。可见公开页 QA 通过：精确 H1、8 个 `h3`（4 `##` + 4 `###`）、6 个 `pre`、自指 `canonical`/`og:url`；官方 RSS 仍返回 19:48:10 GMT 的发布前缓存，feed 正文 diff 待缓存刷新。准备稿 `draft/media/2027-01-01/35-user-ringbuf/medium-upload.md`（英文源 + 复制一份 H1，`diff` 恰为 `2a3,4`），记录同目录 `medium.md`。
+- 额度口径：用掉 **LA 2027-01-01 正常额度**（LA 2026-12-31 额度已由 ModelOS DEV/Medium 于 2027-01-01T00:1xZ 用掉）。开窗 CDP 9222 无响应（`curl` rc=7），supervisor 只停在 `waiting for config`，根因仍是新容器缺 `/usr/local/bin/runuser`；`sudo -n ln -sfn /usr/sbin/runuser /usr/local/bin/runuser` 后约 20 秒恢复（`Chromium ready on 127.0.0.1:9222, pid=674`）。派 `eunomia-social-radar` 一次（可见浏览器）：掘金 `/creator/home` 落登录壳（无 `sessionid_ss`）、知乎 `/creator` 落 `/signin`（无 `z_c0`）、X `/home` 落登录页（无 `auth_token`）、LinkedIn `/feed/` 落 `/uas/login`（无 `li_at`）——队列前四条 ModelOS 掘金/知乎/X/LinkedIn `排队` 行全部平台级阻塞，继续原样保留；ModelOS DEV/Medium 公开页均复核通过（DEV 0/0/0，Medium 0 claps / 0 responses）。故本轮取唯一免登录通道：Medium 缺口补入 `35-user-ringbuf`（33-funclatency 之后下一条）。下个 Medium 候选 `37-uprobe-rust`，起稿前先 diff 英文源与 DEV 副本。
 
 ### 2027-01-01 排期（LA 时区）
 
