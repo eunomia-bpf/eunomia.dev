@@ -3,7 +3,7 @@
   "platform_id": "medium",
   "label": "Medium",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-31",
+  "last_checked": "2027-01-01",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -402,6 +402,22 @@
       ],
       "checked_via": "secret_backed_publish_posts_api_plus_official_rss_body_diff",
       "notes": "Fourteenth item of the Medium tutorial gap (11-bootstrap 12-18, 12-profile 12-19, 13-tcpconnlat 12-20, 14-tcpstates 12-21, 16-memleak 12-22, 17-biopattern 12-23, 19-lsm-connect 12-24, 20-tc 12-25, 21-xdp 12-26, 22-android 12-27, 24-hide 12-28, 28-detach 12-29, 29-sockops 12-30, 33-funclatency now). `publish-posts` run 52867569171 (`platforms=medium`, `publish_count=1`, `draft_only=false`, head 85d588aad3a) returned `publishStatus: public` with `publishedAt 1798675614591` = 2026-12-31T00:06:54.591Z = LA 2026-12-30 16:06 PST, which spent the LA 2026-12-30 normal slot; the queue was emptied by bot commit 21cc93dca4b. Tags were requested as ebpf/linux/tutorial and the API returned the same set ordered linux/tutorial/ebpf. The upload `draft/media/2026-12-31/33-funclatency/medium-upload.md` (193 lines, 10,346 bytes, sha256 735dd05f31a88d95617c14435d8644817e2e6431aed20ee55a81fc2e47983342) = the source (191 lines, 10,306 bytes, sha256 03ec8031d72594ff88f9978981929915eabd4023499514f4296945ea6e736eb3, unchanged since 34eb7423d73) plus one duplicated H1 (`diff` = `2a3,4`). First Medium copy of a tutorial whose DEV copy is two years old: `devto.json` maps the source to DEV `2ogk`, article 2020904, published 2024-09-30T17:47:47Z — the 2026-12-30 queue note was wrong twice about it (article id `5141742` is `3o09`, the 29-sockops copy, and the date is not 2026-12-05); the visible DEV page's `<time datetime>` confirms 2024-09-30. Unlike 2026-12-28/29/30 there was no DEV artifact in the repository to use as a base (`draft/media/2026-09-29/33-funclatency/` holds only the Juejin Chinese artifact), and DEV's public `body_markdown` turned out to be a subset of the source: it drops the `> The complete source code: <…/tree/main/src/33-funclatency>` blockquote the source carries at `:7`. That is a DEV-side omission, not a repair, so the Medium copy was built from the English source and no DEV delta was carried; every other line is byte-identical between the two English copies."
+    },
+    {
+      "id": "medium-0d7acaf8babd",
+      "status": "confirmed",
+      "date": "2027-01-01",
+      "title": "ModelOS: what if the operating system managed models instead of processes?",
+      "url": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd",
+      "canonical_url": null,
+      "source_path": "docs/blog/posts/modelos.md",
+      "tags": [
+        "ai",
+        "gpu",
+        "rust"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_official_rss_body_diff",
+      "notes": "Second publication of the ModelOS post on the same LA day and the first Medium story that is not a tutorial-gap backfill since 2026-12-14: it comes from the second `排队` row of the queue. Slot accounting: DEV took the LA 2026-12-31 normal slot at 00:14:28Z, so this 00:17:05.695Z publication redeems the one catch-up slot still open since LA 2026-12-01, which had sat unredeemed for a month only because Medium cannot publish twice on one LA day and no second platform was executable (draft/media/2026-12-03/run-log.md:55). Different platforms, so the one-per-platform-per-LA-day rule holds. `publish-posts` run 53060927354 (dry run 53060839909 first), platforms=medium, publish_count=1, draft_only=false, head ec23c420c83; story 0d7acaf8babd, publishStatus public, publishedAt 1798762625695 = 2027-01-01T00:17:05.695Z = LA 2026-12-31 16:17:05 PST; tags requested ai/gpu/rust, returned gpu/ai/rust; canonicalUrl empty, i.e. self-referential, as with every story this workflow made. Artifact `draft/media/2027-01-01/modelos/medium-upload.md` (100 lines, 14,151 bytes, sha256 86abbbfcb5bd3d13...) is the DEV artifact plus one duplicated H1 (diff = 8a9,10). Feed body QA at lastBuildDate Fri, 01 Jan 2027 00:23:27 GMT (~6 min after publish): newest item, pubDate second-for-second with the API, categories gpu/ai/rust, 0 h1/h2/h3 and exactly 7 h4 equal to the artifact's 7 `##` in order, 1 blockquote (the TL;DR), 0 pre, 0 tables, no mermaid or fence residue, the 4 content links exactly the artifact's 4 external URLs (all 200 on 2027-01-01), and 3 content images re-hosted on cdn-images-1 (max/757/0*vlIAXsGaa7_vgNqd.png, max/696/0*csoOrgTk0OssLk7k.png, max/856/0*Wu4x56-EkPdUvWja.png; 200 image/png at 53,321 / 58,626 / 107,239 bytes against the site's 52,592 / 58,236 / 107,026, so the same three figures re-encoded), the only other img being the medium.com/_/stat pixel. Completeness: all 39 artifact body paragraphs were found in content:encoded under strict alphanumeric canonicalisation in 55-character chunks; the 2,222-vs-2,301 word difference is front matter, two H1 copies, the `<!-- more -->` comment, image alt text and Markdown syntax. Pre-publication duplicates: 0 hits in this ledger's 25 published rows and 81 mappings, empty `git log -S modelos`, 0 mentions in published.md, no ModelOS entry in the account feed read at 00:05Z; the signed-out search/posts?q= channel sat behind the Cloudflare shell (Ray a72d436378a1c52e) and is recorded unanswered, not clean. Carried to a visible page: single h1, canonical = og:url, rendered heading list, the three figures decoding, first clap/response reading."
     }
   ],
   "confirmed_source_urls": {
@@ -485,7 +501,8 @@
     "docs/tutorials/24-hide/README.md": "https://medium.com/@yunwei356/ebpf-practical-tutorial-hiding-process-or-file-information-800b4b1882f0",
     "docs/tutorials/28-detach/README.md": "https://medium.com/@yunwei356/running-ebpf-after-application-exits-the-lifecycle-of-ebpf-programs-29e6a9c6155e",
     "docs/tutorials/29-sockops/README.md": "https://medium.com/@yunwei356/ebpf-development-practices-accelerating-network-request-forwarding-with-sockops-72c96c0c6093",
-    "docs/tutorials/33-funclatency/README.md": "https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6"
+    "docs/tutorials/33-funclatency/README.md": "https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6",
+    "docs/blog/posts/modelos.md": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd"
   },
   "browser_observations": [
     {
@@ -683,6 +700,13 @@
       "url": "https://medium.com/@yunwei356/measuring-function-latency-with-ebpf-e5e5dd4c41b6",
       "status": "published_confirmed_body_and_page_qa_both_closed",
       "notes": "Story e5e5dd4c41b6 (tutorial 33-funclatency) confirmed public by the API response and by the official feed, which carried it as the newest item at `lastBuildDate Thu, 31 Dec 2026 00:10:00 GMT`, ~3 minutes after the 00:06:54.591Z publish (a second poll at 00:27:29Z agreed), with `pubDate Thu, 31 Dec 2026 00:06:54 GMT` second-for-second equal to the API and categories linux/tutorial/ebpf. Body integrity from the feed: 3 `pre` equal to the 3 artifact fences line-for-line (112 lines); 8 `h4` equal to the artifact's 5 H2 + 3 H3 in order and text; 0 H1 in `content:encoded` (neither H1 copy is carried); 0 tables; 0 leftover fences; the only `img` is the `medium.com/_/stat` counter pixel because the source has no image; the 6 content links are exactly the artifact's 6 unique URLs and all returned 200 on 2026-12-31. Residual token differences against the artifact are all mechanical: `**…**`/backticks dropped, `-` and `1.` list markers supplied by CSS so the ordered numbers vanish from the text, `<h4>`/`<li>`/`<strong>` boundaries inserting a space before trailing punctuation, and Medium's U+200A hair spaces around em dashes (`functions\\u200a—\\u200aespecially`). The stuck sentence at source `README.md:185-187` (`This` / blank line / ` blog post covered …`) renders as two paragraphs on Medium (`<p>This</p><p>blog post covered …</p>`) and identically on the canonical page <https://eunomia.dev/tutorials/33-funclatency/> (curl DOM read at 00:1xZ: 1 H1 / 5 H2 / 3 H3 / 3 `pre` / 0 tables, `link[rel=canonical]` = `og:url` = the page URL), so it is a source defect faithfully preserved, not an API defect; the fix belongs in `docs/tutorials/33-funclatency/README.md`, which patrol does not edit. Visible public-page QA by this run's radar: the Cloudflare shell held at 00:13Z, 00:14:37Z, 00:14:52Z, 00:17:44Z and 00:20:53Z and cleared at 00:28:26Z (~15 min, the fastest December pass); on the first clear load the rendered `<title>` was `Measuring Function Latency with eBPF | by yunwei37 | Dec, 2026 | Medium` with `og:title` the exact title, exactly one `h1` in the document (the duplicate H1 produced no second heading), `link[rel=canonical]` = `og:url` = this story's own medium.com URL (the seventh consecutive December story read self-canonical), the body carrying 8 headings in source order — both source levels flatten to `h3` in the DOM, unlike the feed's `h4` — 3 `pre`, 0 tables, 0 content images, 5 min read, tags Ebpf/Linux/Tutorial, and it ends with the source's last three paragraphs. Claps/responses render with no digits at ~22-23 min (0 / 0), matching the signed-out profile list; signed-out `search/posts?q=Measuring Function Latency with eBPF` at 00:30:45Z returned this story alone, so no duplicate copy exists. Nothing is carried from this run on Medium."
+    },
+    {
+      "checked_at": "2027-01-01",
+      "checked_via": "official_rss_body_diff_then_visible_story_dom_pending",
+      "url": "https://medium.com/@yunwei356/modelos-what-if-the-operating-system-managed-models-instead-of-processes-0d7acaf8babd",
+      "status": "published_confirmed_body_page_qa_pending",
+      "notes": "Story 0d7acaf8babd (ModelOS) confirmed public by the API response and by the official feed, which carried it as the newest item at lastBuildDate Fri, 01 Jan 2027 00:23:27 GMT about six minutes after the 00:17:05.695Z publish, with pubDate second-for-second equal to the API and categories gpu/ai/rust. Body integrity from the feed is complete: 7 h4 for the artifact's 7 `##` in order, 0 h1/h2/h3, 1 blockquote, 0 pre, 0 tables, no mermaid residue, 3 re-hosted figures plus the stat pixel, 4 content links identical to the artifact's 4 URLs and all 200, and every one of the 39 body paragraphs present verbatim under strict canonicalisation. The account feed now reads 10 items with this story at the head and 33-funclatency second. The HTML surface was gated in the pre-publish pass (Ray a72d436378a1c52e at ~00:05Z); the visible checks are carried by the 2027-01-01 radar, which keeps re-navigating until the gate clears."
     }
   ],
   "references": [],

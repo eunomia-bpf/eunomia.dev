@@ -3,7 +3,7 @@
   "platform_id": "devto",
   "label": "Dev.to",
   "kind": "longform_syndication",
-  "last_checked": "2026-12-31",
+  "last_checked": "2027-01-01",
   "target_source_sets": [
     "blog_posts_en",
     "tutorials_en"
@@ -17,6 +17,23 @@
     }
   ],
   "published": [
+    {
+      "id": "devto-3jii",
+      "status": "confirmed",
+      "date": "2027-01-01",
+      "title": "ModelOS: what if the operating system managed models instead of processes?",
+      "url": "https://dev.to/yunwei37/modelos-what-if-the-operating-system-managed-models-instead-of-processes-3jii",
+      "canonical_url": "https://dev.to/yunwei37/modelos-what-if-the-operating-system-managed-models-instead-of-processes-3jii",
+      "source_path": "docs/blog/posts/modelos.md",
+      "tags": [
+        "ai",
+        "gpu",
+        "rust",
+        "linux"
+      ],
+      "checked_via": "secret_backed_publish_posts_api_plus_exact_body_markdown_compare",
+      "notes": "First DEV publication since 2026-12-12 and the first syndication of the ModelOS post added to main on 2026-12-31. Taken from the top of `draft/plan/publishing-queue.zh.md`: the first `排队` row of the queue is this DEV task, so it is the patrol's first eligible authorized action, and 2027-01-01T00:14:28Z = LA 2026-12-31 16:14 PST spends the LA 2026-12-31 normal slot (nothing had been published on that LA day; the previous publication of any platform was Medium at 2026-12-31T00:06:54Z, which was LA 2026-12-30). `publish-posts` run 53060606254 (dry run 53060527751 first) with `platforms=devto`, publish_count=1, draft_only=false, head 22b338fb944; queue cleared by bot commit 5aaaada0140. Article 5427948, language en, reading_time_minutes 9, tags accepted as `ai, gpu, rust, linux`, canonical_url equal to DEV's own URL (the workflow sends no canonical field), 0 reactions / 0 comments at creation, cover_image null, description and social_image auto-derived from the TL;DR blockquote. Artifact `draft/media/2027-01-01/modelos/devto.md` (98 lines, 14,073 bytes, sha256 7611f8e3cdac2bbb...) is the source plus exactly two mechanical changes named by not-published.md on 2026-12-31: the three `imgs/modelos-*.png` links absolutised to `https://eunomia.dev/_content-assets/docs/blog/posts/imgs/...` (each 200 image/png before submission) and the single ```mermaid flowchart replaced by a prose paragraph carrying the same seven edges, because DEV renders a mermaid fence as a plain <pre> (measured on 2027-01-01 in three DEV posts, e.g. eric_dequ/mermaid-markdown-22i9 with five such blocks, and mirzaleka/mermaidjs-sketching-diagrams-using-code-556b showing its `:::mermaid` directive literally). Verification: re-running publish.py's front-matter and first-H1 strip on the artifact yields 13,494 characters and DEV's public body_markdown is 13,494 characters and compares equal; the body shows 7 `##` and no other level, 0 fences, 0 `mermaid`/`flowchart` tokens and the three absolute image URLs. Pre-publication duplicates: 0 hits in this ledger's 42 published rows and 82 mappings, empty `git log -S modelos`, 0 mentions in published.md, no ModelOS title among the 95 articles the public author API lists, and DEV search for ModelOS returns only unrelated Portuguese 'modelos' posts. Carried to a visible page: the three figures decoding through DEV's media2.dev.to wrapper, the rendered H2 hierarchy, og:url, and the first reaction/comment reading."
+    },
     {
       "id": "devto-55ne",
       "status": "confirmed",
@@ -809,7 +826,8 @@
     "docs/tutorials/37-uprobe-rust/README.md": "https://dev.to/yunwei37/ebpf-practice-tracing-user-space-rust-applications-with-uprobe-4eom",
     "docs/tutorials/40-mysql/README.md": "https://dev.to/yunwei37/using-ebpf-to-trace-mysql-queries-234k",
     "docs/tutorials/49-hid/README.md": "https://dev.to/yunwei37/ebpf-tutorial-fixing-broken-hid-devices-without-kernel-patches-2l9h",
-    "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne"
+    "docs/tutorials/xpu/flamegraph/README.md": "https://dev.to/yunwei37/ebpf-by-example-building-a-gpu-flamegraph-profiler-with-cupti-55ne",
+    "docs/blog/posts/modelos.md": "https://dev.to/yunwei37/modelos-what-if-the-operating-system-managed-models-instead-of-processes-3jii"
   },
   "browser_observations": [
     {
@@ -1081,6 +1099,13 @@
       "url": "https://dev.to/yunwei37/measuring-function-latency-with-ebpf-2ogk",
       "status": "unchanged",
       "notes": "No DEV publishing restart, and the account-wide figure now has a visible source: the profile page, scrolled, exposes DEV's own header count '95 posts' and 95 unique article links at 00:32:13Z, newest row still 55ne (2026-12-12), so 95 is unchanged and DEV is idle 19 days while Medium published 33-funclatency at 00:06:54Z. Today's Medium source does have a DEV twin, 2ogk, read at 00:18:01Z-00:18:57Z: article H1 = the exact title, body 5 content H2 / 3 H3 / 3 pre / 0 tables (the two extra in-article H2 are a promo block and the 'Top comments (0)' heading), link[rel=canonical] = og:url = the dev.to URL so it stays inside DEV's self-canonical streak, crayons-reaction__count = 2 on the Like button and 'Top comments (0)' - flat against the ledger and the first visible read of that 2. Its time datetime is 2024-09-30T17:47:47Z, which confirms the patrol's correction in draft/media/2026-12-31/33-funclatency/medium.md (not 2026-12-05), and the source's 'The complete source code: ...' blockquote is absent from the DEV body, corroborating the recorded DEV-side omission. DEV's visible search for 'Measuring Function Latency' ranks our copy first with no third-party re-host of the title; q=funclatency returns nothing. /dashboard -> /magic_links/new, so DEV stays signed out; the 21-engaged-rows figure was not re-read because profile rows expose no reaction counts, and it stays the 2026-12-29 API reading."
+    },
+    {
+      "checked_at": "2027-01-01",
+      "checked_via": "dev_public_api_article_read_plus_visible_search_and_author_list",
+      "url": "https://dev.to/yunwei37/modelos-what-if-the-operating-system-managed-models-instead-of-processes-3jii",
+      "status": "published_confirmed_body_exact_page_qa_pending",
+      "notes": "Article 5427948 created 00:14:28Z and read back from `GET https://dev.to/api/articles/5427948` in the same window: title exact, tags ai/gpu/rust/linux, canonical self-referential, published_at/published_timestamp 2027-01-01T00:14:28Z, positive_reactions_count 0, comments_count 0. Body compared exactly against the artifact after publish.py's strip: 13,494 characters both sides, equal. The account list used for the duplicate check went 95 -> 96 posts with this article. Visible-page DOM checks are handed to the 2027-01-01 radar, including the documented fresh-URL 404 window."
     }
   ],
   "references": [],
