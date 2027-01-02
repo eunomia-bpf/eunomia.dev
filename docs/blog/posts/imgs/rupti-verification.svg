@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">rupti: dual-layer Lean 4 verification across 48 production Rust files</text>
+
+  <!-- Layer 1 -->
+  <rect x="24" y="60" width="912" height="122" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.6"/>
+  <text x="42" y="84" font-size="13.5" font-weight="bold" fill="#0b0b0b">LAYER 1 · Verified no_std Core (src/core/, 17 #![forbid(unsafe_code)] modules, 11,725 SLOC)</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Aeneas Value Semantics</text>
+    <text x="56" y="138">675/675 production functions</text>
+    <text x="56" y="156">945/945 incl. 270 loop bodies</text>
+
+    <rect x="348" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="362" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Proved System Invariants</text>
+    <text x="362" y="138">MPMC ring disjointness, 128-bit clock,</text>
+    <text x="362" y="156">OpenRM/PMA wrap, PC decode, graph slots</text>
+
+    <rect x="654" y="96" width="264" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="668" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Zero-Hole Lean 4.36 Audit</text>
+    <text x="668" y="138">3,259 theorems · 31,717 declarations</text>
+    <text x="668" y="156">0 sorry / admit / axiom / bv_decide</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="312" y1="132" x2="344" y2="132"/>
+    <line x1="618" y1="132" x2="650" y2="132"/>
+  </g>
+
+  <line x1="480" y1="184" x2="480" y2="210" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2 -->
+  <rect x="24" y="214" width="912" height="122" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.6"/>
+  <text x="42" y="238" font-size="13.5" font-weight="bold" fill="#0b0b0b">LAYER 2 · Whole-Crate MIR Control Flow &amp; Negative Testing (src/ffi/ + cupti/src/, 48/48 Rust files)</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="56" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Charon MIR Dominance</text>
+    <text x="56" y="292">2,968 MIR bodies · 39,413 blocks</text>
+    <text x="56" y="310">1,297 Requires claims in 1,295 theorems</text>
+
+    <rect x="348" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="362" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">FlowLean CI &amp; Mutations</text>
+    <text x="362" y="292">17 symbolic contracts in flowlean.toml</text>
+    <text x="362" y="310">3/3 fault mutations rejected by kernel</text>
+
+    <rect x="654" y="250" width="264" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="668" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">ABI, Miri &amp; Host Suites</text>
+    <text x="668" y="292">883/883 negative C/DMA/CUPTI cases</text>
+    <text x="668" y="310">Zero transmute · Miri + AArch64 QEMU</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="312" y1="286" x2="344" y2="286"/>
+    <line x1="618" y1="286" x2="650" y2="286"/>
+  </g>
+
+  <line x1="480" y1="338" x2="480" y2="364" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3 -->
+  <rect x="24" y="368" width="912" height="82" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="42" y="394" font-size="13.5" font-weight="bold" fill="#0b0b0b">EXPLICIT TRUSTED COMPUTING BASE (218-LINE C11 SHIM, NATIVE FFI &amp; GPU HARDWARE)</text>
+  <text x="42" y="416" font-size="12" fill="#52514e">cupti/c/shim.c (218 lines) · src/ffi/atomic.rs (113 SLOC) · non-extracted FFI/CUPTI internals · AArch64 syscall asm</text>
+  <text x="42" y="436" font-size="12" fill="#52514e">NVIDIA OpenRM kernel driver, GPU GSP firmware &amp; PMA hardware · rustc/linker · host OS thread &amp; clock semantics</text>
+</svg>

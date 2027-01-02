@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="579" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">verihook: cold-path safe publication and zero-lock Linux hot path</text>
+
+  <!-- COLD PATH -->
+  <text x="24" y="70" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">COLD PATH (ATTACH / RELOCATE / PUBLISH)</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="24" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="38" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">1. Decode &amp; validate</text>
+    <text x="38" y="126">x86-64 / AArch64 fail-closed</text>
+    <text x="38" y="144">Rejects LOCK, FF /2, /3, and</text>
+    <text x="38" y="162">jumps into stolen bytes</text>
+
+    <rect x="260" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.8"/>
+    <text x="274" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">2. Near-page trampoline</text>
+    <text x="274" y="126">PC-relative relocation inside</text>
+    <text x="274" y="144">private W^X RX code page +</text>
+    <text x="274" y="162">RW slot metadata (16,384 max)</text>
+
+    <rect x="496" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+    <text x="510" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">3. Bounded publication</text>
+    <text x="510" y="126">IH_QUIESCENT, atomic hotpatch,</text>
+    <text x="510" y="144">or cooperative Linux park</text>
+    <text x="510" y="162">(90 ms cap, tgkill liveness)</text>
+
+    <rect x="732" y="82" width="204" height="92" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="746" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">4. Lifecycle &amp; reclaim</text>
+    <text x="746" y="126">ih_detach disables in 42–55 ns</text>
+    <text x="746" y="144">ih_enable reactivates slot</text>
+    <text x="746" y="162">ih_reclaim_quiescent frees</text>
+  </g>
+  <g stroke="#52514e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="232" y1="128" x2="256" y2="128"/>
+    <line x1="468" y1="128" x2="492" y2="128"/>
+    <line x1="704" y1="128" x2="728" y2="128"/>
+  </g>
+  <line x1="599" y1="176" x2="599" y2="230" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="610" y="206" font-size="11.5" fill="#2a78d6" font-weight="bold">publishes trampoline or updates GOT/slot</text>
+
+  <!-- HOT PATH -->
+  <text x="24" y="222" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">HOT PATH (ZERO HEAP, ZERO LOCKS, ZERO SYSCALLS ON LINUX)</text>
+  <rect x="24" y="234" width="912" height="260" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="44" y="260" font-size="14" font-weight="bold" fill="#0b0b0b">Three hook primitives sharing one ABI dispatcher (x86-64 &amp; AArch64, Linux &amp; macOS)</text>
+
+  <!-- Left column: 3 entry primitives -->
+  <g font-size="12" fill="#52514e">
+    <rect x="44" y="276" width="218" height="58" rx="7" fill="#ffffff" stroke="#52514e"/>
+    <text x="58" y="299" font-size="13" font-weight="bold" fill="#0b0b0b">Inline / Hotpatch (ih_attach)</text>
+    <text x="58" y="319">5-byte JMP or 2-byte padded entry</text>
+
+    <rect x="44" y="346" width="218" height="58" rx="7" fill="#ffffff" stroke="#52514e"/>
+    <text x="58" y="369" font-size="13" font-weight="bold" fill="#0b0b0b">GOT Slot (ih_got_attach)</text>
+    <text x="58" y="389">Zero code patching; CET-friendly</text>
+
+    <rect x="44" y="416" width="218" height="58" rx="7" fill="#ffffff" stroke="#18794e" stroke-width="1.6"/>
+    <text x="56" y="439" font-size="12" font-weight="bold" fill="#0b0b0b">Direct Swap (ih_pointer_replace)</text>
+    <text x="56" y="459">Atomic slot swap: 2.08 ns (+0.05 ns)</text>
+  </g>
+
+  <!-- Middle: Dispatcher + ABI tiers -->
+  <rect x="298" y="276" width="302" height="198" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+  <text x="314" y="301" font-size="13.5" font-weight="bold" fill="#0b0b0b">Asm Dispatcher (x86_64.S / aarch64.S)</text>
+  <text x="314" y="321" font-size="12" fill="#52514e">Preserves host errno; reentry skips hook</text>
+
+  <rect x="314" y="334" width="270" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="357" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold">Full:</tspan> XSAVE 2,688 B / full NEON (104 ns)</text>
+
+  <rect x="314" y="378" width="270" height="36" rx="5" fill="#eef6ff" stroke="#2a78d6"/>
+  <text x="326" y="401" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold" fill="#2a78d6">IH_FAST_ABI:</tspan> int + FP/SIMD args (30.5 ns)</text>
+
+  <rect x="314" y="422" width="270" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="445" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold">IH_INT_ONLY:</tspan> integer regs only (25.3 ns Arm)</text>
+
+  <!-- Right: Return probe & Original target -->
+  <rect x="636" y="276" width="280" height="94" rx="8" fill="#ffffff" stroke="#52514e"/>
+  <text x="652" y="300" font-size="13" font-weight="bold" fill="#0b0b0b">Entry / Replace Callback</text>
+  <text x="652" y="320" font-size="12" fill="#52514e">Observe args or set ctx-&gt;overridden = 1</text>
+  <text x="652" y="338" font-size="12" fill="#52514e">On non-override, jumps to relocated</text>
+  <text x="652" y="356" font-size="12" fill="#52514e">original prologue + target body</text>
+
+  <rect x="636" y="382" width="280" height="92" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.6"/>
+  <text x="652" y="406" font-size="13" font-weight="bold" fill="#0b0b0b">Return Probe (22 frames / 592 B TLS)</text>
+  <text x="652" y="426" font-size="12" fill="#52514e">Auto register-only analyzer selects:</text>
+  <text x="652" y="444" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold" fill="#18794e">IH_STACK_FRAME:</tspan> 16 B CFA/FP/RA unwind</text>
+  <text x="652" y="462" font-size="12" fill="#52514e">Fallback: zero-delta TLS carrier stub</text>
+
+  <!-- Arrows inside hot path -->
+  <g stroke="#52514e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="264" y1="305" x2="294" y2="336"/>
+    <line x1="264" y1="375" x2="294" y2="375"/>
+    <line x1="602" y1="323" x2="632" y2="323"/>
+    <line x1="602" y1="428" x2="632" y2="428"/>
+  </g>
+  <!-- Direct swap bypass note -->
+  <text x="298" y="486" font-size="11.5" fill="#18794e">Direct swap bypasses dispatcher completely; invokes native ABI replacement directly.</text>
+
+  <!-- Bottom summary bar -->
+  <g font-size="12.5" fill="#0b0b0b">
+    <text x="24" y="524"><tspan font-weight="bold">Footprint:</tspan> ~20 KiB stripped .so (vs. 10.57 MiB Frida Gum), 10 C11 symbols, no_std Rust with zero C++ or allocator dependency</text>
+    <text x="24" y="546"><tspan font-weight="bold">Latency (x86-64):</tspan> 30.6 ns fast override (~8.4× vs. Frida 258.1 ns) · 31.1 ns entry (~3.5×) · 69.9 ns return (~2.5×)</text>
+    <text x="24" y="568"><tspan font-weight="bold">Armv9 Cortex-X925 (PAC/BTI):</tspan> 25.32 ns fast entry · 1.80 ns pointer replace · 160,000 live 16-thread CMODX cycles passed</text>
+  </g>
+</svg>

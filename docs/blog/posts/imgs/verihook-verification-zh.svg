@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">verihook：双层 Lean 4 形式化验证与显式可信基边界</text>
+
+  <rect x="24" y="60" width="912" height="122" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.6"/>
+  <text x="42" y="84" font-size="13.5" font-weight="bold" fill="#0b0b0b">第一层 · 安全 Rust 核心（#![forbid(unsafe_code)]，5,362 SLOC，占生产代码 70.45%）</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">src/arch、src/hook、src/runtime</text>
+    <text x="56" y="138">指令解码与重定位、ELF/GOT 解析、</text>
+    <text x="56" y="156">静默停泊与槽位生命周期状态机</text>
+
+    <rect x="348" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="362" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Aeneas Lean 4 值语义提取</text>
+    <text x="362" y="138">322/322 函数全部进入定理声明</text>
+    <text x="362" y="156">2,875 条定理 · 0 sorry · 3 标准公理</text>
+
+    <rect x="654" y="96" width="264" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="668" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">真实指令集一致性核对</text>
+    <text x="668" y="138">373 万条 ELF 指令长度核对 iced-x86</text>
+    <text x="668" y="156">16,075 步具体执行 + 6,400 分支向量</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="312" y1="132" x2="344" y2="132"/>
+    <line x1="618" y1="132" x2="650" y2="132"/>
+  </g>
+
+  <line x1="480" y1="184" x2="480" y2="210" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="24" y="214" width="912" height="122" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.6"/>
+  <text x="42" y="238" font-size="13.5" font-weight="bold" fill="#0b0b0b">第二层 · 全库 MIR 控制流检查与汇编字节同步（src/sys：1,582 SLOC；汇编：598 SLOC）</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="56" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Charon MIR 与 FlowLean CI</text>
+    <text x="56" y="292">覆盖全部 25 个文件 887 个函数体</text>
+    <text x="56" y="310">170 条 CFG 定理 + 声明式控制流契约</text>
+
+    <rect x="348" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="362" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">硬编码 unsafe 预算门禁</text>
+    <text x="362" y="292">unsafe fn &lt;= 35，unsafe 块 &lt;= 114</text>
+    <text x="362" y="310">FFI 圈复杂度 &lt;= 10，至多 1 处 transmute</text>
+
+    <rect x="654" y="250" width="264" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="668" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">机器码与回栈表逐字节同步</text>
+    <text x="668" y="292">889 字节 x86-64 与 258 条 AArch64 指令</text>
+    <text x="668" y="310">35 个 Linux ELF .eh_frame 区间校验</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="312" y1="286" x2="344" y2="286"/>
+    <line x1="618" y1="286" x2="650" y2="286"/>
+  </g>
+
+  <line x1="480" y1="338" x2="480" y2="364" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="24" y="368" width="912" height="82" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="42" y="394" font-size="13.5" font-weight="bold" fill="#0b0b0b">不可消减的可信基（显式列在证明之外）</text>
+  <text x="42" y="416" font-size="12" fill="#52514e">CPU 指令集与硬件内存序 · Linux/macOS 内核与动态链接器 ABI · libc / libSystem · rustc、汇编器与链接器</text>
+  <text x="42" y="436" font-size="12" fill="#52514e">Aeneas/Charon 提取忠实度 · 调用方契约（串行化冷路径操作，确保静默后再调用 ih_reclaim_quiescent）</text>
+</svg>

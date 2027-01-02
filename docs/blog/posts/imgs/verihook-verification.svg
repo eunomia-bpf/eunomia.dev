@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">verihook: two-layer Lean 4 verification and explicit trust boundary</text>
+
+  <!-- Layer 1: Safe Core (Green) -->
+  <rect x="24" y="60" width="912" height="122" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.6"/>
+  <text x="42" y="84" font-size="13.5" font-weight="bold" fill="#0b0b0b">LAYER 1 · Safe Rust Core (#![forbid(unsafe_code)], 5,362 SLOC, 70.45% of production code)</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">src/arch, src/hook, src/runtime</text>
+    <text x="56" y="138">Decoder, relocator, ELF/GOT parser,</text>
+    <text x="56" y="156">quiescence &amp; slot lifecycle rules</text>
+
+    <rect x="348" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="362" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Aeneas Lean 4 Extraction</text>
+    <text x="362" y="138">322/322 functions in theorem statements</text>
+    <text x="362" y="156">2,875 theorems · 0 sorry · 3 std axioms</text>
+
+    <rect x="654" y="96" width="264" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="668" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Concrete ISA Conformance</text>
+    <text x="668" y="138">3.73M ELF lengths vs. iced-x86</text>
+    <text x="668" y="156">16,075 concrete steps + 6,400 vectors</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="312" y1="132" x2="344" y2="132"/>
+    <line x1="618" y1="132" x2="650" y2="132"/>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="480" y1="184" x2="480" y2="210" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Control-Flow + Assembly Sync (Blue) -->
+  <rect x="24" y="214" width="912" height="122" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.6"/>
+  <text x="42" y="238" font-size="13.5" font-weight="bold" fill="#0b0b0b">LAYER 2 · Whole-Crate MIR Control Flow &amp; Byte-Synced Assembly (src/sys: 1,582 SLOC; asm: 598 SLOC)</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="56" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Charon MIR + FlowLean CI</text>
+    <text x="56" y="292">887/887 distinct bodies across 25 files</text>
+    <text x="56" y="310">170 CFG theorems + flowlean.toml rules</text>
+
+    <rect x="348" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="362" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Tight Unsafe Budget</text>
+    <text x="362" y="292">unsafe fn &lt;= 35, unsafe blocks &lt;= 114</text>
+    <text x="362" y="310">max FFI CC &lt;= 10, at most 1 transmute</text>
+
+    <rect x="654" y="250" width="264" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="668" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Machine-Code &amp; CFI Sync</text>
+    <text x="668" y="292">889 x86-64 bytes &amp; 258 AArch64 words</text>
+    <text x="668" y="310">35 Linux ELF .eh_frame FDEs verified</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="312" y1="286" x2="344" y2="286"/>
+    <line x1="618" y1="286" x2="650" y2="286"/>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="480" y1="338" x2="480" y2="364" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Explicit TCB (Amber) -->
+  <rect x="24" y="368" width="912" height="82" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="42" y="394" font-size="13.5" font-weight="bold" fill="#0b0b0b">IRREDUCIBLE TRUSTED COMPUTING BASE (EXPLICITLY OUTSIDE PROOFS)</text>
+  <text x="42" y="416" font-size="12" fill="#52514e">CPU ISA &amp; hardware memory ordering · Linux/macOS kernel &amp; loader ABI · libc / libSystem · rustc, assembler &amp; linker</text>
+  <text x="42" y="436" font-size="12" fill="#52514e">Aeneas/Charon extraction fidelity · Caller contract (serialize cold ops, establish quiescence before ih_reclaim_quiescent)</text>
+</svg>

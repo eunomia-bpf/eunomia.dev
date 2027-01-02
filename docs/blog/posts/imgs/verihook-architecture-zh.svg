@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="579" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">verihook：冷路径安全发布与零锁 Linux 热路径架构</text>
+
+  <!-- COLD PATH -->
+  <text x="24" y="70" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">冷路径（挂载 / 指令重定位 / 在线发布）</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="24" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="38" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">1. 解码与安全校验</text>
+    <text x="38" y="126">x86-64 / AArch64 遇险即拒</text>
+    <text x="38" y="144">拒绝 LOCK、间接调用 FF /2 /3</text>
+    <text x="38" y="162">与跳回被覆写窗口的分支</text>
+
+    <rect x="260" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.8"/>
+    <text x="274" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">2. 近页跳板布局</text>
+    <text x="274" y="126">在私有 W^X 可执行页重定位</text>
+    <text x="274" y="144">PC 相对指令；配套 RW 槽位</text>
+    <text x="274" y="162">元数据（单进程 16,384 槽）</text>
+
+    <rect x="496" y="82" width="206" height="92" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+    <text x="510" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">3. 有界发布机制</text>
+    <text x="510" y="126">静默更新、2 字节热补丁或</text>
+    <text x="510" y="144">Linux 协作停泊（90 ms 上限，</text>
+    <text x="510" y="162">tgkill 存活性检查无死锁）</text>
+
+    <rect x="732" y="82" width="204" height="92" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="746" y="106" font-size="13.5" font-weight="bold" fill="#0b0b0b">4. 生命周期与回收</text>
+    <text x="746" y="126">ih_detach 42 至 55 ns 停用</text>
+    <text x="746" y="144">ih_enable 原地重新激活</text>
+    <text x="746" y="162">ih_reclaim_quiescent 回收</text>
+  </g>
+  <g stroke="#52514e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="232" y1="128" x2="256" y2="128"/>
+    <line x1="468" y1="128" x2="492" y2="128"/>
+    <line x1="704" y1="128" x2="728" y2="128"/>
+  </g>
+  <line x1="599" y1="176" x2="599" y2="230" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="610" y="206" font-size="11.5" fill="#2a78d6" font-weight="bold">发布可执行跳板或原子更新 GOT / 槽位</text>
+
+  <!-- HOT PATH -->
+  <text x="24" y="222" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">热路径（Linux 命中路径零堆分配、零锁、零系统调用）</text>
+  <rect x="24" y="234" width="912" height="260" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="44" y="260" font-size="14" font-weight="bold" fill="#0b0b0b">三种插桩原语共用一套汇编分发器（x86-64 与 AArch64，Linux 与 macOS）</text>
+
+  <g font-size="12" fill="#52514e">
+    <rect x="44" y="276" width="218" height="58" rx="7" fill="#ffffff" stroke="#52514e"/>
+    <text x="58" y="299" font-size="13" font-weight="bold" fill="#0b0b0b">内联 / 热补丁（ih_attach）</text>
+    <text x="58" y="319">5 字节跳转或 2 字节前导热补丁</text>
+
+    <rect x="44" y="346" width="218" height="58" rx="7" fill="#ffffff" stroke="#52514e"/>
+    <text x="58" y="369" font-size="13" font-weight="bold" fill="#0b0b0b">GOT 槽位（ih_got_attach）</text>
+    <text x="58" y="389">不改代码页，兼容 x86 CET</text>
+
+    <rect x="44" y="416" width="218" height="58" rx="7" fill="#ffffff" stroke="#18794e" stroke-width="1.6"/>
+    <text x="56" y="439" font-size="12" font-weight="bold" fill="#0b0b0b">直接换槽（ih_pointer_replace）</text>
+    <text x="56" y="459">原子换槽：2.08 ns（+0.05 ns）</text>
+  </g>
+
+  <rect x="298" y="276" width="302" height="198" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+  <text x="314" y="301" font-size="13.5" font-weight="bold" fill="#0b0b0b">汇编分发器（x86_64.S / aarch64.S）</text>
+  <text x="314" y="321" font-size="12" fill="#52514e">保留宿主 errno，回调重入直通原函数</text>
+
+  <rect x="314" y="334" width="270" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="357" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold">Full：</tspan>XSAVE 2,688 B / 完整 NEON（104 ns）</text>
+
+  <rect x="314" y="378" width="270" height="36" rx="5" fill="#eef6ff" stroke="#2a78d6"/>
+  <text x="326" y="401" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold" fill="#2a78d6">IH_FAST_ABI：</tspan>整数 + 浮点参数（30.5 ns）</text>
+
+  <rect x="314" y="422" width="270" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="445" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold">IH_INT_ONLY：</tspan>纯整数快路径（Arm 25.3 ns）</text>
+
+  <rect x="636" y="276" width="280" height="94" rx="8" fill="#ffffff" stroke="#52514e"/>
+  <text x="652" y="300" font-size="13" font-weight="bold" fill="#0b0b0b">入口与返回值改写回调</text>
+  <text x="652" y="320" font-size="12" fill="#52514e">读取参数或置 ctx-&gt;overridden = 1</text>
+  <text x="652" y="338" font-size="12" fill="#52514e">未改写时跳入重定位后的原函数</text>
+  <text x="652" y="356" font-size="12" fill="#52514e">入口序言并继续执行原函数体</text>
+
+  <rect x="636" y="382" width="280" height="92" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.6"/>
+  <text x="652" y="406" font-size="13" font-weight="bold" fill="#0b0b0b">返回探针（22 帧 / 592 B TLS）</text>
+  <text x="652" y="426" font-size="12" fill="#52514e">自动分析寄存器传参并择优切换：</text>
+  <text x="652" y="444" font-size="11.5" fill="#0b0b0b"><tspan font-weight="bold" fill="#18794e">IH_STACK_FRAME：</tspan>标准 16 B 帧支持回栈</text>
+  <text x="652" y="462" font-size="12" fill="#52514e">回退路径：零栈偏移 TLS 载体桩</text>
+
+  <g stroke="#52514e" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <line x1="264" y1="305" x2="294" y2="336"/>
+    <line x1="264" y1="375" x2="294" y2="375"/>
+    <line x1="602" y1="323" x2="632" y2="323"/>
+    <line x1="602" y1="428" x2="632" y2="428"/>
+  </g>
+  <text x="298" y="486" font-size="11.5" fill="#18794e">直接换指针完全绕过分发器，直接调用 ABI 兼容的替换函数。</text>
+
+  <g font-size="12.5" fill="#0b0b0b">
+    <text x="24" y="524"><tspan font-weight="bold">体积与依赖：</tspan>裁剪后 .so 约 20 KiB（对比 Frida Gum 10.57 MiB），10 个 C11 符号，no_std Rust 零 C++ 与分配器依赖</text>
+    <text x="24" y="546"><tspan font-weight="bold">x86-64 延迟：</tspan>快路径改写 30.6 ns（快约 8.4×）· 入口 31.1 ns（快约 3.5×）· 往返 69.9 ns（快约 2.5×）</text>
+    <text x="24" y="568"><tspan font-weight="bold">Armv9 Cortex-X925（硬件 PAC/BTI）：</tspan>快路径入口 25.32 ns · 直接换槽 1.80 ns · 16 核 160,000 次热切换通过</text>
+  </g>
+</svg>
