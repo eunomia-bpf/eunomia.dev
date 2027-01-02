@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="599" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">rupti：无侵入 CUPTI 替换层与直连 OpenRM 硬件采集架构</text>
+
+  <text x="24" y="70" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">进程内无侵入替换路径（LD_PRELOAD 或延迟 dlopen 加载 libcupti.so.12 / libcupti.so.13）</text>
+  <rect x="24" y="82" width="912" height="218" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.5"/>
+
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="100" width="184" height="108" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="56" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">PyTorch / CUDA 应用</text>
+    <text x="56" y="144">torch.profiler / Kineto</text>
+    <text x="56" y="162">cuBLASLt 与 CUDA Graph</text>
+    <text x="56" y="180">无需改动业务与框架代码</text>
+    <text x="56" y="198" fill="#2a78d6" font-weight="bold">默认零环境变量开箱即用</text>
+
+    <rect x="256" y="100" width="210" height="108" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+    <text x="270" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">218 行 C11 ABI 垫片层</text>
+    <text x="270" y="144">87 个带版本符号的 CUPTI 接口</text>
+    <text x="270" y="162">66 B PT_TLS，零 C++ 运行时</text>
+    <text x="270" y="180">拦截 cuGetExportTable，完整</text>
+    <text x="270" y="198">捕获私有表 GEMM 内核发射</text>
+
+    <rect x="496" y="100" width="206" height="108" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.8"/>
+    <text x="510" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">三档 CUDA Graph 计时</text>
+    <text x="510" y="144"><tspan font-weight="bold" fill="#18794e">默认 QMD：</tspan>sm_70 至 sm_121</text>
+    <text x="510" y="162"><tspan font-weight="bold">PTX 影子戳：</tspan>sm_61+ 显存计时</text>
+    <text x="510" y="180"><tspan font-weight="bold">整图模式：</tspan>每次回放 1 条区间</text>
+    <text x="510" y="198">支持 16,384 节点与原地更新</text>
+
+    <rect x="732" y="100" width="186" height="108" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="746" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">活动记录与安全控制</text>
+    <text x="746" y="144">Kernel9/11、拷贝与同步事件</text>
+    <text x="746" y="162">完整寄存器与占用率属性</text>
+    <text x="746" y="180">WIPEONFORK 保障 fork 安全</text>
+    <text x="746" y="198">停止采样后尾调用零开销</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="228" y1="154" x2="252" y2="154"/>
+    <line x1="468" y1="154" x2="492" y2="154"/>
+    <line x1="704" y1="154" x2="728" y2="154"/>
+  </g>
+
+  <rect x="42" y="224" width="876" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="248" font-size="12.5" font-weight="bold" fill="#0b0b0b">RTX 5090（CUDA 13.0，PyTorch 2.13）对比官方 NVIDIA libcupti.so.13 实测开销：</text>
+  <text x="58" y="270" font-size="11.5" fill="#52514e">高频 Eager：<tspan font-weight="bold" fill="#18794e">+18.9% 对比 +42.2%</tspan>（停止后 0% 对比 +32.4%）· 8 节点图：<tspan font-weight="bold" fill="#18794e">+9.8% QMD / +4.2% PTX 对比 +22.7%</tspan> · Qwen2.5：<tspan font-weight="bold" fill="#18794e">-0.24% 对比 -6.75%</tspan></text>
+
+  <line x1="515" y1="302" x2="515" y2="334" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="527" y="322" font-size="11.5" fill="#52514e">共用 no_std 形式化验证核心与可选 OpenRM PM/PC 流数据源</text>
+
+  <text x="24" y="330" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">进程外 OpenRM 硬件采集器（librupti.so，62 个 C11 导出函数）</text>
+  <rect x="24" y="340" width="912" height="176" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.5"/>
+
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">直连 Linux OpenRM ioctl</text>
+    <text x="56" y="402">原生调用 /dev/nvidiactl</text>
+    <text x="56" y="420">0x90CD FECS 上下文切换环</text>
+    <text x="56" y="438">0xB1CC / 0xB2CC 硬件性能</text>
+    <text x="56" y="456">监控与 PMA DMA 流绑定</text>
+    <text x="56" y="476" fill="#18794e" font-weight="bold">寄存器批处理全部经模型校验</text>
+
+    <rect x="274" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="288" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">Warp PC 与 PMM 解码器</text>
+    <text x="288" y="402">32 B PMA 分片重组与溢出恢复</text>
+    <text x="288" y="420">支持 8 B（Ampere 至 Hopper）</text>
+    <text x="288" y="438">与 9 B（Blackwell）PC 停顿包</text>
+    <text x="288" y="456">Space-Saving 热点 PC 统计</text>
+    <text x="288" y="476" fill="#18794e" font-weight="bold">RTX 5090 实测解码 3,790 万 PC</text>
+
+    <rect x="506" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="520" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">128 位时钟仿射校准</text>
+    <text x="520" y="402">GPU PTIMER 到 CPU 单调时钟</text>
+    <text x="520" y="420">128 位整数映射杜绝中间溢出</text>
+    <text x="520" y="438">跨重校准单调钳位保证不倒退</text>
+    <text x="520" y="456">有界序列锁无阻塞读取峰值</text>
+    <text x="520" y="476">支持进程外独立采集</text>
+
+    <rect x="738" y="358" width="180" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="752" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">无等待 MPMC 环形队列</text>
+    <text x="752" y="402">单次 CAS 预留槽位</text>
+    <text x="752" y="420">Acquire/Release 轮次标记</text>
+    <text x="752" y="438">73.8 KiB 共享内存无指针</text>
+    <text x="752" y="456">跨进程直接映射读取</text>
+    <text x="752" y="476">丢包计数饱和防回绕</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="248" y1="427" x2="270" y2="427"/>
+    <line x1="480" y1="427" x2="502" y2="427"/>
+    <line x1="712" y1="427" x2="734" y2="427"/>
+  </g>
+
+  <g font-size="12.5" fill="#0b0b0b">
+    <text x="24" y="546"><tspan font-weight="bold">四款真机硬件矩阵：</tspan>RTX 5090（sm_120）· GB300（sm_103，AArch64 64 KiB 非特权）· GB10（sm_121）· Tesla P40（sm_61）</text>
+    <text x="24" y="568"><tspan font-weight="bold">原生依赖：</tspan>仅依赖 libc.so.6 与系统 ELF 加载器（&lt;= GLIBC_2.34），无 libstdc++，编译链接零 CUDA/CUPTI 依赖</text>
+    <text x="24" y="588"><tspan font-weight="bold">60 轮启停压测（三流并发）：</tspan>+47.3% 对比 +175.9% 延迟 · +0.88 MiB 对比 +26.7 MiB 内存漂移 · 0 对比 +5 文件句柄泄漏</text>
+  </g>
+</svg>

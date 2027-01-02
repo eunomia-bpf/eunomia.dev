@@ -5,9 +5,27 @@
   <link>https://eunomia.dev/blog/</link>
   <description>Latest writing from eunomia.dev on eBPF, bpftime, AI tracing, and systems research.</description>
   <language>en-US</language>
-  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://eunomia.dev/feed.xml" rel="self" type="application/rss+xml" />
   <item>
+  <title>rupti: A Formally Verified Drop-In CUPTI Replacement That Cuts GPU Profiling Overhead by 2.2x to 28x</title>
+  <link>https://eunomia.dev/blog/2027/01/02/rupti-formally-verified-cupti-replacement/</link>
+  <guid>https://eunomia.dev/blog/2027/01/02/rupti-formally-verified-cupti-replacement/</guid>
+  <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+  <description>TL;DR: rupti is an open-source, nostd Rust drop-in replacement for libcupti.so.12 and libcupti.so.13 plus a standalone OpenRM hardware collector (librupti.so), verified in Lean 4 with 3,259 theorems across 31,717</description>
+  <author>i@littlefisher.me (Yunwei 123)</author>
+  <category>eBPF</category>
+</item>
+<item>
+  <title>verihook: Formally Verified Userspace Inline Hooking in 20 KiB of nostd Rust</title>
+  <link>https://eunomia.dev/blog/2027/01/02/verihook-formally-verified-inline-hooking/</link>
+  <guid>https://eunomia.dev/blog/2027/01/02/verihook-formally-verified-inline-hooking/</guid>
+  <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+  <description>TL;DR: verihook is a zero-dependency nostd Rust inline and GOT hooking engine for Linux and macOS (x86-64 and AArch64) with Lean 4 proofs covering 322/322 extracted safe-core functions (2,875 theorems, 0 sorry, 3</description>
+  <author>i@littlefisher.me (Yunwei 123)</author>
+  <category>eBPF</category>
+</item>
+<item>
   <title>We Compile All of Linux Into eBPF, and Replace Any Function Live</title>
   <link>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
@@ -283,25 +301,6 @@
   <guid>https://eunomia.dev/blog/2025/04/25/asplos-2025-paper-summaries-and-insights/</guid>
   <pubDate>Fri, 25 Apr 2025 00:00:00 GMT</pubDate>
   <description>The Association for Computing Machinery&#39;s Architectural Support for Programming Languages and Operating Systems (ASPLOS) conference is a premier venue where researchers present cutting-edge work spanning computer</description>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>EuroSys 2025 Paper Summaries and Analysis</title>
-  <link>https://eunomia.dev/blog/2025/04/25/eurosys-2025-paper-summaries-and-analysis/</link>
-  <guid>https://eunomia.dev/blog/2025/04/25/eurosys-2025-paper-summaries-and-analysis/</guid>
-  <pubDate>Fri, 25 Apr 2025 00:00:00 GMT</pubDate>
-  <description>This post offers a detailed examination of papers accepted at EuroSys 2025, one of the premier conferences in computer systems research.</description>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>GPU Profiling Under the Hood: An Implementation-Focused Survey of Modern Accelerator Tracing Tools</title>
-  <link>https://eunomia.dev/blog/2025/04/21/gpu-profiling-under-the-hood-an-implementation-focused-survey-of-modern-accelerator-tracing-tools/</link>
-  <guid>https://eunomia.dev/blog/2025/04/21/gpu-profiling-under-the-hood-an-implementation-focused-survey-of-modern-accelerator-tracing-tools/</guid>
-  <pubDate>Mon, 21 Apr 2025 00:00:00 GMT</pubDate>
-  <description>Profiling and tracing heterogeneous accelerators (GPUs, DPUs, and APUs) is crucial for optimizing performance in modern systems.</description>
-  <author>yunwei356@gmail.com (yunwei37)</author>
   <author>yt.xyxx@gmail.com (officeyutong)</author>
   <category>eBPF</category>
 </item>

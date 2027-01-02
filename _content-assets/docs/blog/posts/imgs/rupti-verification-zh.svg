@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">rupti：覆盖全部 48 个生产 Rust 文件的双层 Lean 4 验证体系</text>
+
+  <rect x="24" y="60" width="912" height="122" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.6"/>
+  <text x="42" y="84" font-size="13.5" font-weight="bold" fill="#0b0b0b">第一层 · 已验证 no_std 核心（src/core/，17 个 #![forbid(unsafe_code)] 模块，11,725 SLOC）</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">Aeneas 可执行值语义</text>
+    <text x="56" y="138">675/675 个生产函数全量提取</text>
+    <text x="56" y="156">含 270 个循环体共 945/945 项</text>
+
+    <rect x="348" y="96" width="268" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="362" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">已证明的系统不变量</text>
+    <text x="362" y="138">MPMC 环不重叠、128 位时钟映射、</text>
+    <text x="362" y="156">OpenRM/PMA 回绕、PC 解码与图槽位</text>
+
+    <rect x="654" y="96" width="264" height="72" rx="7" fill="#ffffff" stroke="#18794e"/>
+    <text x="668" y="118" font-size="13" font-weight="bold" fill="#0b0b0b">零漏洞 Lean 4.36 审计</text>
+    <text x="668" y="138">3,259 条定理 · 31,717 条声明</text>
+    <text x="668" y="156">零 sorry / admit / 自定义公理</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="312" y1="132" x2="344" y2="132"/>
+    <line x1="618" y1="132" x2="650" y2="132"/>
+  </g>
+
+  <line x1="480" y1="184" x2="480" y2="210" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="24" y="214" width="912" height="122" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.6"/>
+  <text x="42" y="238" font-size="13.5" font-weight="bold" fill="#0b0b0b">第二层 · 全库 MIR 控制流支配与反向测试（src/ffi/ + cupti/src/，48/48 个 Rust 文件）</text>
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="56" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">Charon MIR 控制流支配</text>
+    <text x="56" y="292">2,968 个函数体 · 39,413 基本块</text>
+    <text x="56" y="310">1,295 条定理覆盖 1,297 条前置要求</text>
+
+    <rect x="348" y="250" width="268" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="362" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">FlowLean CI 与变异测试</text>
+    <text x="362" y="292">17 条声明式符号控制流契约</text>
+    <text x="362" y="310">3/3 人工注入缺陷均被内核拦截</text>
+
+    <rect x="654" y="250" width="264" height="72" rx="7" fill="#ffffff" stroke="#2a78d6"/>
+    <text x="668" y="272" font-size="13" font-weight="bold" fill="#0b0b0b">ABI、Miri 与宿主机测试</text>
+    <text x="668" y="292">883/883 项 C/DMA/CUPTI 负面用例</text>
+    <text x="668" y="310">零 transmute · Miri 与 AArch64 验证</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="312" y1="286" x2="344" y2="286"/>
+    <line x1="618" y1="286" x2="650" y2="286"/>
+  </g>
+
+  <line x1="480" y1="338" x2="480" y2="364" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="24" y="368" width="912" height="82" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="42" y="394" font-size="13.5" font-weight="bold" fill="#0b0b0b">显式可信基（218 行 C11 垫片、原生 FFI 与 GPU 硬件边界）</text>
+  <text x="42" y="416" font-size="12" fill="#52514e">cupti/c/shim.c（218 行）· src/ffi/atomic.rs（113 SLOC）· 未做值提取的 FFI/CUPTI 内部代码 · AArch64 系统调用汇编</text>
+  <text x="42" y="436" font-size="12" fill="#52514e">NVIDIA OpenRM 内核驱动、GSP 固件与 PMA 硬件 · rustc 与链接器 · 操作系统线程调度与时钟语义</text>
+</svg>

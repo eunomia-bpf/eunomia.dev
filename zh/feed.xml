@@ -5,9 +5,27 @@
   <link>https://eunomia.dev/zh/blog/</link>
   <description>eunomia.dev 上关于 eBPF、bpftime、AI tracing 和系统研究的最新文章。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
   <atom:link href="https://eunomia.dev/zh/feed.xml" rel="self" type="application/rss+xml" />
   <item>
+  <title>rupti：经 Lean 4 形式化验证的无侵入 CUPTI 替换层，将 GPU 剖析开销降低 2.2 至 28 倍</title>
+  <link>https://eunomia.dev/zh/blog/2027/01/02/rupti-formally-verified-cupti-replacement/</link>
+  <guid>https://eunomia.dev/zh/blog/2027/01/02/rupti-formally-verified-cupti-replacement/</guid>
+  <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+  <description>TL;DR： rupti 是用 nostd Rust 实现的开源 libcupti.so.12 / libcupti.so.13 无侵入替换库与独立 OpenRM 硬件采集器（librupti.so）。它在 Lean 4 中完成 3,259 条定理证明（31,717 条声明、675/675 核心函数全量提取、48/48 生产 Rust 文件控制流检查、零证明漏洞）。在 RTX 5090 + PyTorch 2.13 + CUDA</description>
+  <author>i@littlefisher.me (Yunwei 123)</author>
+  <category>eBPF</category>
+</item>
+<item>
+  <title>verihook：20 KiB 无依赖、经 Lean 4 形式化验证的用户态内联插桩引擎</title>
+  <link>https://eunomia.dev/zh/blog/2027/01/02/verihook-formally-verified-inline-hooking/</link>
+  <guid>https://eunomia.dev/zh/blog/2027/01/02/verihook-formally-verified-inline-hooking/</guid>
+  <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+  <description>TL;DR： verihook 是面向 Linux 和 macOS（x86-64 与 AArch64）的零依赖 nostd Rust 内联与 GOT 插桩引擎。它用 Lean 4 对全部 322/322 个安全核心函数完成值语义证明（2,875 条定理、0 sorry、仅依赖 3 条标准公理），并对全库 887/887 个 MIR 函数体做控制流检查。裁剪后的动态库仅约 20 KiB（对比 Frida Gum 10.57</description>
+  <author>i@littlefisher.me (Yunwei 123)</author>
+  <category>eBPF</category>
+</item>
+<item>
   <title>我们把整个 Linux 编译成 eBPF，并在线替换任意函数</title>
   <link>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</link>
   <guid>https://eunomia.dev/zh/blog/2026/12/30/ebpfos-linux-as-composable-ebpf-components/</guid>
@@ -283,25 +301,6 @@
   <guid>https://eunomia.dev/zh/blog/2025/04/25/asplos-2025-paper-summaries-and-insights/</guid>
   <pubDate>Fri, 25 Apr 2025 00:00:00 GMT</pubDate>
   <description>The Association for Computing Machinery&#39;s Architectural Support for Programming Languages and Operating Systems (ASPLOS) conference is a premier venue where researchers present cutting-edge work spanning computer</description>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>EuroSys 2025 Paper Summaries and Analysis</title>
-  <link>https://eunomia.dev/zh/blog/2025/04/25/eurosys-2025-paper-summaries-and-analysis/</link>
-  <guid>https://eunomia.dev/zh/blog/2025/04/25/eurosys-2025-paper-summaries-and-analysis/</guid>
-  <pubDate>Fri, 25 Apr 2025 00:00:00 GMT</pubDate>
-  <description>This post offers a detailed examination of papers accepted at EuroSys 2025, one of the premier conferences in computer systems research.</description>
-  <author>yt.xyxx@gmail.com (officeyutong)</author>
-  <category>eBPF</category>
-</item>
-<item>
-  <title>深入GPU性能分析工具：现代加速器追踪工具的实现详解</title>
-  <link>https://eunomia.dev/zh/blog/2025/04/21/gpu-profiling-under-the-hood-an-implementation-focused-survey-of-modern-accelerator-tracing-tools/</link>
-  <guid>https://eunomia.dev/zh/blog/2025/04/21/gpu-profiling-under-the-hood-an-implementation-focused-survey-of-modern-accelerator-tracing-tools/</guid>
-  <pubDate>Mon, 21 Apr 2025 00:00:00 GMT</pubDate>
-  <description>对异构加速器（GPU、DPU和APU）进行性能分析和追踪对于优化现代系统的性能至关重要。本调研提供了一个深入的实现导向的综述，介绍了当前最先进的工具如何捕获低级执行细节。我们面向两类受众：(1) 工具开发者，他们希望了解现有性能分析工具的构建方式——包括它们钩住的接口以及如何追踪CPU和加速器；(2)</description>
-  <author>yunwei356@gmail.com (yunwei37)</author>
   <author>yt.xyxx@gmail.com (officeyutong)</author>
   <category>eBPF</category>
 </item>

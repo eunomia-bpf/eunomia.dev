@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#18794e"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="599" rx="12" fill="#fcfcfb" stroke="#e4e3df"/>
+  <text x="24" y="38" font-size="19" font-weight="bold" fill="#0b0b0b">rupti: drop-in CUPTI replacement and direct OpenRM hardware telemetry</text>
+
+  <!-- PATH 1: Drop-in CUPTI -->
+  <text x="24" y="70" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">IN-PROCESS DROP-IN PATH (LD_PRELOAD OR LATE DLOPEN OF libcupti.so.12 / libcupti.so.13)</text>
+  <rect x="24" y="82" width="912" height="218" rx="10" fill="#f1f5fc" stroke="#2a78d6" stroke-width="1.5"/>
+
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="100" width="184" height="108" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="56" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">PyTorch / CUDA App</text>
+    <text x="56" y="144">torch.profiler / Kineto</text>
+    <text x="56" y="162">cuBLASLt, CUDA Graphs</text>
+    <text x="56" y="180">Unmodified binaries</text>
+    <text x="56" y="198" fill="#2a78d6" font-weight="bold">Zero env vars needed</text>
+
+    <rect x="256" y="100" width="210" height="108" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.8"/>
+    <text x="270" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">218-line C11 ABI Shim</text>
+    <text x="270" y="144">87 versioned CUPTI exports</text>
+    <text x="270" y="162">66 B PT_TLS, zero C++ runtime</text>
+    <text x="270" y="180">cuGetExportTable hooks catch</text>
+    <text x="270" y="198">private-table GEMM launches</text>
+
+    <rect x="496" y="100" width="206" height="108" rx="8" fill="#ffffff" stroke="#18794e" stroke-width="1.8"/>
+    <text x="510" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">Three Graph Timing Modes</text>
+    <text x="510" y="144"><tspan font-weight="bold" fill="#18794e">Default QMD:</tspan> sm_70–sm_121</text>
+    <text x="510" y="162"><tspan font-weight="bold">PTX HBM:</tspan> %globaltimer sm_61+</text>
+    <text x="510" y="180"><tspan font-weight="bold">Whole-replay:</tspan> 1 interval/run</text>
+    <text x="510" y="198">Up to 16,384 nodes + updates</text>
+
+    <rect x="732" y="100" width="186" height="108" rx="8" fill="#ffffff" stroke="#52514e"/>
+    <text x="746" y="124" font-size="13" font-weight="bold" fill="#0b0b0b">Activity &amp; PM Records</text>
+    <text x="746" y="144">Kernel9/11, Memcpy, Sync</text>
+    <text x="746" y="162">Resource &amp; occupancy attrs</text>
+    <text x="746" y="180">Fork-safe (WIPEONFORK)</text>
+    <text x="746" y="198">Zero-cost post-stop tail-call</text>
+  </g>
+  <g stroke="#2a78d6" stroke-width="1.6" fill="none" marker-end="url(#arrow-blue)">
+    <line x1="228" y1="154" x2="252" y2="154"/>
+    <line x1="468" y1="154" x2="492" y2="154"/>
+    <line x1="704" y1="154" x2="728" y2="154"/>
+  </g>
+
+  <!-- Overhead callout inside Path 1 -->
+  <rect x="42" y="224" width="876" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="248" font-size="12.5" font-weight="bold" fill="#0b0b0b">RTX 5090 (CUDA 13.0, PyTorch 2.13) overhead vs. NVIDIA libcupti.so.13:</text>
+  <text x="58" y="270" font-size="12" fill="#52514e">Dense eager: <tspan font-weight="bold" fill="#18794e">+18.9% vs. +42.2%</tspan> (0% post-stop vs. +32.4%) · 8-node graph: <tspan font-weight="bold" fill="#18794e">+9.8% QMD / +4.2% PTX vs. +22.7%</tspan> · Qwen2.5 decode: <tspan font-weight="bold" fill="#18794e">-0.24% vs. -6.75%</tspan></text>
+
+  <!-- Connector between Path 1 and Path 2 -->
+  <line x1="560" y1="302" x2="560" y2="334" stroke="#52514e" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="572" y="322" font-size="11.5" fill="#52514e">shared no_std verified core &amp; optional OpenRM stream provider</text>
+
+  <!-- PATH 2: Direct OpenRM Hardware Collector -->
+  <text x="24" y="330" font-size="12" font-weight="bold" fill="#52514e" letter-spacing="1">OUT-OF-PROCESS OPENRM COLLECTOR (librupti.so, 62 C11 EXPORTS)</text>
+  <rect x="24" y="340" width="912" height="176" rx="10" fill="#ecfdf3" stroke="#18794e" stroke-width="1.5"/>
+
+  <g font-size="12" fill="#52514e">
+    <rect x="42" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="56" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">Raw Linux OpenRM Ioctls</text>
+    <text x="56" y="402">Direct /dev/nvidiactl calls</text>
+    <text x="56" y="420">0x90CD FECS ctx-switch ring</text>
+    <text x="56" y="438">0xB1CC / 0xB2CC HWPM &amp;</text>
+    <text x="56" y="456">PMA DMA stream binding</text>
+    <text x="56" y="476" fill="#18794e" font-weight="bold">Verified register batches</text>
+
+    <rect x="274" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="288" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">Warp PC &amp; PMM Decoders</text>
+    <text x="288" y="402">32 B PMA packet reassembly</text>
+    <text x="288" y="420">8 B (Ampere–Hopper) &amp; 9 B</text>
+    <text x="288" y="438">(Blackwell) warp PC + stalls</text>
+    <text x="288" y="456">Space-Saving hot-PC tracker</text>
+    <text x="288" y="476" fill="#18794e" font-weight="bold">37.9M PCs live on RTX 5090</text>
+
+    <rect x="506" y="358" width="204" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="520" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">128-bit Clock Calibration</text>
+    <text x="520" y="402">GPU PTIMER to CPU monotonic</text>
+    <text x="520" y="420">affine fit without overflow</text>
+    <text x="520" y="438">Monotonic clamp across</text>
+    <text x="520" y="456">recalibration; bounded</text>
+    <text x="520" y="476">seqlock peak queries</text>
+
+    <rect x="738" y="358" width="180" height="138" rx="8" fill="#ffffff" stroke="#18794e"/>
+    <text x="752" y="382" font-size="13" font-weight="bold" fill="#0b0b0b">Wait-Free MPMC Ring</text>
+    <text x="752" y="402">Single CAS reservation</text>
+    <text x="752" y="420">Acquire/Release laps</text>
+    <text x="752" y="438">Zero pointers in 73.8 KiB</text>
+    <text x="752" y="456">shared-memory layout</text>
+    <text x="752" y="476">Saturating drop counts</text>
+  </g>
+  <g stroke="#18794e" stroke-width="1.6" fill="none" marker-end="url(#arrow-green)">
+    <line x1="248" y1="427" x2="270" y2="427"/>
+    <line x1="480" y1="427" x2="502" y2="427"/>
+    <line x1="712" y1="427" x2="734" y2="427"/>
+  </g>
+
+  <!-- Bottom hardware matrix bar -->
+  <g font-size="12.5" fill="#0b0b0b">
+    <text x="24" y="546"><tspan font-weight="bold">4-GPU live matrix:</tspan> RTX 5090 (sm_120, x86-64) · GB300 (sm_103, AArch64 64 KiB, unprivileged) · GB10 (sm_121) · Tesla P40 (sm_61)</text>
+    <text x="24" y="568"><tspan font-weight="bold">Dependencies:</tspan> libc.so.6 and ELF loader only (&lt;= GLIBC_2.34), zero libstdc++, zero libcupti/libcuda link dependency</text>
+    <text x="24" y="588"><tspan font-weight="bold">Soak stability (60 start/stop cycles, 3 streams):</tspan> +47.3% vs. +175.9% latency · +0.88 MiB vs. +26.7 MiB RSS drift · 0 vs. +5 leaked FDs</text>
+  </g>
+</svg>
