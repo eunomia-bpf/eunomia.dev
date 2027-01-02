@@ -5,6 +5,7 @@
 问题可能来自公开 issue、邮件列表、论坛或技术社区。发布前，我们会重新表述问题，删除身份、私有部署细节和可能定位原讨论的措辞，再用公开资料核对答案。这里每天发布一篇；如果当日窗口有无法覆盖的部分，会在页面中如实说明这一缺口，而不是中止发布，也绝不用虚构内容填补。
 
 ## 最新回答
+- [为什么一个定时器回调调用一个会抛出 99 的子程序时，一个合法的 BPF 程序就装载失败？](/zh/ebpf-qa/2027-01-01-async-callback-throw-rejected-in-static-subprog/)
 - [为什么给 virtio-net 挂上 XDP 之后它的发送队列会突然停死，哪个计数值才能说明设备真的给了 XDP 专用队列？](/zh/ebpf-qa/2026-12-31-virtio-net-xdp-queue-selection/)
 - [为什么写入 1 明明返回了成功，非特权 BPF 开关却可能没有被锁住，这把锁到底保证了什么？](/zh/ebpf-qa/2026-12-30-unprivileged-bpf-lock-write-can-be-lost/)
 - [为什么一次跳进空槽位的 tail call 还是会用掉你 33 次额度里的一次，而这件事为什么取决于你跑在哪颗 CPU 上？](/zh/ebpf-qa/2026-12-29-tail-call-into-an-empty-slot-burns-your-budget/)

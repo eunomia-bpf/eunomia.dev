@@ -14,6 +14,7 @@ invented material is ever used to fill it.
 
 ## Latest Answers
 
+- [Why does a valid BPF program fail to load when a timer callback calls a subprogram that throws 99?](/ebpf-qa/2027-01-01-async-callback-throw-rejected-in-static-subprog/)
 - [Why does attaching XDP to a virtio-net device stop its transmit queues dead, and which counter says whether the device really has dedicated XDP queues?](/ebpf-qa/2026-12-31-virtio-net-xdp-queue-selection/)
 - [Why can a successful write of 1 fail to lock the unprivileged BPF switch, and what does that lock actually guarantee?](/ebpf-qa/2026-12-30-unprivileged-bpf-lock-write-can-be-lost/)
 - [Why does a tail call into an empty program-array slot still use up one of your 33 tail calls, and why does it depend on the CPU you run on?](/ebpf-qa/2026-12-29-tail-call-into-an-empty-slot-burns-your-budget/)
