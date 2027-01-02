@@ -53,5 +53,9 @@
     "tsx": "^4.20.5",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.26.1"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "sharp": true
   }
 }
