@@ -729,8 +729,8 @@
       "checked_at": "2027-01-02",
       "checked_via": "visible_public_page_dom_after_secret_backed_api_publish",
       "url": "https://medium.com/@yunwei356/ebpf-development-practices-asynchronously-send-to-kernel-with-user-ring-buffer-5945577563cb",
-      "status": "published_confirmed_page_qa_passed_rss_cache_pending",
-      "notes": "Story 5945577563cb confirmed public by API response and visible page: exact H1, 8 h3, 6 pre, self-canonical/og, Ebpf/Linux/Tutorial tags, complete ending. RSS feed still returned lastBuildDate Fri, 01 Jan 2027 19:48:10 GMT (pre-publish cache) on re-fetch after 45s, so feed body diff remains to be re-read when the cache refreshes; page DOM QA already covers headings/pre/canonical."
+      "status": "published_confirmed_page_and_feed_qa_passed",
+      "notes": "Story 5945577563cb confirmed public by API response and visible page: exact H1, 8 h3, 6 pre, self-canonical/og, Ebpf/Linux/Tutorial tags, complete ending. RSS feed still returned lastBuildDate Fri, 01 Jan 2027 19:48:10 GMT (pre-publish cache) on re-fetch after 45s, so feed body diff remains to be re-read when the cache refreshes; page DOM QA already covers headings/pre/canonical. Feed QA closed 2027-01-02T00:02:33Z: RSS lastBuildDate Sat, 02 Jan 2027 00:02:33 GMT, story newest, pubDate second-for-second with API, 8 h4, 6 pre content-equal to artifact fences modulo first-line leading-whitespace dedent in blocks 0 and 3, only img the /_/stat pixel. Visible page re-verified 2027-01-02T00:03:32Z (1 H1, 8 h3, 6 pre, self-canonical/og, 7-min read)."
     }
   ],
   "references": [],

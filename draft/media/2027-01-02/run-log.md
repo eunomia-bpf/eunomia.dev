@@ -6,3 +6,10 @@
 - Blocked (unchanged, login recovery required in visible profile): queue lines 597–600 ModelOS Juejin / Zhihu / X / LinkedIn; all Zhihu queue rows (no `z_c0`).
 - Ledger: `platforms/medium.json` +1 confirmed, `confirmed_source_urls` +1, `browser_observations` +1, dates → 2027-01-02; `published.md` / `not-published.md` / `sources.json` / media `README.md` updated in same commit. Preceding 2027-01-01 ledger result was committed and rebased onto `origin/main` before dispatch (stale local `posts_queue.txt` holding the already-published ModelOS Medium entry was superseded by bot pop `b661f79` on origin).
 - Next: re-test four sign-in states; if any returns, that queued ModelOS row takes precedence. Otherwise next Medium gap `docs/tutorials/37-uprobe-rust/README.md` (diff English source vs DEV copy first).
+
+## Re-invocation 08:01+08 (2027-01-02T00:01Z)
+
+- Same local day: LA 2027-01-01 slot already spent by Medium 35 at 03:49+08; next slot LA 2027-01-02 (2027-01-03T00:0xZ). No second publication.
+- `eunomia-social-radar` re-check 00:03:06–00:04:09Z (visible CDP browser, observation only, no file edits by the child): Juejin, Zhihu, X, LinkedIn all still signed out (same redirect/cookie evidence as 03:47 checkpoint). ModelOS DEV 5427948 and Medium 0d7acaf8babd unchanged (0 engagement).
+- Medium 35 feed QA now closed: RSS `lastBuildDate Sat, 02 Jan 2027 00:02:33 GMT`, story is newest, `pubDate` second-for-second with the API, 8 `h4`, 6 `pre` content-equal to the artifact fences modulo first-line leading-whitespace dedent in 2 blocks, only `img` the `/_/stat` pixel, 8 content links. Visible page re-verified at 00:03:32Z (1 H1, 8 h3, 6 pre, self-canonical/og, 7-min read).
+- Next: re-test four sign-ins at next patrol; otherwise Medium gap `37-uprobe-rust` in its slot.
