@@ -208,7 +208,19 @@ jobs:
           path: app/out
 
       - name: Deploy to GitHub Pages
+        id: deploy_pages
         if: steps.production_revision.outputs.current == 'true'
+        # The Pages service sometimes rejects a valid artifact with
+        # "Deployment failed, try again later." (#232); retry once below.
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retrying the Pages deployment
+        if: steps.production_revision.outputs.current == 'true' && steps.deploy_pages.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry Deploy to GitHub Pages
+        if: steps.production_revision.outputs.current == 'true' && steps.deploy_pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Notify Discord about deployed content
