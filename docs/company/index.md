@@ -39,7 +39,7 @@ All code is developed in the open at [github.com/eunomia-bpf](https://github.com
 
 ## Working with us
 
-Eunomia Labs supports teams that adopt these projects in production, from evaluation to integration. [Products](../products/index.md) describes the product lines and enterprise support. To reach us directly, email [yusheng@eunomia.dev](mailto:yusheng@eunomia.dev).
+Eunomia Labs supports teams that adopt these projects in production, from evaluation to integration. [Products](../products/index.md) describes the product lines and enterprise support. To reach us directly, email [team@eunomia.dev](mailto:team@eunomia.dev).
 
 ## Company details
 
@@ -49,4 +49,4 @@ Eunomia Labs supports teams that adopt these projects in production, from evalua
 | Location | San Francisco, California, United States |
 | Website | [eunomia.dev](https://eunomia.dev) |
 | Open source | [github.com/eunomia-bpf](https://github.com/eunomia-bpf) |
-| Contact | [yusheng@eunomia.dev](mailto:yusheng@eunomia.dev) |
+| Contact | [team@eunomia.dev](mailto:team@eunomia.dev) |
