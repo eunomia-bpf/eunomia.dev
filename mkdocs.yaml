@@ -144,6 +144,7 @@ nav:
       - bpftime/documents/examples.md
       - bpftime/documents/available-features.md
       - bpftime/documents/gpu.md
+      - bpftime/documents/docker.zh.md
       - bpftime/documents/how-it-works.md
       - bpftime/documents/performance.md
       - bpftime/documents/co-re.md
